@@ -53,6 +53,13 @@ public final class ModUnbreakableToolsSingleton {
 			unbreakableTools.add(Items.DIAMOND_SWORD);
 			unbreakableTools.add(Items.DIAMOND_HOE);
 
+			// Add netherite tools to unbreakable list
+			unbreakableTools.add(Items.NETHERITE_AXE);
+			unbreakableTools.add(Items.NETHERITE_SHOVEL);
+			unbreakableTools.add(Items.NETHERITE_PICKAXE);
+			unbreakableTools.add(Items.NETHERITE_SWORD);
+			unbreakableTools.add(Items.NETHERITE_HOE);
+
 			// Add shield to unbreakable list
 			unbreakableTools.add(Items.SHIELD);
 
