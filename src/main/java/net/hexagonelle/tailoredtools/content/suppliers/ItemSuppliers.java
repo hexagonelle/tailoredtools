@@ -1,0 +1,55 @@
+package net.hexagonelle.tailoredtools.content.suppliers;
+
+import net.hexagonelle.tailoredtools.modclasses.items.DrillItem;
+import net.hexagonelle.tailoredtools.modclasses.items.ModPickaxeItem;
+import net.hexagonelle.tailoredtools.modclasses.items.ModShieldItem;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
+
+import static net.hexagonelle.tailoredtools.content.registers.BlockRegistry.BLOCK_MAP;
+
+public class ItemSuppliers {
+
+	// A method that creates a new BlockItem, given some DeferredBlock<Block>
+	public static Item createBlockItem(String blockId){
+		return new BlockItem(BLOCK_MAP.get(blockId).get(), new Item.Properties());
+	}
+
+	public static Item createFruitItem(){
+		return new Item(new Item.Properties().food(Foods.APPLE));
+	}
+
+	public static Item createSignItem(String woodType){
+		Block standingSign = BLOCK_MAP.get(woodType + "_sign").get();
+		Block wallSign = BLOCK_MAP.get(woodType + "_wall_sign").get();
+		return new SignItem(new Item.Properties().stacksTo(16),standingSign,wallSign);
+	}
+
+	public static Item createHangingSignItem(String woodType){
+		Block ceilingHangingSign = BLOCK_MAP.get(woodType + "_hanging_sign").get();
+		Block wallHangingSign = BLOCK_MAP.get(woodType + "_wall_hanging_sign").get();
+		return new HangingSignItem(
+			ceilingHangingSign,
+			wallHangingSign,
+			new Item.Properties().stacksTo(16)
+		);
+	}
+
+	public static Item simpleItem(){
+		return new Item(new Item.Properties());
+	}
+
+	public static Item createModPickaxeItem(Tier tier){
+		return new ModPickaxeItem(tier, new Item.Properties());
+	}
+
+	public static Item createDrillItem(Tier tier){
+		return new DrillItem(tier, new Item.Properties());
+	}
+
+	public static Item createModShieldItem(int maxDamage){
+		return new ModShieldItem(new Item.Properties().durability(maxDamage));
+	}
+
+}
