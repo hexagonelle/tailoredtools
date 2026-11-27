@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EntityTypeRegistry {
 
-	// Create a Deferred Register to hold EntityType under the "applesaplings" namespace
+	// Create a Deferred Register to hold EntityType under the "tailoredtools" namespace
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
 		DeferredRegister.create(Registries.ENTITY_TYPE, TailoredTools.MODID);
 

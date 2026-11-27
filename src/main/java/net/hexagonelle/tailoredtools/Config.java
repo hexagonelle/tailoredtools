@@ -2,6 +2,7 @@ package net.hexagonelle.tailoredtools;
 
 import java.util.List;
 
+import com.ibm.icu.impl.Pair;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -38,9 +39,35 @@ public class Config {
               Config::validateItemName
             );
 
+    public static final ModConfigSpec.BooleanValue BLACKLIST_REPAIR = BUILDER
+      .comment(
+        "If 'useRepairListAsBlacklist' is true, all vanilla tools EXCEPT those listed below" +
+        " will be repairable in the crafting inventory. " +
+        "If 'useRepairListAsBlacklist' is false, then ONLY the tools listed below" +
+        " will be repairable in the crafting inventory. "
+      )
+      .define("useRepairListAsBlacklist",true);
+
+
+    public static final ModConfigSpec
+      .ConfigValue<List<? extends Pair<? extends String,? extends String>>> TOOL_MATERIAL_PAIRS =
+      BUILDER
+            .comment("A list of tools that should be repairable in the crafting inventory with some material, e.g. " +
+              "['minecraft:iron_pickaxe', 'minecraft:iron_ingot'] ")
+            .defineListAllowEmpty(
+              "tool_material_pairs",
+              List.of(),
+              () -> Pair.of("",""),
+              Config::validatePairNames
+            );
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {
         return obj instanceof String itemName && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(itemName));
+    }
+
+    private static boolean validatePairNames(final Object obj){
+        return (obj instanceof Pair<?,?> pair) && validateItemName(pair.first) && validateItemName(pair.second);
     }
 }

@@ -1,13 +1,16 @@
-package net.hexagonelle.tailoredtools.content;
+package net.hexagonelle.tailoredtools.datagen.providers;
 
+import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -22,6 +25,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
+
+		SpecialRecipeBuilder.special(ModRepairItemRecipe::new).save(recipeOutput, "mod_repair_item");
+		planksFromLog(recipeOutput,ItemTags.OAK_LOGS, Blocks.BIRCH_PLANKS);
 	}
 
 	private static Block getModBlock(String blockId){
@@ -50,6 +56,14 @@ public class ModRecipeProvider extends RecipeProvider {
 		Block wood = getModBlock(woodTypeId + "_wood");
 		Block log = getModBlock(woodTypeId + "_log");
 		woodFromLogs(recipeOutput, wood, log);
+	}
+
+	protected static void planksFromLog(
+		RecipeOutput recipeOutput,
+		TagKey<Item> log,
+		Block planksBlock
+	){
+		planksFromLog(recipeOutput, planksBlock, log,4);
 	}
 
 	protected static void planksFromLog(

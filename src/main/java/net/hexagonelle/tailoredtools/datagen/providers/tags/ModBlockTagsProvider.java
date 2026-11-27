@@ -1,6 +1,7 @@
-package net.hexagonelle.tailoredtools.content;
+package net.hexagonelle.tailoredtools.datagen.providers.tags;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.content.ModBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
