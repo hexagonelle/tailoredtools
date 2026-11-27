@@ -1,12 +1,14 @@
 package net.hexagonelle.tailoredtools.datagen.providers;
 
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
+import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -26,12 +28,23 @@ public class ModRecipeProvider extends RecipeProvider {
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
 
-		SpecialRecipeBuilder.special(ModRepairItemRecipe::new).save(recipeOutput, "mod_repair_item");
+		repairTool(recipeOutput,Items.IRON_SWORD,Items.IRON_INGOT);
 		planksFromLog(recipeOutput,ItemTags.OAK_LOGS, Blocks.BIRCH_PLANKS);
 	}
 
 	private static Block getModBlock(String blockId){
 		return BLOCK_MAP.get(blockId).get();
+	}
+
+	protected  static void repairTool(
+		RecipeOutput recipeOutput,
+		Item tool,
+		Item repairMaterial
+	){
+		new ModRepairRecipeBuilder(
+			Ingredient.of(tool),
+			Ingredient.of(repairMaterial)
+		).save(recipeOutput);
 	}
 
 	protected static void saplingFromFruit(

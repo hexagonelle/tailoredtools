@@ -1,10 +1,7 @@
 package net.hexagonelle.tailoredtools;
 
 import net.hexagonelle.tailoredtools.content.ModLootModifiers;
-import net.hexagonelle.tailoredtools.content.registers.BlockRegistry;
-import net.hexagonelle.tailoredtools.content.registers.CreativeTabRegistry;
-import net.hexagonelle.tailoredtools.content.registers.EntityTypeRegistry;
-import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
+import net.hexagonelle.tailoredtools.content.registers.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -48,8 +45,12 @@ public class TailoredTools {
         CreativeTabRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so entities get registered
         EntityTypeRegistry.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so loot modifiers get registered????
+        // Register the Deferred Register to the mod event bus so loot modifiers get registered??
         ModLootModifiers.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so recipe types get registered
+        RecipeTypeRegistry.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so recipe serializers get registered
+        RecipeSerializerRegistry.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (TailoredTools) to respond directly to events.
