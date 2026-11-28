@@ -3,6 +3,8 @@ package net.hexagonelle.tailoredtools.content.registers;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.ModRecipeSerializers;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
+import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
+import net.hexagonelle.tailoredtools.modclasses.serializers.ModRepairRecipeSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -41,10 +43,11 @@ public class RecipeSerializerRegistry {
     public static void registerRecipeSerializer(
         String recipeSerializerId
     ){
-        DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> deferredRecipeSerializer = RECIPE_SERIALIZERS.register(
-                recipeSerializerId,
-                new SimpleCraftingRecipeSerializer<>(ModRepairItemRecipe::new)
-        );
+        DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> deferredRecipeSerializer =
+          RECIPE_SERIALIZERS.register(
+            recipeSerializerId,
+            ModRepairRecipeSerializer::new
+            );
         RECIPE_SERIALIZER_MAP.put(recipeSerializerId,deferredRecipeSerializer);
     }
 }

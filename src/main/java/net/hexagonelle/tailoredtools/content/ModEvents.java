@@ -3,21 +3,29 @@ package net.hexagonelle.tailoredtools.content;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.items.DrillItem;
 import net.hexagonelle.tailoredtools.modclasses.items.ModUnbreakableToolsSingleton;
+import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.OutgoingChatMessage;
 import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,12 +34,19 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+
+import static net.hexagonelle.tailoredtools.content.registers.RecipeTypeRegistry.CRAFTING_REPAIR;
+import static net.hexagonelle.tailoredtools.content.registers.RecipeTypeRegistry.RECIPE_TYPE_MAP;
 
 @EventBusSubscriber(modid = TailoredTools.MODID)
 public class ModEvents {
@@ -71,6 +86,40 @@ public class ModEvents {
 	public static void addWanderingTrades(WandererTradesEvent event) {
 		List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
 
+	}
+
+	ItemStackHandler
+
+	@SubscribeEvent
+	public static void onCraftingTableUse(PlayerContainerEvent.Open event){
+		AbstractContainerMenu containerMenu = event.getContainer();
+		NonNullList<ItemStack> itemsList = containerMenu.getItems();
+
+		Level level = event.getEntity().level();
+		RecipeManager recipes = level.getRecipeManager();
+
+		if(containerMenu instanceof CraftingMenu craftingMenu){
+			int height = craftingMenu.getGridHeight();
+			int width = craftingMenu.getGridWidth();
+
+			CraftingInput input = CraftingInput.of(width,height,itemsList);
+
+			Optional<RecipeHolder<ModRepairItemRecipe>> optional =
+				recipes.getRecipeFor(
+					CRAFTING_REPAIR.get(),
+					input,
+					level
+				);
+
+			ItemStack result = optional
+				.map(RecipeHolder::value)
+				.map(e -> e.assemble(input, level.registryAccess()))
+				.orElse(ItemStack.EMPTY);
+
+			if (!result.isEmpty()) {
+				craftingMenu.setItem(craftingMenu.getStateId(), craftingMenu.getResultSlotIndex(), result);
+			}
+		}
 	}
 
 	@SubscribeEvent

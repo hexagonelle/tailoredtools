@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import org.jetbrains.annotations.NotNull;
@@ -18,11 +19,11 @@ public class ModRepairRecipeSerializer implements RecipeSerializer<ModRepairItem
                 ).apply(inst, ModRepairItemRecipe::new)
             );
     public static final StreamCodec<RegistryFriendlyByteBuf, ModRepairItemRecipe> STREAM_CODEC =
-            StreamCodec.composite(
-                    Ingredient.CONTENTS_STREAM_CODEC, ModRepairItemRecipe::getInputTool,
-                    Ingredient.CONTENTS_STREAM_CODEC, ModRepairItemRecipe::getRepairMaterial,
-                    ModRepairItemRecipe::new
-            );
+        StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, ModRepairItemRecipe::getInputTool,
+            Ingredient.CONTENTS_STREAM_CODEC, ModRepairItemRecipe::getRepairMaterial,
+            ModRepairItemRecipe::new
+        );
 
     // Return our map codec.
     @Override

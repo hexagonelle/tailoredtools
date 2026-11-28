@@ -3,6 +3,7 @@ package net.hexagonelle.tailoredtools.modclasses.recipes;
 import com.mojang.datafixers.util.Pair;
 import net.hexagonelle.tailoredtools.modclasses.items.ModRepairMaterialsSingleton;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -23,6 +24,15 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 	private final Ingredient repairMaterial;
 	private final ItemStack resultTool;
 
+	public ModRepairItemRecipe(
+		Ingredient inputTool,
+		Ingredient repairMaterial
+	){
+		this.inputTool = inputTool;
+		this.repairMaterial = repairMaterial;
+		this.resultTool = constructResult(inputTool.getItems()[0]);
+	}
+
 	private ItemStack constructResult(
 		ItemStack toolInput
 	){
@@ -38,14 +48,26 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 		return repairedToolItemStack;
 	}
 
-	public ModRepairItemRecipe(
-			Ingredient inputTool,
-			Ingredient repairMaterial
-	){
-		this.inputTool = inputTool;
-		this.repairMaterial = repairMaterial;
+	@Override
+	public @NotNull NonNullList<Ingredient> getIngredients(){
+		NonNullList<Ingredient> list = NonNullList.create();
+		list.add(this.inputTool);
+		list.add(this.repairMaterial);
+		return list;
+	}
 
-		this.resultTool = constructResult(inputTool.getItems()[0]);
+	@Override
+	public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider provider) {
+		return this.resultTool;
+	}
+
+	/**
+	 * Used to determine if this recipe can fit in a grid of the given width/height
+	 */
+
+	@Override
+	public boolean canCraftInDimensions(int width, int height) {
+		return width * height >= 2;
 	}
 
 	@Override
@@ -112,24 +134,9 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 		return this.repairMaterial;
 	}
 
-	public ItemStack craftingResult(){
+	public ItemStack getCraftingResult(){
 		return this.resultTool.copy();
 	}
-
-	/**
-	 * Used to determine if this recipe can fit in a grid of the given width/height
-	 */
-
-	@Override
-	public boolean canCraftInDimensions(int width, int height) {
-		return width * height >= 2;
-	}
-
-	@Override
-	public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider provider) {
-		return this.resultTool;
-	}
-
 
 	@Override
 	public @NotNull RecipeSerializer<?> getSerializer(){
@@ -138,11 +145,14 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 
 	@Override
 	public @NotNull RecipeType<?> getType(){
-		return RECIPE_TYPE_MAP.get("crafting_repair").get();
+		return CRAFTING_REPAIR.get();
 	}
 
 	@Override
-	public CraftingBookCategory category() {
-		return null;
+	public @NotNull CraftingBookCategory category() {
+		return CraftingBookCategory.MISC;
 	}
+//
+//	@Override
+//	public @NotNull RecipeBookCategories recipeBookCategories()
 }
