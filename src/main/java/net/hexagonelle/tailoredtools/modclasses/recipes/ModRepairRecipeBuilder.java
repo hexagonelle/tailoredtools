@@ -27,7 +27,7 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
     ){
         super(
             RecipeCategory.TOOLS,
-            new ItemStack(Items.IRON_NUGGET)
+            new ItemStack(Items.IRON_INGOT)
         );
         this.toolIngredient = toolIngredient;
         this.repairMaterialIngredient = repairMaterialIngredient;
