@@ -25,7 +25,7 @@ public class ModRepairItemRecipe implements CraftingRecipe {
     ){
         this.toolIngredient = toolIngredient;
         this.repairIngredient = repairIngredient;
-        this.result = new ItemStack(Items.DIAMOND_SWORD);
+        this.result = new ItemStack(Items.IRON_SWORD);
 
         this.ingredients = NonNullList.create();
         ingredients.add(this.toolIngredient);
