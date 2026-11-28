@@ -7,7 +7,7 @@ import static net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRe
 
 public class ModRecipeSerializers {
 
-//    public static void init() {
-//        registerRecipeSerializer("crafting_repair");
-//    }
+    public static void init() {
+        registerRecipeSerializer("crafting_repair");
+    }
 }

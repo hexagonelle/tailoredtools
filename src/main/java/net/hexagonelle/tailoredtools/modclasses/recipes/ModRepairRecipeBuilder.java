@@ -9,6 +9,8 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
@@ -25,9 +27,7 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
     ){
         super(
             RecipeCategory.TOOLS,
-            new ModRepairItemRecipe(
-              NonNullList.of(toolIngredient,toolIngredient,repairMaterialIngredient)
-            ).getCraftingResult()
+            new ItemStack(Items.APPLE)
         );
         this.toolIngredient = toolIngredient;
         this.repairMaterialIngredient = repairMaterialIngredient;
@@ -44,11 +44,8 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
                     .requirements(AdvancementRequirements.Strategy.OR);
         // Our factory parameters are the result, the block state, and the ingredient.
         ModRepairItemRecipe recipe = new ModRepairItemRecipe(
-            NonNullList.of(
-                this.toolIngredient,
-                this.toolIngredient,
-                this.repairMaterialIngredient
-            )
+            this.toolIngredient,
+            this.repairMaterialIngredient
         );
         // Pass the id, the recipe, and the recipe advancement into the RecipeOutput.
         output.accept(id, recipe, advancementBuilder.build(id.withPrefix("recipes/")));

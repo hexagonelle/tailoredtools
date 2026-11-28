@@ -27,7 +27,7 @@ public class ModRecipeProvider extends RecipeProvider {
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
 
-
+		repairTool(recipeOutput,Items.IRON_SWORD,Items.IRON_INGOT);
 		planksFromLog(recipeOutput,ItemTags.OAK_LOGS, Blocks.BIRCH_PLANKS);
 	}
 
