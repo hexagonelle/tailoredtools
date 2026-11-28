@@ -88,39 +88,38 @@ public class ModEvents {
 
 	}
 
-	ItemStackHandler
 
-	@SubscribeEvent
-	public static void onCraftingTableUse(PlayerContainerEvent.Open event){
-		AbstractContainerMenu containerMenu = event.getContainer();
-		NonNullList<ItemStack> itemsList = containerMenu.getItems();
-
-		Level level = event.getEntity().level();
-		RecipeManager recipes = level.getRecipeManager();
-
-		if(containerMenu instanceof CraftingMenu craftingMenu){
-			int height = craftingMenu.getGridHeight();
-			int width = craftingMenu.getGridWidth();
-
-			CraftingInput input = CraftingInput.of(width,height,itemsList);
-
-			Optional<RecipeHolder<ModRepairItemRecipe>> optional =
-				recipes.getRecipeFor(
-					CRAFTING_REPAIR.get(),
-					input,
-					level
-				);
-
-			ItemStack result = optional
-				.map(RecipeHolder::value)
-				.map(e -> e.assemble(input, level.registryAccess()))
-				.orElse(ItemStack.EMPTY);
-
-			if (!result.isEmpty()) {
-				craftingMenu.setItem(craftingMenu.getStateId(), craftingMenu.getResultSlotIndex(), result);
-			}
-		}
-	}
+//	@SubscribeEvent
+//	public static void onCraftingTableUse(PlayerContainerEvent.Open event){
+//		AbstractContainerMenu containerMenu = event.getContainer();
+//		NonNullList<ItemStack> itemsList = containerMenu.getItems();
+//
+//		Level level = event.getEntity().level();
+//		RecipeManager recipes = level.getRecipeManager();
+//
+//		if(containerMenu instanceof CraftingMenu craftingMenu){
+//			int height = craftingMenu.getGridHeight();
+//			int width = craftingMenu.getGridWidth();
+//
+//			CraftingInput input = CraftingInput.of(width,height,itemsList);
+//
+//			Optional<RecipeHolder<ModRepairItemRecipe>> optional =
+//				recipes.getRecipeFor(
+//					CRAFTING_REPAIR.get(),
+//					input,
+//					level
+//				);
+//
+//			ItemStack result = optional
+//				.map(RecipeHolder::value)
+//				.map(e -> e.assemble(input, level.registryAccess()))
+//				.orElse(ItemStack.EMPTY);
+//
+//			if (!result.isEmpty()) {
+//				craftingMenu.setItem(craftingMenu.getStateId(), craftingMenu.getResultSlotIndex(), result);
+//			}
+//		}
+//	}
 
 	@SubscribeEvent
 	public static void onBlockBreak(BlockEvent.BreakEvent event){

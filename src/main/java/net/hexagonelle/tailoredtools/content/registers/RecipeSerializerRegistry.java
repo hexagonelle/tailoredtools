@@ -3,8 +3,8 @@ package net.hexagonelle.tailoredtools.content.registers;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.ModRecipeSerializers;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairItemRecipe;
-import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
-import net.hexagonelle.tailoredtools.modclasses.serializers.ModRepairRecipeSerializer;
+//import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
+//import net.hexagonelle.tailoredtools.modclasses.serializers.ModRepairRecipeSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -35,19 +35,19 @@ public class RecipeSerializerRegistry {
 
     // This method will register all the blocks listed in ModBlocks
     static {
-        ModRecipeSerializers.init();
+//        ModRecipeSerializers.init();
     }
 
     // METHODS TO REGISTER RECIPE SERIALIZERS //
 
-    public static void registerRecipeSerializer(
-        String recipeSerializerId
-    ){
-        DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> deferredRecipeSerializer =
-          RECIPE_SERIALIZERS.register(
-            recipeSerializerId,
-            ModRepairRecipeSerializer::new
-            );
-        RECIPE_SERIALIZER_MAP.put(recipeSerializerId,deferredRecipeSerializer);
-    }
+//    public static void registerRecipeSerializer(
+//        String recipeSerializerId
+//    ){
+//        DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> deferredRecipeSerializer =
+//          RECIPE_SERIALIZERS.register(
+//            recipeSerializerId,
+//            ModRepairRecipeSerializer::new
+//            );
+//        RECIPE_SERIALIZER_MAP.put(recipeSerializerId,deferredRecipeSerializer);
+//    }
 }

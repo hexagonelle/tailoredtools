@@ -15,22 +15,40 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
 import static net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRegistry.*;
-import static net.hexagonelle.tailoredtools.content.registers.RecipeTypeRegistry.*;
 import static net.minecraft.util.Mth.floor;
 
-public class ModRepairItemRecipe implements CraftingRecipe {
+public class ModRepairItemRecipe extends ShapelessRecipe {
 
 	private final Ingredient inputTool;
 	private final Ingredient repairMaterial;
-	private final ItemStack resultTool;
+	private final ItemStack result;
+    private final NonNullList<Ingredient> ingredients;
 
-	public ModRepairItemRecipe(
-		Ingredient inputTool,
-		Ingredient repairMaterial
+    public ModRepairItemRecipe(
+		NonNullList<Ingredient> ingredients
 	){
-		this.inputTool = inputTool;
-		this.repairMaterial = repairMaterial;
-		this.resultTool = constructResult(inputTool.getItems()[0]);
+        super("crafting_repair", CraftingBookCategory.MISC, ingredients.getFirst().getItems()[0], ingredients);
+		ItemStack input0 = ingredients.getFirst().getItems()[0];
+		ItemStack input1 = ingredients.get(1).getItems()[0];
+        Pair<ItemStack, ItemStack> inputPairStack = Pair.of(input0,input1);
+		this.inputTool = Ingredient.of(inputPairStack.getFirst());
+		this.repairMaterial = Ingredient.of(inputPairStack.getSecond());
+
+		this.result = constructResult(inputTool.getItems()[0]);
+		NonNullList<Ingredient> list = NonNullList.create();
+		list.add(this.inputTool);
+		list.add(this.repairMaterial);
+		this.ingredients = list;
+	}
+
+	private Pair<ItemStack,ItemStack> sortIngredients(ItemStack input0, ItemStack input1){
+		ModRepairMaterialsSingleton toolMaterialsPairs = ModRepairMaterialsSingleton.getInstance();
+		if (validPair(toolMaterialsPairs, input0, input1)) {
+			return Pair.of(input0, input1);
+		} else if (validPair(toolMaterialsPairs, input1, input0)){
+			return Pair.of(input1, input0);
+		}
+		return null;
 	}
 
 	private ItemStack constructResult(
@@ -50,15 +68,7 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 
 	@Override
 	public @NotNull NonNullList<Ingredient> getIngredients(){
-		NonNullList<Ingredient> list = NonNullList.create();
-		list.add(this.inputTool);
-		list.add(this.repairMaterial);
-		return list;
-	}
-
-	@Override
-	public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider provider) {
-		return this.resultTool;
+		return this.ingredients;
 	}
 
 	/**
@@ -96,18 +106,8 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 
 	@Nullable
 	private Pair<ItemStack, ItemStack> getItemsToRepair(CraftingInput input) {
-		ModRepairMaterialsSingleton toolMaterialsPairs = ModRepairMaterialsSingleton.getInstance();
-
 		if (input.size() == 2) {
-			ItemStack itemStackInput0 = input.getItem(0);
-			ItemStack itemStackInput1 = input.getItem(1);
-
-			if (validPair(toolMaterialsPairs, itemStackInput0, itemStackInput1)) {
-				return Pair.of(itemStackInput0, itemStackInput1);
-			} else if (validPair(toolMaterialsPairs, itemStackInput1, itemStackInput0)){
-				return Pair.of(itemStackInput1, itemStackInput0);
-			}
-			return null;
+			return sortIngredients(input.getItem(0),input.getItem(1));
 		}
 		return null;
 	}
@@ -135,17 +135,17 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 	}
 
 	public ItemStack getCraftingResult(){
-		return this.resultTool.copy();
+		return this.result.copy();
 	}
-
-	@Override
-	public @NotNull RecipeSerializer<?> getSerializer(){
-		return RECIPE_SERIALIZER_MAP.get("crafting_repair").get();
-	}
+//
+//	@Override
+//	public @NotNull RecipeSerializer<?> getSerializer(){
+//		return RECIPE_SERIALIZER_MAP.get("crafting_repair").get();
+//	}
 
 	@Override
 	public @NotNull RecipeType<?> getType(){
-		return CRAFTING_REPAIR.get();
+		return RecipeType.CRAFTING;
 	}
 
 	@Override

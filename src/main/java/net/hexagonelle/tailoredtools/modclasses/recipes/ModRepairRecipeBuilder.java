@@ -4,6 +4,7 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.minecraft.core.NonNullList;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
@@ -25,8 +26,7 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
         super(
             RecipeCategory.TOOLS,
             new ModRepairItemRecipe(
-              toolIngredient,
-              repairMaterialIngredient
+              NonNullList.of(toolIngredient,toolIngredient,repairMaterialIngredient)
             ).getCraftingResult()
         );
         this.toolIngredient = toolIngredient;
@@ -36,16 +36,19 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
     @Override
     public void save(RecipeOutput output, @NotNull ResourceLocation id) {
         Advancement.Builder advancementBuilder =
-                output.advancement().addCriterion(
-                        "has_the_recipe",
-                        RecipeUnlockedTrigger
-                            .unlocked(id))
-                            .rewards(AdvancementRewards.Builder.recipe(id))
-                            .requirements(AdvancementRequirements.Strategy.OR);
+            output.advancement().addCriterion(
+                "has_the_recipe",
+                RecipeUnlockedTrigger
+                    .unlocked(id))
+                    .rewards(AdvancementRewards.Builder.recipe(id))
+                    .requirements(AdvancementRequirements.Strategy.OR);
         // Our factory parameters are the result, the block state, and the ingredient.
         ModRepairItemRecipe recipe = new ModRepairItemRecipe(
-          this.toolIngredient,
-          this.repairMaterialIngredient
+            NonNullList.of(
+                this.toolIngredient,
+                this.toolIngredient,
+                this.repairMaterialIngredient
+            )
         );
         // Pass the id, the recipe, and the recipe advancement into the RecipeOutput.
         output.accept(id, recipe, advancementBuilder.build(id.withPrefix("recipes/")));
