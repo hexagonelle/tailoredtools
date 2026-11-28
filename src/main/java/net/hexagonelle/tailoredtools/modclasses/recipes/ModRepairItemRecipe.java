@@ -25,7 +25,7 @@ public class ModRepairItemRecipe implements CraftingRecipe {
     ){
         this.toolIngredient = toolIngredient;
         this.repairIngredient = repairIngredient;
-        this.result = new ItemStack(Items.IRON_INGOT);
+        this.result = new ItemStack(Items.DIAMOND_SWORD);
 
         this.ingredients = NonNullList.create();
         ingredients.add(this.toolIngredient);
@@ -64,7 +64,7 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 
     @Override
     public @NotNull NonNullList<Ingredient> getIngredients() {
-        return CraftingRecipe.super.getIngredients();
+        return this.ingredients;
     }
 
     public Ingredient getInputTool(){
