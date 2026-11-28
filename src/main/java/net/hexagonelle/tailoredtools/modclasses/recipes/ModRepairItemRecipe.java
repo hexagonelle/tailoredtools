@@ -1,6 +1,5 @@
 package net.hexagonelle.tailoredtools.modclasses.recipes;
 
-import net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -11,10 +10,8 @@ import net.neoforged.neoforge.common.util.RecipeMatcher;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.List;
 
-import static net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRegistry.RECIPE_SERIALIZER_MAP;
-import static net.minecraft.util.Mth.floor;
+import static net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRegistry.*;
 
 public class ModRepairItemRecipe implements CraftingRecipe {
     final Ingredient toolIngredient;
@@ -28,7 +25,7 @@ public class ModRepairItemRecipe implements CraftingRecipe {
     ){
         this.toolIngredient = toolIngredient;
         this.repairIngredient = repairIngredient;
-        this.result = new ItemStack(Items.APPLE);
+        this.result = new ItemStack(Items.IRON_NUGGET);
 
         this.ingredients = NonNullList.create();
         ingredients.add(this.toolIngredient);
