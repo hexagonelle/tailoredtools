@@ -78,7 +78,7 @@ public class TailoredTools {
         LOGGER.info("HELLO from server starting");
     }
 
-    @EventBusSubscriber(modid = MODID,value = Dist.CLIENT)
+    @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
     public static class ClientModEvents{
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
