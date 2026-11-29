@@ -23,6 +23,7 @@ import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.crafting.*;
@@ -88,6 +89,7 @@ public class ModEvents {
 
 	}
 
+	Items.GOLDEN_PICKAXE
 
 //	@SubscribeEvent
 //	public static void onCraftingTableUse(PlayerContainerEvent.Open event){

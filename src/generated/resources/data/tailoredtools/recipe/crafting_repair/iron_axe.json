@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:iron_ingot"
+  },
+  "toolIngredient": {
+    "item": "minecraft:iron_axe"
+  }
+}

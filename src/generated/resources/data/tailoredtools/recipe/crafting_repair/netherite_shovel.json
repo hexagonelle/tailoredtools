@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:netherite_scrap"
+  },
+  "toolIngredient": {
+    "item": "minecraft:netherite_shovel"
+  }
+}

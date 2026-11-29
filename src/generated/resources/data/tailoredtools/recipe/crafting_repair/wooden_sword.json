@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "tag": "minecraft:planks"
+  },
+  "toolIngredient": {
+    "item": "minecraft:wooden_sword"
+  }
+}
