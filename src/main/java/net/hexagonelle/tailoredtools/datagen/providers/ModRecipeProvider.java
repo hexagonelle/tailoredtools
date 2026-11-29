@@ -25,7 +25,9 @@ public class ModRecipeProvider extends RecipeProvider {
 		repairTool(recipeOutput,Items.IRON_SWORD,Items.IRON_INGOT);
 	}
 
-	protected  static void repairTool(
+
+
+	protected static void repairTool(
 		RecipeOutput recipeOutput,
 		Item tool,
 		Item repairMaterial
@@ -40,5 +42,8 @@ public class ModRecipeProvider extends RecipeProvider {
 				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
+
+
+
 	}
 }

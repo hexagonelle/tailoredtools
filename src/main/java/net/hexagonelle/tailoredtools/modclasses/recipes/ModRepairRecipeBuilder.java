@@ -11,7 +11,6 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
@@ -31,11 +30,11 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
     ){
         super(
             RecipeCategory.TOOLS,
-            new ItemStack(Items.IRON_SWORD)
+            new ModRepairItemRecipe(toolIngredient,repairMaterialIngredient).constructResult()
         );
         this.toolIngredient = toolIngredient;
         this.repairMaterialIngredient = repairMaterialIngredient;
-        this.result = new ItemStack(Items.IRON_SWORD);
+        this.result = new ModRepairItemRecipe(toolIngredient,repairMaterialIngredient).constructResult();
     }
 
     @Override

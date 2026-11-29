@@ -2,14 +2,15 @@ package net.hexagonelle.tailoredtools.modclasses.recipes;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.RecipeMatcher;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static net.hexagonelle.tailoredtools.content.registers.RecipeSerializerRegistry.*;
 
@@ -25,11 +26,15 @@ public class ModRepairItemRecipe implements CraftingRecipe {
     ){
         this.toolIngredient = toolIngredient;
         this.repairIngredient = repairIngredient;
-        this.result = new ItemStack(Items.IRON_SWORD);
+        this.result = constructResult();
 
         this.ingredients = NonNullList.create();
         ingredients.add(this.toolIngredient);
         ingredients.add(repairIngredient);
+    }
+
+    public ItemStack constructResult(){
+        return this.toolIngredient.getItems()[0];
     }
 
     @Override
@@ -49,7 +54,21 @@ public class ModRepairItemRecipe implements CraftingRecipe {
 
     @Override
     public @NotNull ItemStack assemble(@NotNull CraftingInput craftingInput, HolderLookup.@NotNull Provider provider) {
-        return this.result.copy();
+
+        List<ItemStack> inputList = craftingInput.items();
+        ItemStack toolStack;
+        if(inputList.getFirst().getItem()==toolIngredient.getItems()[0].getItem()){
+            toolStack = inputList.getFirst();
+        } else {
+            toolStack = inputList.get(1);
+        }
+        int maxDamage = toolStack.getMaxDamage();
+        int currentDamage = toolStack.getDamageValue();
+
+        ItemStack resultToolStack = toolStack.copy();
+        resultToolStack.setDamageValue(Mth.floor(currentDamage - 0.40*maxDamage));
+
+        return resultToolStack;
     }
 
     @Override
