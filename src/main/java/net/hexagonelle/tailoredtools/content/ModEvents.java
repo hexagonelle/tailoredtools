@@ -88,8 +88,7 @@ public class ModEvents {
 		List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
 
 	}
-
-	Items.GOLDEN_PICKAXE
+	
 
 //	@SubscribeEvent
 //	public static void onCraftingTableUse(PlayerContainerEvent.Open event){
