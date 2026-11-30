@@ -7,7 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
@@ -22,26 +21,36 @@ public class RangedToolBreakEventHandler {
 	public static void onLooseArrow (ArrowLooseEvent event){
 		Entity entity = event.getEntity();
 		ItemStack itemStack = event.getBow();
-		int currentDamage = itemStack.getDamageValue();
-		int maxDamage = itemStack.getMaxDamage();
 
-		if(currentDamage + 1 >= maxDamage && entity instanceof Player player){
-			if(itemStack.getItem() instanceof CrossbowItem){
+		if(itemStack.getItem() instanceof CrossbowItem){
+			int currentDamage = itemStack.getDamageValue();
+			int maxDamage = itemStack.getMaxDamage();
+			if(currentDamage + 1 >= maxDamage && entity instanceof Player player){
 				event.setCharge(-1);
+				BreakMessages.crossBowFireFailure((ServerPlayer) player,itemStack);
+				event.setCanceled(true);
 			}
-			BreakMessages.rangedWeaponFailure((ServerPlayer) player,itemStack);
-			event.setCanceled(true);
-			wasBrokenArrowUsed = true;
 		}
 
 	}
 
 	@SubscribeEvent
 	public static void onNockArrow(ArrowNockEvent event){
-		if(wasBrokenArrowUsed){
-			wasBrokenArrowUsed = false;
+		Entity entity = event.getEntity();
+		ItemStack itemStack = event.getBow();
+		int currentDamage = itemStack.getDamageValue();
+		int maxDamage = itemStack.getMaxDamage();
+
+		if(currentDamage + 1 >= maxDamage && entity instanceof Player player){
+			BreakMessages.bowFireFailure(player,itemStack);
 			event.setCanceled(true);
+//			wasBrokenArrowUsed = true;
 		}
+
+//		if(wasBrokenArrowUsed){
+//			wasBrokenArrowUsed = false;
+//			event.setCanceled(true);
+//		}
 	}
 
 }

@@ -3,6 +3,7 @@ package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.hexagonelle.tailoredtools.modclasses.items.ModUnbreakableToolsSingleton;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +36,7 @@ public class ShieldBreakEventHandler {
 			boolean cancelDamageCondition = isUnbreakable && wouldDamageBreakTool;
 
 			if (cancelDamageCondition){
-				BreakMessages.shieldBlockFailure(player,itemStack);
+				BreakMessages.shieldBlockFailure((ServerPlayer) player,itemStack);
 				event.setShieldDamage(0.0F);
 				event.setCanceled(true);
 				wasBrokenShieldUsed = true;

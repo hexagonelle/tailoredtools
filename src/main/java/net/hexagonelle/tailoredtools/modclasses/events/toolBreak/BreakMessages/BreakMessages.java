@@ -68,7 +68,15 @@ public class BreakMessages {
 		);
 	}
 
-	public static void rangedWeaponFailure(ServerPlayer player, ItemStack itemStack){
+	public static void bowFireFailure(Player player, ItemStack itemStack){
+		sendClientBreakMessage(
+			player,
+			itemStack,
+			"This bow will snap if you use it again!"
+		);
+	}
+
+	public static void crossBowFireFailure(ServerPlayer player, ItemStack itemStack){
 		sendServerBreakMessage(
 			player,
 			itemStack,
@@ -92,8 +100,8 @@ public class BreakMessages {
 		);
 	}
 
-	public static void shieldBlockFailure(Player player, ItemStack itemStack){
-		sendClientBreakMessage(
+	public static void shieldBlockFailure(ServerPlayer player, ItemStack itemStack){
+		sendServerBreakMessage(
 			player,
 			itemStack,
 			"This shield is too broken to block!"

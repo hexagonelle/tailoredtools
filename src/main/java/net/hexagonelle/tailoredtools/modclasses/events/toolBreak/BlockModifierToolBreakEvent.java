@@ -3,13 +3,12 @@ package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.hexagonelle.tailoredtools.modclasses.items.ModUnbreakableToolsSingleton;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,21 +22,17 @@ public class BlockModifierToolBreakEvent {
 	public static void onBlockToolModification(BlockEvent.BlockToolModificationEvent event){
 
 		Player player = event.getPlayer();
-		Level level = player.level();
-		ItemStack itemStack = event.getPlayer().getUseItem();
+		ItemStack itemStack = event.getHeldItemStack();
 
 		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 
-		if(unbreakableToolsList.contains(itemStack.getItem())){
+		if (unbreakableToolsList.contains(itemStack.getItem())) {
 			int currentDamage = itemStack.getDamageValue();
 			int maxDamage = itemStack.getMaxDamage();
-
-			if (level instanceof ServerLevel serverlevel) {
-				int newDamage = EnchantmentHelper.processDurabilityChange(serverlevel,itemStack,1);
-
-				if (currentDamage + newDamage >= maxDamage){
-					BreakMessages.toolBlockModifyFailure((ServerPlayer) player,itemStack);
-					event.setCanceled(true);
+			if (currentDamage + 1 >= maxDamage) {
+				event.setCanceled(true);
+				if(player instanceof ServerPlayer serverPlayer){
+					BreakMessages.toolBlockModifyFailure(serverPlayer, itemStack);
 				}
 			}
 		}
