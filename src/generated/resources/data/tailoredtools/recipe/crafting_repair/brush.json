@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:copper_ingot"
+  },
+  "toolIngredient": {
+    "item": "minecraft:brush"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:breeze_rod"
+  },
+  "toolIngredient": {
+    "item": "minecraft:mace"
+  }
+}

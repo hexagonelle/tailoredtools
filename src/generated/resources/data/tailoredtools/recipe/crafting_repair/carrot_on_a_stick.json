@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:carrot"
+  },
+  "toolIngredient": {
+    "item": "minecraft:carrot_on_a_stick"
+  }
+}

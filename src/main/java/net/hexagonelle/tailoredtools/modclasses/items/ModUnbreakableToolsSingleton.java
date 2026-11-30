@@ -63,6 +63,16 @@ public final class ModUnbreakableToolsSingleton {
 			// Add shield to unbreakable list
 			unbreakableTools.add(Items.SHIELD);
 
+			// Add bows & crossbows to unbreakable list
+			unbreakableTools.add(Items.BOW);
+			unbreakableTools.add(Items.CROSSBOW);
+
+			// Add shears, flint & steel, trident, & mace to unbreakable list
+			unbreakableTools.add(Items.SHEARS);
+			unbreakableTools.add(Items.FLINT_AND_STEEL);
+			unbreakableTools.add(Items.TRIDENT);
+			unbreakableTools.add(Items.MACE);
+
 			toolsInList.forEach(
 				(toolString) -> unbreakableTools.remove(getItem(toolString))
 			);

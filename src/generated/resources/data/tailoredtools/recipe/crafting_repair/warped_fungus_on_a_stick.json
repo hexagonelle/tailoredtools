@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:warped_fungus"
+  },
+  "toolIngredient": {
+    "item": "minecraft:warped_fungus_on_a_stick"
+  }
+}

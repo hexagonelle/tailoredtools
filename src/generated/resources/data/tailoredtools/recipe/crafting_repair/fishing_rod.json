@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:stick"
+  },
+  "toolIngredient": {
+    "item": "minecraft:fishing_rod"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:flint"
+  },
+  "toolIngredient": {
+    "item": "minecraft:flint_and_steel"
+  }
+}

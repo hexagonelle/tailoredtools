@@ -27,6 +27,16 @@ public class ModRecipeProvider extends RecipeProvider {
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
 
 		repairTool(recipeOutput,Items.SHIELD,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.BOW,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.CROSSBOW,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.FISHING_ROD,Items.STICK);
+		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Items.CARROT);
+		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Items.WARPED_FUNGUS);
+		repairTool(recipeOutput,Items.FLINT_AND_STEEL,Items.FLINT);
+		repairTool(recipeOutput,Items.BRUSH,Items.COPPER_INGOT);
+		repairTool(recipeOutput,Items.MACE,Items.BREEZE_ROD);
+		repairTool(recipeOutput,Items.TRIDENT,Items.OXIDIZED_COPPER);
+		repairTool(recipeOutput,Items.SHEARS,Items.IRON_INGOT);
 		repairVanillaTools(recipeOutput);
 	}
 
