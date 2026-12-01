@@ -26,7 +26,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This tool is too broken to do affect blocks!"
+			"This tool is too broken to affect blocks!"
 		);
 	}
 
@@ -58,7 +58,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This bow will snap if you use it again!"
+			"This bow cannot fire without snapping!"
 		);
 	}
 
@@ -66,7 +66,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This bow will snap if you use it again!"
+			"This bow cannot fire without snapping!"
 		);
 	}
 
