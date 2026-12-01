@@ -41,35 +41,42 @@ public class ModRepairMaterialsSingleton {
 			tryPut(Items.WOODEN_SWORD,ItemTags.PLANKS);
 			tryPut(Items.WOODEN_HOE,ItemTags.PLANKS);
 
-			// Add stone tools to unbreakable list
+			// Add stone tools' repair materials
 			tryPut(Items.STONE_AXE,ItemTags.STONE_TOOL_MATERIALS);
 			tryPut(Items.STONE_SHOVEL,ItemTags.STONE_TOOL_MATERIALS);
 			tryPut(Items.STONE_PICKAXE,ItemTags.STONE_TOOL_MATERIALS);
 			tryPut(Items.STONE_SWORD,ItemTags.STONE_TOOL_MATERIALS);
 			tryPut(Items.STONE_HOE,ItemTags.STONE_TOOL_MATERIALS);
 
-			// Add iron tools to unbreakable list
+			// Add iron tools' repair materials
 			tryPut(Items.IRON_AXE,Items.IRON_INGOT);
 			tryPut(Items.IRON_SHOVEL,Items.IRON_INGOT);
 			tryPut(Items.IRON_PICKAXE,Items.IRON_INGOT);
 			tryPut(Items.IRON_SWORD,Items.IRON_INGOT);
 			tryPut(Items.IRON_HOE,Items.IRON_INGOT);
 
-			// Add diamond tools to unbreakable list
+			// Add gold tools' repair materials
+			tryPut(Items.GOLDEN_AXE,Items.IRON_INGOT);
+			tryPut(Items.GOLDEN_SHOVEL,Items.IRON_INGOT);
+			tryPut(Items.GOLDEN_PICKAXE,Items.IRON_INGOT);
+			tryPut(Items.GOLDEN_SWORD,Items.IRON_INGOT);
+			tryPut(Items.GOLDEN_HOE,Items.IRON_INGOT);
+
+			// Add diamond tools' repair materials
 			tryPut(Items.DIAMOND_AXE,Items.DIAMOND);
 			tryPut(Items.DIAMOND_SHOVEL,Items.DIAMOND);
 			tryPut(Items.DIAMOND_PICKAXE,Items.DIAMOND);
 			tryPut(Items.DIAMOND_SWORD,Items.DIAMOND);
 			tryPut(Items.DIAMOND_HOE,Items.DIAMOND);
 
-			// Add netherite tools to unbreakable list
+			// Add netherite tools' repair materials
 			tryPut(Items.NETHERITE_AXE,Items.NETHERITE_SCRAP);
 			tryPut(Items.NETHERITE_SHOVEL,Items.NETHERITE_SCRAP);
 			tryPut(Items.NETHERITE_PICKAXE,Items.NETHERITE_SCRAP);
 			tryPut(Items.NETHERITE_SWORD,Items.NETHERITE_SCRAP);
 			tryPut(Items.NETHERITE_HOE,Items.NETHERITE_SCRAP);
 
-			// Add shield to unbreakable list
+			// Add shield' repair materials
 			tryPut(Items.SHIELD,ItemTags.STONE_TOOL_MATERIALS);
 
 
