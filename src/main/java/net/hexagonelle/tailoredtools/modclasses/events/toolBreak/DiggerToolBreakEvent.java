@@ -8,6 +8,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -28,9 +30,10 @@ public class DiggerToolBreakEvent {
 		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 
 		if (unbreakableToolsList.contains(itemStack.getItem())) {
-			Tool tool = (Tool) itemStack.get(DataComponents.TOOL);
+			Tool tool = itemStack.get(DataComponents.TOOL);
+
+			int maxDamage=itemStack.getMaxDamage();
 			int currentDamage = itemStack.getDamageValue();
-			int maxDamage = itemStack.getMaxDamage();
 			int newDamage = tool.damagePerBlock();
 
 			if (level instanceof ServerLevel serverlevel) {

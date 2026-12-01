@@ -46,6 +46,13 @@ public final class ModUnbreakableToolsSingleton {
 			unbreakableTools.add(Items.IRON_SWORD);
 			unbreakableTools.add(Items.IRON_HOE);
 
+			// Add iron tools to unbreakable list
+			unbreakableTools.add(Items.GOLDEN_AXE);
+			unbreakableTools.add(Items.GOLDEN_SHOVEL);
+			unbreakableTools.add(Items.GOLDEN_PICKAXE);
+			unbreakableTools.add(Items.GOLDEN_SWORD);
+			unbreakableTools.add(Items.GOLDEN_HOE);
+
 			// Add diamond tools to unbreakable list
 			unbreakableTools.add(Items.DIAMOND_AXE);
 			unbreakableTools.add(Items.DIAMOND_SHOVEL);

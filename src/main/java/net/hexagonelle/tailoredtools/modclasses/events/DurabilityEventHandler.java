@@ -5,11 +5,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
@@ -18,7 +14,6 @@ import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 
 import org.slf4j.Logger;
 
@@ -36,14 +31,14 @@ public class DurabilityEventHandler {
         "shovel",
         "hoe"
     );
-    private static final List<Float> toolDamage = List.of(
+    private static final List<Float> toolAttackDamage = List.of(
         4.0F,
         8.0F,
         6.0F,
         4.5F,
         0.0F
     );
-    private static final List<Float> toolSpeed = List.of(
+    private static final List<Float> toolAttackSpeed = List.of(
         -2.8F,
         -3.0F,
         -2.4F,
@@ -75,7 +70,7 @@ public class DurabilityEventHandler {
     private static Map<String,Float> getAttackDamageMap(){
         for(int i=0;i<toolTypes.size();i++){
             String tool = "golden_" + toolTypes.get(i);
-            float attackDamage = toolDamage.get(i);
+            float attackDamage = toolAttackDamage.get(i);
             attackDamageMap.put(tool,attackDamage);
         }
         return attackDamageMap;
@@ -84,7 +79,7 @@ public class DurabilityEventHandler {
     private static Map<String,Float> getAttackSpeedMap(){
         for(int i=0;i<toolTypes.size();i++){
             String tool = "golden_" + toolTypes.get(i);
-            float attackSpeed = toolSpeed.get(i);
+            float attackSpeed = toolAttackSpeed.get(i);
             attackSpeedMap.put(tool,attackSpeed);
         }
         return attackSpeedMap;

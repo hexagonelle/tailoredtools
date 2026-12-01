@@ -12,40 +12,26 @@ import net.minecraft.world.item.ItemStack;
 
 public class BreakMessages {
 
-	private static void sendClientBreakMessage(Player player, ItemStack itemStack, String message){
-		SoundEvent breakSound = itemStack.getBreakingSound();
-		player.playSound(breakSound);
-		if (player.level().isClientSide){
-			player.createCommandSourceStack().sendChatMessage(
-				new OutgoingChatMessage.Player(constructMessage(message)),
-				false,
-				ChatType.bind(ChatType.SAY_COMMAND,player)
-			);
-		}
-	}
-
-	private static void sendServerBreakMessage(ServerPlayer player, ItemStack itemStack, String message){
+	private static void sendBreakMessage(Player player, ItemStack itemStack, String message){
 		SoundEvent breakSound = itemStack.getBreakingSound();
 		player.playNotifySound(breakSound, SoundSource.PLAYERS,1.0F,1.0F);
-		if (!player.level().isClientSide){
-			player.createCommandSourceStack().sendSystemMessage(Component.literal(message));
-		}
+		player.createCommandSourceStack().sendSystemMessage(Component.literal(message));
 	}
 
 	private static PlayerChatMessage constructMessage(String message){
 		return PlayerChatMessage.system(message);
 	}
 
-	public static void toolBlockModifyFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void toolBlockModifyFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This tool is too broken to do affect blocks!"
 		);
 	}
 
-	public static void toolDigFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void toolDigFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This tool is too broken to mine!"
@@ -53,15 +39,15 @@ public class BreakMessages {
 	}
 
 	public static void flintAndSteelIgniteFailure(Player player, ItemStack itemStack){
-		sendClientBreakMessage(
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This flint and steel has no spark left!"
 		);
 	}
 
-	public static void weaponAttackFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void weaponAttackFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"Your weapon cannot strike without breaking!"
@@ -69,23 +55,23 @@ public class BreakMessages {
 	}
 
 	public static void bowFireFailure(Player player, ItemStack itemStack){
-		sendClientBreakMessage(
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This bow will snap if you use it again!"
 		);
 	}
 
-	public static void crossBowFireFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void crossBowFireFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This bow will snap if you use it again!"
 		);
 	}
 
-	public static void shearBlockFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void shearBlockFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"These shears cannot break any more blocks!"
@@ -93,15 +79,15 @@ public class BreakMessages {
 	}
 
 	public static void shearSheepFailure(Player player, ItemStack itemStack){
-		sendClientBreakMessage(
+		sendBreakMessage(
 			player,
 			itemStack,
 			"These shears cannot shear sheep!"
 		);
 	}
 
-	public static void shieldBlockFailure(ServerPlayer player, ItemStack itemStack){
-		sendServerBreakMessage(
+	public static void shieldBlockFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This shield is too broken to block!"
@@ -109,7 +95,7 @@ public class BreakMessages {
 	}
 
 	public static void tridentThrowFailure(Player player, ItemStack itemStack){
-		sendClientBreakMessage(
+		sendBreakMessage(
 			player,
 			itemStack,
 			"This trident is too broken to be thrown!"
