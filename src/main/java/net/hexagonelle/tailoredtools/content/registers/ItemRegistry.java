@@ -5,11 +5,16 @@ import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
 import net.hexagonelle.tailoredtools.content.suppliers.ItemSuppliers;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.codehaus.plexus.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hexagonelle.tailoredtools.content.registers.CreativeTabRegistry.ITEM_MODTAB_MAP;
@@ -94,42 +99,68 @@ public class ItemRegistry {
 		registerItem(blockId,()-> ItemSuppliers.createBlockItem(blockId));
 	}
 
-	public static void registerFruitItem(
-		String fruitId,
-		String fruitName,
-		String creativeTabId
+	public static void registerToolItem(
+		String toolMaterial,
+		String toolTypeName,
+		Supplier<Item> itemSupplier
 	){
-		registerItem(
-			fruitId,
-			fruitName,
-			ItemSuppliers::createFruitItem,
-			ItemModelMethodArgPair.storeSimpleItemArgs(fruitId),
-			creativeTabId
+		registerSimpleItem(
+			toolMaterial + "_" + toolTypeName,
+			StringUtils.capitalise(toolMaterial) + " " + StringUtils.capitalise(toolTypeName),
+			itemSupplier,
+			"tailored_tools"
 		);
 	}
 
-	public static void registerSignItem(
-		String woodType,
-		String creativeTabId
-	){
-		registerItem(
-			woodType + "_sign",
-			() -> ItemSuppliers.createSignItem(woodType),
-			ItemModelMethodArgPair.storeSignItemArgs(woodType),
-			creativeTabId
+	public static void registerDrillItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"drill",
+			() -> ItemSuppliers.createDrillItem(toolTier)
 		);
 	}
 
-	public static void registerHangingSignItem(
-		String woodType,
-		String creativeTabId
-	){
-		registerItem(
-			woodType + "_hanging_sign",
-			() -> ItemSuppliers.createHangingSignItem(woodType),
-			ItemModelMethodArgPair.storeHangingSignItemArgs(woodType),
-			creativeTabId
+	public static void registerPaxelItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"paxel",
+			() -> ItemSuppliers.createPaxelItem(toolTier)
 		);
+	}
+
+	public static void registerMattockItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"mattock",
+			() -> ItemSuppliers.createMattockItem(toolTier)
+		);
+	}
+
+	public static void registerMattockAllTiers(){
+		registerMattockItem("wooden", Tiers.WOOD);
+		registerMattockItem("stone", Tiers.STONE);
+		registerMattockItem("iron", Tiers.IRON);
+		registerMattockItem("golden", Tiers.GOLD);
+		registerMattockItem("diamond", Tiers.DIAMOND);
+		registerMattockItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerPaxelAllTiers(){
+		registerPaxelItem("wooden", Tiers.WOOD);
+		registerPaxelItem("stone", Tiers.STONE);
+		registerPaxelItem("iron", Tiers.IRON);
+		registerPaxelItem("golden", Tiers.GOLD);
+		registerPaxelItem("diamond", Tiers.DIAMOND);
+		registerPaxelItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerDrillAllTiers(){
+		registerDrillItem("wooden", Tiers.WOOD);
+		registerDrillItem("stone", Tiers.STONE);
+		registerDrillItem("iron", Tiers.IRON);
+		registerDrillItem("golden", Tiers.GOLD);
+		registerDrillItem("diamond", Tiers.DIAMOND);
+		registerDrillItem("netherite", Tiers.NETHERITE);
 	}
 
 

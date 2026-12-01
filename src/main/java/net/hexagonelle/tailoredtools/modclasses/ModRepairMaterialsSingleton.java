@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.modclasses.items;
+package net.hexagonelle.tailoredtools.modclasses;
 
 import com.ibm.icu.impl.Pair;
 import net.hexagonelle.tailoredtools.Config;

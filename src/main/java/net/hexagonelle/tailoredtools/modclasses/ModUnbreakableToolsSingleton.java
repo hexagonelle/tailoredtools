@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.modclasses.items;
+package net.hexagonelle.tailoredtools.modclasses;
 
 import java.util.ArrayList;
 import java.util.List;
