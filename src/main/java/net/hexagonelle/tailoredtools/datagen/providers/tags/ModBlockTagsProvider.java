@@ -6,15 +6,18 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
+import static net.hexagonelle.tailoredtools.content.ModBlockTags.*;
 import static net.hexagonelle.tailoredtools.content.registers.BlockRegistry.BLOCK_MAP;
 import static net.minecraft.tags.BlockTags.*;
 
@@ -23,8 +26,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.@NotNull Provider provider) {
 
-		tag(ModBlockTags.MINEABLE_WITH_DRILL).addTags(MINEABLE_WITH_PICKAXE,MINEABLE_WITH_SHOVEL);
-
+		tag(MINEABLE_WITH_DRILL).addTags(MINEABLE_WITH_PICKAXE,MINEABLE_WITH_SHOVEL);
+		tag(Tags.Blocks.NEEDS_GOLD_TOOL).addTag(NEEDS_IRON_TOOL);
+		tag(INCORRECT_FOR_GOLD_TOOL).addTag(INCORRECT_FOR_IRON_TOOL).replace();
 	}
 
 	public ModBlockTagsProvider(
