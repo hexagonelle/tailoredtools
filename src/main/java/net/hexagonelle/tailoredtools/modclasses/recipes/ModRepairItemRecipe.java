@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.RecipeMatcher;
+import org.jetbrains.annotations.NonBlocking;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -42,20 +43,28 @@ public class ModRepairItemRecipe implements CraftingRecipe {
         return CraftingBookCategory.MISC;
     }
 
+    private ArrayList<ItemStack> nonEmptyItemsFromInput(
+        @NotNull CraftingInput craftingInput
+    ){
+        ArrayList<ItemStack> nonEmptyItems = new ArrayList<>(craftingInput.ingredientCount());
+        for(ItemStack craftingInputItemStack : craftingInput.items()){
+            if (!craftingInputItemStack.isEmpty()){ nonEmptyItems.add(craftingInputItemStack); }
+        }
+        return nonEmptyItems;
+    }
+
     @Override
     public boolean matches(@NotNull CraftingInput craftingInput, @NotNull Level level) {
-
-        ArrayList<ItemStack> nonEmptyItems = new ArrayList<>(craftingInput.ingredientCount());
-        for (var item : craftingInput.items()){
-            if (!item.isEmpty()){ nonEmptyItems.add(item); }
-        }
-        return RecipeMatcher.findMatches(nonEmptyItems, this.ingredients) != null;
+        return RecipeMatcher.findMatches(
+            nonEmptyItemsFromInput(craftingInput),
+            this.ingredients
+        ) != null;
     }
 
     @Override
     public @NotNull ItemStack assemble(@NotNull CraftingInput craftingInput, HolderLookup.@NotNull Provider provider) {
 
-        List<ItemStack> inputList = craftingInput.items();
+        ArrayList<ItemStack> inputList = nonEmptyItemsFromInput(craftingInput);
         ItemStack toolStack;
         if(inputList.getFirst().getItem()==toolIngredient.getItems()[0].getItem()){
             toolStack = inputList.getFirst();
