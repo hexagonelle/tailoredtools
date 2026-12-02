@@ -12,7 +12,7 @@ public class ModCreativeTabs {
 			"Tailored Tools",
 			() -> CreativeTabSuppliers.createCreativeTab(
 				"tailoredtools_tab",
-				"apple_sapling"
+				"apple"
 			)
 		);
 

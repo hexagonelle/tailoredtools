@@ -14,15 +14,15 @@ public class MattockItem extends DiggerItem {
         super(tier, ModBlockTags.MINEABLE_WITH_MATTOCK, properties);
     }
 
-@Override
-public boolean canPerformAction(
-    @NotNull ItemStack itemStack,
-    @NotNull ItemAbility itemAbility
-){
-    boolean canPerformAxeActions = ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
-    boolean canPerformHoeActions = ItemAbilities.DEFAULT_HOE_ACTIONS.contains(itemAbility);
+    @Override
+    public boolean canPerformAction(
+        @NotNull ItemStack itemStack,
+        @NotNull ItemAbility itemAbility
+    ){
+        boolean canPerformAxeActions = ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
+        boolean canPerformHoeActions = ItemAbilities.DEFAULT_HOE_ACTIONS.contains(itemAbility);
 
-    return canPerformAxeActions
-        || canPerformHoeActions;
-}
+        return canPerformAxeActions
+            || canPerformHoeActions;
+    }
 }
