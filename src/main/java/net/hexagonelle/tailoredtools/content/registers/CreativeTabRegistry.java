@@ -2,9 +2,12 @@ package net.hexagonelle.tailoredtools.content.registers;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.ModCreativeTabs;
+import net.hexagonelle.tailoredtools.content.suppliers.CreativeTabSuppliers;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -32,6 +35,12 @@ public class CreativeTabRegistry {
 		ModCreativeTabs.init();
 	}
 
+
+
+
+
+
+
 	// registers a creative tab and places the corresponding RegistryObject in the HashMap by itemId
 	public static void registerCreativeTab(
 		String creativeTabId,
@@ -41,12 +50,33 @@ public class CreativeTabRegistry {
 	}
 
 	// registers a creative tab and places the corresponding RegistryObject in the HashMap by itemId
-	public static void registerCreativeTab(
+	public static void registerCreativeTabVanillaIcon(
 		String creativeTabId,
 		String creativeTabName,
-		Supplier<CreativeModeTab> creativeTabSupplier
+		String iconItemId
 	){
-		registerCreativeTab(creativeTabId,creativeTabSupplier);
+		registerCreativeTab(
+			creativeTabId,
+			() -> CreativeTabSuppliers.creativeTabSupplierVanillaIcon(
+				creativeTabId,
+				iconItemId
+			)
+		);
+		assignCreativeTabNames(creativeTabId,creativeTabName);
+	}
+
+	// registers a creative tab and places the corresponding RegistryObject in the HashMap by itemId
+	public static void registerCreativeTabModIcon(
+		String creativeTabId,
+		String creativeTabName,
+		String iconItemId
+	){
+		registerCreativeTab(
+			creativeTabId,
+			() -> CreativeTabSuppliers.creativeTabSupplierModIcon(
+				creativeTabId,
+				iconItemId)
+		);
 		assignCreativeTabNames(creativeTabId,creativeTabName);
 	}
 

@@ -4,6 +4,8 @@ import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
 import net.hexagonelle.tailoredtools.content.suppliers.ItemSuppliers;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
@@ -41,6 +43,14 @@ public class ItemRegistry {
 	// This method will register all the items listed in ModItems
 	static {
 		ModItems.init();
+	}
+
+	// HELPER METHODS FOR GETTING ITEMS //
+	public static Item getVanilla(String itemId){
+		return BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+	}
+	public static Item getModded(String itemId){
+		return ITEM_MAP.get(itemId).get();
 	}
 
 	// METHODS TO REGISTER ITEMS //

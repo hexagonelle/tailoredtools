@@ -2,6 +2,8 @@ package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
+import net.minecraft.client.multiplayer.chat.report.ReportEnvironment;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FlintAndSteelItem;
@@ -23,7 +25,9 @@ public class FlintAndSteelBreakEventHandler {
 			int currentDamage = itemStack.getDamageValue();
 
 			if(currentDamage + 1 >= maxDamage){
-				BreakMessages.flintAndSteelIgniteFailure(player,itemStack);
+				if(player instanceof ServerPlayer) {
+					BreakMessages.flintAndSteelIgniteFailure(player, itemStack);
+				}
 				event.setCancellationResult(InteractionResult.FAIL);
 				event.setCanceled(true);
 			}
