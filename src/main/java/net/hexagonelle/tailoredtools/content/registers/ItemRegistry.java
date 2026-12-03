@@ -108,7 +108,7 @@ public class ItemRegistry {
 			toolMaterial + "_" + toolTypeName,
 			StringUtils.capitalise(toolMaterial) + " " + StringUtils.capitalise(toolTypeName),
 			itemSupplier,
-			"tailored_tools"
+			"tailoredtools_tab"
 		);
 	}
 
