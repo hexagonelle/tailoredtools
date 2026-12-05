@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -26,7 +27,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 		tag(MINEABLE_WITH_DRILL).addTags(MINEABLE_WITH_PICKAXE,MINEABLE_WITH_SHOVEL);
 		tag(MINEABLE_WITH_PAXEL).addTags(MINEABLE_WITH_PICKAXE,MINEABLE_WITH_AXE,MINEABLE_WITH_SHOVEL);
-		tag(MINEABLE_WITH_MATTOCK).addTags(MINEABLE_WITH_AXE,MINEABLE_WITH_HOE);
+		tag(MINEABLE_WITH_MATTOCK).addTags(MINEABLE_WITH_AXE,MINEABLE_WITH_HOE,WOOL);
+		tag(MINEABLE_WITH_MATTOCK).add(Blocks.COBWEB);
 
 		tag(Tags.Blocks.NEEDS_GOLD_TOOL).addTag(NEEDS_IRON_TOOL);
 		tag(INCORRECT_FOR_GOLD_TOOL).addTag(INCORRECT_FOR_IRON_TOOL).replace();

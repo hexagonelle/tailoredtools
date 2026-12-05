@@ -1,6 +1,8 @@
 {
   "values": [
     "#minecraft:mineable/axe",
-    "#minecraft:mineable/hoe"
+    "#minecraft:mineable/hoe",
+    "#minecraft:wool",
+    "minecraft:cobweb"
   ]
 }
