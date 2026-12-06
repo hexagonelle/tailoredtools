@@ -34,7 +34,7 @@ public class DrillItem extends DiggerItem {
 		Properties properties
 	){
 		super(tier, mineableBlocks, properties);
-		this.speed = tier.getSpeed()*9;
+		this.speed = tier.getSpeed()/8;
 	}
 
 	public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {

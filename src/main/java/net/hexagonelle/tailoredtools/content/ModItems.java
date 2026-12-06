@@ -8,6 +8,7 @@ public class ModItems {
 		registerDrillAllTiers();
 		registerMattockAllTiers();
 		registerPaxelAllTiers();
+		registerFellingAxeAllTiers();
 
 	}
 }

@@ -1,6 +1,7 @@
 package net.hexagonelle.tailoredtools.content.suppliers;
 
 import net.hexagonelle.tailoredtools.modclasses.items.DrillItem;
+import net.hexagonelle.tailoredtools.modclasses.items.FellingAxeItem;
 import net.hexagonelle.tailoredtools.modclasses.items.MattockItem;
 import net.hexagonelle.tailoredtools.modclasses.items.PaxelItem;
 import net.minecraft.world.item.*;
@@ -23,4 +24,5 @@ public class ItemSuppliers {
 	}
 	public static Item createPaxelItem(Tier tier){ return new PaxelItem(tier, new Item.Properties()); }
 	public static Item createMattockItem(Tier tier){ return new MattockItem(tier, new Item.Properties()); }
+	public static Item createFellinAxeItem(Tier tier){ return new FellingAxeItem(tier, new Item.Properties()); }
 }

@@ -146,6 +146,14 @@ public class ItemRegistry {
 		);
 	}
 
+	public static void registerFellingAxeItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"felling_axe",
+			() -> ItemSuppliers.createFellinAxeItem(toolTier)
+		);
+	}
+
 	public static void registerMattockAllTiers(){
 		registerMattockItem("wooden", Tiers.WOOD);
 		registerMattockItem("stone", Tiers.STONE);
@@ -171,6 +179,15 @@ public class ItemRegistry {
 		registerDrillItem("golden", Tiers.GOLD);
 		registerDrillItem("diamond", Tiers.DIAMOND);
 		registerDrillItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerFellingAxeAllTiers(){
+		registerFellingAxeItem("wooden", Tiers.WOOD);
+		registerFellingAxeItem("stone", Tiers.STONE);
+		registerFellingAxeItem("iron", Tiers.IRON);
+		registerFellingAxeItem("golden", Tiers.GOLD);
+		registerFellingAxeItem("diamond", Tiers.DIAMOND);
+		registerFellingAxeItem("netherite", Tiers.NETHERITE);
 	}
 
 
