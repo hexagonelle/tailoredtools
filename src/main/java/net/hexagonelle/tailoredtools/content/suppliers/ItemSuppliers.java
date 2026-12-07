@@ -1,9 +1,6 @@
 package net.hexagonelle.tailoredtools.content.suppliers;
 
-import net.hexagonelle.tailoredtools.modclasses.items.DrillItem;
-import net.hexagonelle.tailoredtools.modclasses.items.FellingAxeItem;
-import net.hexagonelle.tailoredtools.modclasses.items.MattockItem;
-import net.hexagonelle.tailoredtools.modclasses.items.PaxelItem;
+import net.hexagonelle.tailoredtools.modclasses.items.*;
 import net.minecraft.world.item.*;
 
 import static net.hexagonelle.tailoredtools.content.registers.BlockRegistry.BLOCK_MAP;
@@ -24,5 +21,9 @@ public class ItemSuppliers {
 	}
 	public static Item createPaxelItem(Tier tier){ return new PaxelItem(tier, new Item.Properties()); }
 	public static Item createMattockItem(Tier tier){ return new MattockItem(tier, new Item.Properties()); }
-	public static Item createFellinAxeItem(Tier tier){ return new FellingAxeItem(tier, new Item.Properties()); }
+	public static Item createFellingAxeItem(Tier tier){ return new FellingAxeItem(tier, new Item.Properties()); }
+	public static Item createHammerItem(Tier tier){ return new HammerItem(tier, new Item.Properties()); }
+	public static Item createScytheItem(Tier tier){ return new ScytheItem(tier, new Item.Properties()); }
+	public static Item createSickleItem(Tier tier){ return new SickleItem(tier, new Item.Properties()); }
+	public static Item createUneartherItem(Tier tier){ return new UneartherItem(tier, new Item.Properties()); }
 }

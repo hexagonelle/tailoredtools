@@ -14,9 +14,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.codehaus.plexus.util.StringUtils;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hexagonelle.tailoredtools.content.registers.CreativeTabRegistry.ITEM_MODTAB_MAP;
@@ -150,7 +148,39 @@ public class ItemRegistry {
 		registerToolItem(
 			toolMaterial,
 			"felling_axe",
-			() -> ItemSuppliers.createFellinAxeItem(toolTier)
+			() -> ItemSuppliers.createFellingAxeItem(toolTier)
+		);
+	}
+
+	public static void registerHammerItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"hammer",
+			() -> ItemSuppliers.createHammerItem(toolTier)
+		);
+	}
+
+	public static void registerScytheItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"scythe",
+			() -> ItemSuppliers.createScytheItem(toolTier)
+		);
+	}
+
+	public static void registerSickleItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"sickle",
+			() -> ItemSuppliers.createSickleItem(toolTier)
+		);
+	}
+
+	public static void registerUneartherItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"unearther",
+			() -> ItemSuppliers.createUneartherItem(toolTier)
 		);
 	}
 
@@ -188,6 +218,42 @@ public class ItemRegistry {
 		registerFellingAxeItem("golden", Tiers.GOLD);
 		registerFellingAxeItem("diamond", Tiers.DIAMOND);
 		registerFellingAxeItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerHammerAllTiers(){
+		registerHammerItem("wooden", Tiers.WOOD);
+		registerHammerItem("stone", Tiers.STONE);
+		registerHammerItem("iron", Tiers.IRON);
+		registerHammerItem("golden", Tiers.GOLD);
+		registerHammerItem("diamond", Tiers.DIAMOND);
+		registerHammerItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerScytheAllTiers(){
+		registerScytheItem("wooden", Tiers.WOOD);
+		registerScytheItem("stone", Tiers.STONE);
+		registerScytheItem("iron", Tiers.IRON);
+		registerScytheItem("golden", Tiers.GOLD);
+		registerScytheItem("diamond", Tiers.DIAMOND);
+		registerScytheItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerSickleAllTiers(){
+		registerSickleItem("wooden", Tiers.WOOD);
+		registerSickleItem("stone", Tiers.STONE);
+		registerSickleItem("iron", Tiers.IRON);
+		registerSickleItem("golden", Tiers.GOLD);
+		registerSickleItem("diamond", Tiers.DIAMOND);
+		registerSickleItem("netherite", Tiers.NETHERITE);
+	}
+
+	public static void registerUneartherAllTiers(){
+		registerUneartherItem("wooden", Tiers.WOOD);
+		registerUneartherItem("stone", Tiers.STONE);
+		registerUneartherItem("iron", Tiers.IRON);
+		registerUneartherItem("golden", Tiers.GOLD);
+		registerUneartherItem("diamond", Tiers.DIAMOND);
+		registerUneartherItem("netherite", Tiers.NETHERITE);
 	}
 
 

@@ -74,7 +74,7 @@ public class FellingAxeItem extends AxeItem{
 						if (visited.add(immutable)) {
 							queue.add(immutable);
 						}
-					} else if (isFoliage(neighborState) && foliage.add(neighbor.immutable()) && foliage.size() > 3) {
+					} else if ((isFoliage(neighborState) || isShroomLight(neighborState)) && foliage.add(neighbor.immutable()) && foliage.size() > 3) {
 						return true;
 					}
 				}
@@ -100,13 +100,24 @@ public class FellingAxeItem extends AxeItem{
 			return state.is(BlockTags.LOGS) || state.is(Blocks.MUSHROOM_STEM);
 		}
 
+		private static boolean isShroomLight(BlockState state) {
+		return isShroomLight(state, null);
+	}
+
+		private static boolean isShroomLight(BlockState state, @Nullable TreeBreakResult result) {
+			if (result != null && result.firstShroomLight != null) {
+				return state.getBlock() == result.firstShroomLight;
+			}
+			return state.getBlock() == Blocks.SHROOMLIGHT;
+		}
+
 		private static boolean isFoliage(BlockState state) {
 			return isFoliage(state, null);
 		}
 
 		private static boolean isFoliage(BlockState state, @Nullable TreeBreakResult result) {
 			// TODO: Add a tag to allow more things to be recognized as foliage?
-			if (state.getBlock() == Blocks.SHROOMLIGHT) {
+			if(state.is(BlockTags.WART_BLOCKS)){
 				return true;
 			}
 
@@ -148,7 +159,8 @@ public class FellingAxeItem extends AxeItem{
 
 						boolean isLog = isLog(localState, result);
 						boolean isFoliage = !isLog && isFoliage(localState, result);
-						if (!isLog && !isFoliage) {
+						boolean isShroomLight = isShroomLight(localState, result);
+						if (!isLog && !isFoliage && !isShroomLight) {
 							continue;
 						}
 
@@ -158,6 +170,9 @@ public class FellingAxeItem extends AxeItem{
 						}
 						if (isFoliage && result.firstFoliage == null) {
 							result.firstFoliage = localBlock;
+						}
+						if (isShroomLight && result.firstShroomLight == null) {
+							result.firstShroomLight = localBlock;
 						}
 
 						float localHardness = localState.getDestroySpeed(world, localPos);
@@ -191,6 +206,7 @@ public class FellingAxeItem extends AxeItem{
 			int maxDepth;
 			@Nullable Block firstLog;
 			@Nullable Block firstFoliage;
+			@Nullable Block firstShroomLight;
 
 			private TreeBreakResult(ItemStack tool, Player player) {
 				this.tool = tool;
