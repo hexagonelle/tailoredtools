@@ -74,7 +74,10 @@ public class FellingAxeItem extends AxeItem{
 						if (visited.add(immutable)) {
 							queue.add(immutable);
 						}
-					} else if ((isFoliage(neighborState) || isShroomLight(neighborState)) && foliage.add(neighbor.immutable()) && foliage.size() > 3) {
+					} else if ((isFoliage(neighborState)
+						|| isShroomLight(neighborState)
+						)
+						&& foliage.add(neighbor.immutable()) && foliage.size() > 3) {
 						return true;
 					}
 				}
@@ -158,9 +161,12 @@ public class FellingAxeItem extends AxeItem{
 						Block localBlock = localState.getBlock();
 
 						boolean isLog = isLog(localState, result);
-						boolean isFoliage = !isLog && isFoliage(localState, result);
+					boolean isFoliage = !isLog && isFoliage(localState, result);
 						boolean isShroomLight = isShroomLight(localState, result);
-						if (!isLog && !isFoliage && !isShroomLight) {
+						if ((!isLog && !isFoliage)
+							&& !isShroomLight
+						)
+					{
 							continue;
 						}
 

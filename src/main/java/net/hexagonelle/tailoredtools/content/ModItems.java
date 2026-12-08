@@ -13,6 +13,7 @@ public class ModItems {
 		registerScytheAllTiers();
 		registerSickleAllTiers();
 		registerUneartherAllTiers();
+		registerAllHardenedItems();
 
 	}
 }

@@ -1,5 +1,6 @@
 package net.hexagonelle.tailoredtools.content.registers;
 
+import com.ibm.icu.impl.Pair;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
@@ -49,6 +50,13 @@ public class ItemRegistry {
 	}
 	public static Item getModded(String itemId){
 		return ITEM_MAP.get(itemId).get();
+	}
+	public static DeferredItem<Item> getModdedDeferred(String itemId){
+		return ITEM_MAP.get(itemId);
+	}
+	public static Item getItem(Pair<String,Boolean> itemIsVanillaPair){
+		if(itemIsVanillaPair.second){ return getVanilla(itemIsVanillaPair.first); }
+		return getModded(itemIsVanillaPair.first);
 	}
 
 	// METHODS TO REGISTER ITEMS //
@@ -145,10 +153,12 @@ public class ItemRegistry {
 	}
 
 	public static void registerFellingAxeItem(String toolMaterial, Tier toolTier){
-		registerToolItem(
-			toolMaterial,
-			"felling_axe",
-			() -> ItemSuppliers.createFellingAxeItem(toolTier)
+
+		registerSimpleItem(
+			toolMaterial + "_" + "felling_axe",
+			StringUtils.capitalise(toolMaterial) + " Felling Axe",
+			() -> ItemSuppliers.createFellingAxeItem(toolTier),
+			"tailoredtools_tab"
 		);
 	}
 
@@ -181,6 +191,15 @@ public class ItemRegistry {
 			toolMaterial,
 			"unearther",
 			() -> ItemSuppliers.createUneartherItem(toolTier)
+		);
+	}
+
+	public static void registerHardenedItem(String hardenedMaterial){
+		registerSimpleItem(
+			"hardened_" + hardenedMaterial,
+			"Hardened " + StringUtils.capitalise(hardenedMaterial),
+			ItemSuppliers::simpleItem,
+			"tailoredtools_tab"
 		);
 	}
 
@@ -256,6 +275,12 @@ public class ItemRegistry {
 		registerUneartherItem("netherite", Tiers.NETHERITE);
 	}
 
-
+	public static void registerAllHardenedItems(){
+		registerHardenedItem("wood");
+		registerHardenedItem("stone");
+		registerHardenedItem("iron");
+		registerHardenedItem("gold");
+		registerHardenedItem("diamond");
+	}
 
 }
