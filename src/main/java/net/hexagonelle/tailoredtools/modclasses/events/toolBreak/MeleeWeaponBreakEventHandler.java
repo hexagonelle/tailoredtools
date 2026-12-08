@@ -38,7 +38,7 @@ public class MeleeWeaponBreakEventHandler {
 
 			ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 
-			boolean isUnbreakable = unbreakableToolsList.contains(itemStack.getItem());
+			boolean isUnbreakable = unbreakableToolsList.unbreakableCondition(itemStack.getItem());
 			boolean wouldDamageBreakTool = currentDamage + newDamage >= maxDamage;
 			boolean cancelDamageCondition = isUnbreakable && wouldDamageBreakTool;
 

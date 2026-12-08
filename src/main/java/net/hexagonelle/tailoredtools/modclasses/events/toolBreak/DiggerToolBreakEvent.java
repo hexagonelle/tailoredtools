@@ -27,12 +27,12 @@ public class DiggerToolBreakEvent {
 
 		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 
-		if (unbreakableToolsList.contains(itemStack.getItem())) {
+		if (unbreakableToolsList.unbreakableCondition(itemStack.getItem())) {
 			Tool tool = itemStack.get(DataComponents.TOOL);
 
 			int maxDamage=itemStack.getMaxDamage();
 			int currentDamage = itemStack.getDamageValue();
-			int newDamage = tool.damagePerBlock();
+			int newDamage = tool != null ? tool.damagePerBlock() : 0;
 
 			if (level instanceof ServerLevel serverlevel) {
 				newDamage = EnchantmentHelper.processDurabilityChange(serverlevel, itemStack, newDamage);

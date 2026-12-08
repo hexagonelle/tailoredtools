@@ -1,6 +1,7 @@
 package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -15,20 +16,21 @@ import net.neoforged.neoforge.event.entity.player.ArrowNockEvent;
 @EventBusSubscriber(modid = TailoredTools.MODID)
 public class RangedToolBreakEventHandler {
 
-	private static boolean wasBrokenArrowUsed = false;
-
 	@SubscribeEvent
 	public static void onLooseArrow (ArrowLooseEvent event){
 		Entity entity = event.getEntity();
 		ItemStack itemStack = event.getBow();
 
-		if(itemStack.getItem() instanceof CrossbowItem){
-			int currentDamage = itemStack.getDamageValue();
-			int maxDamage = itemStack.getMaxDamage();
-			if(currentDamage + 1 >= maxDamage && entity instanceof Player player){
-				event.setCharge(-1);
-				BreakMessages.crossBowFireFailure((ServerPlayer) player,itemStack);
-				event.setCanceled(true);
+		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
+		if(itemStack.getItem() instanceof CrossbowItem heldCrossbowItem){
+			if(unbreakableToolsList.unbreakableCondition(heldCrossbowItem)){
+				int currentDamage = itemStack.getDamageValue();
+				int maxDamage = itemStack.getMaxDamage();
+				if (currentDamage + 1 >= maxDamage && entity instanceof Player player) {
+					event.setCharge(-1);
+					BreakMessages.crossBowFireFailure((ServerPlayer) player, itemStack);
+					event.setCanceled(true);
+				}
 			}
 		}
 
@@ -41,16 +43,13 @@ public class RangedToolBreakEventHandler {
 		int currentDamage = itemStack.getDamageValue();
 		int maxDamage = itemStack.getMaxDamage();
 
-		if(currentDamage + 1 >= maxDamage && entity instanceof Player player){
-			BreakMessages.bowFireFailure(player,itemStack);
-			event.setCanceled(true);
-//			wasBrokenArrowUsed = true;
+		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
+		if(unbreakableToolsList.unbreakableCondition(itemStack.getItem())) {
+			if (currentDamage + 1 >= maxDamage && entity instanceof Player player) {
+				BreakMessages.bowFireFailure(player, itemStack);
+				event.setCanceled(true);
+			}
 		}
-
-//		if(wasBrokenArrowUsed){
-//			wasBrokenArrowUsed = false;
-//			event.setCanceled(true);
-//		}
 	}
 
 }

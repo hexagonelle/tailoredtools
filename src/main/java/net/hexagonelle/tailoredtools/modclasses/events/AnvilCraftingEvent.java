@@ -19,30 +19,6 @@ public class AnvilCraftingEvent {
 	private static List<Object> anvilRecipeList(
 		Pair<String,Boolean> leftItemPair,
 		Pair<String,Boolean> rightItemPair,
-		Pair<String,Boolean> outputItemPair
-	){
-		Item leftItem = ItemRegistry.getItem(leftItemPair);
-		Item rightItem = ItemRegistry.getItem(rightItemPair);
-		Item outputItem = ItemRegistry.getItem(outputItemPair);
-
-		return List.of(leftItem,rightItem,outputItem);
-	}
-
-	private static List<Object> anvilRecipeList(
-		String leftItemId,
-		String rightItemId,
-		Pair<String,Boolean> outputItemPair
-	){
-		DeferredItem<Item> leftItem = ItemRegistry.getModdedDeferred(leftItemId);
-		DeferredItem<Item> rightItem = ItemRegistry.getModdedDeferred(rightItemId);
-		Item outputItem = ItemRegistry.getItem(outputItemPair);
-
-		return List.of(leftItem,rightItem,outputItem);
-	}
-
-	private static List<Object> anvilRecipeList(
-		Pair<String,Boolean> leftItemPair,
-		Pair<String,Boolean> rightItemPair,
 		String outputItemId
 	){
 		Item leftItem = ItemRegistry.getItem(leftItemPair);

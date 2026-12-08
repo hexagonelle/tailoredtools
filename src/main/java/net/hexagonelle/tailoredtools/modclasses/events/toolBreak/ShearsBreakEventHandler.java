@@ -23,7 +23,7 @@ public class ShearsBreakEventHandler {
 		Player player = event.getPlayer();
 		ItemStack itemStack =  event.getItemStack();
 
-		if(itemStack.getItem() instanceof ShearsItem){
+		if(itemStack.getItem() instanceof ShearsItem heldShearsItem){
 			int maxDamage = itemStack.getMaxDamage();
 			int currentDamage = itemStack.getDamageValue();
 

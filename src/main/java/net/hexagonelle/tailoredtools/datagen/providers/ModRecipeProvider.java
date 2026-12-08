@@ -1,8 +1,10 @@
 package net.hexagonelle.tailoredtools.datagen.providers;
 
+import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
+import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairTieredRecipeBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -12,11 +14,15 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
+import org.spongepowered.asm.mixin.injection.struct.InjectorGroupInfo;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -29,18 +35,19 @@ public class ModRecipeProvider extends RecipeProvider {
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
 
-		repairTool(recipeOutput,Items.SHIELD,Ingredient.of(ItemTags.PLANKS));
-		repairTool(recipeOutput,Items.BOW,Ingredient.of(ItemTags.PLANKS));
-		repairTool(recipeOutput,Items.CROSSBOW,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.SHIELD);
+		repairTool(recipeOutput,Items.BOW,ItemTags.PLANKS);
+		repairTool(recipeOutput,Items.CROSSBOW,ItemTags.PLANKS);
 		repairTool(recipeOutput,Items.FISHING_ROD,Items.STICK);
 		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Items.CARROT);
 		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Items.WARPED_FUNGUS);
 		repairTool(recipeOutput,Items.FLINT_AND_STEEL,Items.FLINT);
 		repairTool(recipeOutput,Items.BRUSH,Items.COPPER_INGOT);
-		repairTool(recipeOutput,Items.MACE,Items.BREEZE_ROD);
+		repairTool(recipeOutput,Items.MACE);
 		repairTool(recipeOutput,Items.TRIDENT,Items.OXIDIZED_COPPER);
 		repairTool(recipeOutput,Items.SHEARS,Items.IRON_INGOT);
-		repairVanillaTools(recipeOutput);
+
+		repairAllVanillaTools(recipeOutput);
 
 		craftHardenedWood(recipeOutput);
 
@@ -51,31 +58,6 @@ public class ModRecipeProvider extends RecipeProvider {
 		craftAllSickles(recipeOutput);
 		craftAllUnearthers(recipeOutput);
 	}
-
-	private static final List<String> toolsList = List.of("sword","pickaxe","axe","shovel","hoe");
-	private static final List<String> toolMaterialsList = List.of(
-		"wooden",
-		"stone",
-		"iron",
-		"golden",
-		"diamond",
-		"netherite"
-	);
-	private static final List<String> hardenedMaterialsList = List.of(
-		"wood",
-		"stone",
-		"iron",
-		"gold",
-		"diamond"
-	);
-	private static final List<Ingredient> materialsList = List.of(
-		Ingredient.of(ItemTags.PLANKS),
-		Ingredient.of(ItemTags.STONE_TOOL_MATERIALS),
-		Ingredient.of(Items.IRON_INGOT),
-		Ingredient.of(Items.GOLD_INGOT),
-		Ingredient.of(Items.DIAMOND),
-		Ingredient.of(Items.NETHERITE_SCRAP)
-	);
 
 	protected static void repairTool(
 		RecipeOutput recipeOutput,
@@ -97,11 +79,11 @@ public class ModRecipeProvider extends RecipeProvider {
 	protected static void repairTool(
 		RecipeOutput recipeOutput,
 		Item tool,
-		Ingredient repairIngredient
+		TagKey<Item> repairMaterialTag
 	) {
 		new ModRepairRecipeBuilder(
 			Ingredient.of(tool),
-			repairIngredient
+			Ingredient.of(repairMaterialTag)
 		).save(
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
@@ -111,28 +93,39 @@ public class ModRecipeProvider extends RecipeProvider {
 		);
 	}
 
-	protected static void repairTools(
+	protected static void repairTool(
 		RecipeOutput recipeOutput,
-		String toolMaterial,
-		Ingredient repairIngredient
+		Item tool
 	){
-		toolsList.forEach(
-			(toolTypeString) -> {
-				String toolString = toolMaterial + "_" + toolTypeString;
-				Item toolItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(toolString));
-				repairTool(recipeOutput,toolItem,repairIngredient);
-			}
+		new ModRepairTieredRecipeBuilder(
+			Ingredient.of(tool)
+		).save(
+			recipeOutput,
+			ResourceLocation.fromNamespaceAndPath(
+				TailoredTools.MODID,
+				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+			)
 		);
+
 	}
 
-	protected static void repairVanillaTools(
+	protected static void repairToolAllMaterialTypes(
+		RecipeOutput recipeOutput,
+		String toolTypeString
+	){
+		for(Map.Entry<Tier,String> toolTierEntry : Const.toolTierPrefixMap.entrySet()){
+			String toolString = toolTierEntry.getValue() + "_" + toolTypeString;
+			Item toolItem = ItemRegistry.getVanilla(toolString);
+			repairTool(recipeOutput,toolItem);
+		}
+	}
+
+	protected static void repairAllVanillaTools(
 		RecipeOutput recipeOutput
 	){
-		for(int i=0;i<materialsList.size();i++){
-			Ingredient repairIngredient = materialsList.get(i);
-			repairTools(recipeOutput,toolMaterialsList.get(i),repairIngredient);
+		for(String toolTypeString : Const.tieredVanillaTools){
+			repairToolAllMaterialTypes(recipeOutput,toolTypeString);
 		}
-
 	}
 
 	protected static void craftHammer(
@@ -154,8 +147,12 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllHammers(RecipeOutput recipeOutput){
-		for(int i=0;i<hardenedMaterialsList.size();i++){
-			craftHammer(recipeOutput, toolMaterialsList.get(i),hardenedMaterialsList.get(i));
+		for(Tier craftedMaterialTier : Const.craftedToolTiers){
+			craftHammer(
+				recipeOutput,
+				Const.toolTierPrefixMap.get(craftedMaterialTier),
+				Const.toolTierMaterialMap.get(craftedMaterialTier)
+			);
 		}
 	}
 
@@ -178,8 +175,12 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllFellingAxes(RecipeOutput recipeOutput){
-		for(int i=0;i<hardenedMaterialsList.size();i++){
-			craftFellingAxe(recipeOutput, toolMaterialsList.get(i),hardenedMaterialsList.get(i));
+		for(Tier craftedMaterialTier : Const.craftedToolTiers){
+			craftFellingAxe(
+				recipeOutput,
+				Const.toolTierPrefixMap.get(craftedMaterialTier),
+				Const.toolTierMaterialMap.get(craftedMaterialTier)
+			);
 		}
 	}
 
@@ -202,8 +203,12 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllUnearthers(RecipeOutput recipeOutput){
-		for(int i=0;i<hardenedMaterialsList.size();i++){
-			craftUnearther(recipeOutput, toolMaterialsList.get(i),hardenedMaterialsList.get(i));
+		for(Tier craftedMaterialTier : Const.craftedToolTiers){
+			craftUnearther(
+				recipeOutput,
+				Const.toolTierPrefixMap.get(craftedMaterialTier),
+				Const.toolTierMaterialMap.get(craftedMaterialTier)
+			);
 		}
 	}
 
@@ -226,8 +231,12 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllSickles(RecipeOutput recipeOutput){
-		for(int i=0;i<hardenedMaterialsList.size();i++){
-			craftSickle(recipeOutput, toolMaterialsList.get(i),hardenedMaterialsList.get(i));
+		for(Tier craftedMaterialTier : Const.craftedToolTiers){
+			craftSickle(
+				recipeOutput,
+				Const.toolTierPrefixMap.get(craftedMaterialTier),
+				Const.toolTierMaterialMap.get(craftedMaterialTier)
+			);
 		}
 	}
 
@@ -253,8 +262,8 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllMattocks(RecipeOutput recipeOutput){
-		for(String toolPrefix : toolMaterialsList){
-			craftMattock(recipeOutput, toolPrefix);
+		for(Tier toolTier : Const.craftedToolTiers){
+			craftMattock(recipeOutput, Const.toolTierPrefixMap.get(toolTier));
 		}
 	}
 
@@ -281,8 +290,8 @@ public class ModRecipeProvider extends RecipeProvider {
 	}
 
 	protected static void craftAllPaxels(RecipeOutput recipeOutput){
-		for(String toolPrefix : toolMaterialsList){
-			craftPaxel(recipeOutput, toolPrefix);
+		for(Tier toolTier : Const.craftedToolTiers){
+			craftPaxel(recipeOutput, Const.toolTierPrefixMap.get(toolTier));
 		}
 	}
 

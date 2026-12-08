@@ -19,9 +19,8 @@ import java.util.Map;
 
 public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
 
-    private final Ingredient toolIngredient;
-    private final Ingredient repairMaterialIngredient;
     private final ItemStack result;
+    private final ModRepairItemRecipe recipe;
     protected final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
 
     public ModRepairRecipeBuilder(
@@ -32,9 +31,8 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
             RecipeCategory.TOOLS,
             new ModRepairItemRecipe(toolIngredient,repairMaterialIngredient).constructResult()
         );
-        this.toolIngredient = toolIngredient;
-        this.repairMaterialIngredient = repairMaterialIngredient;
-        this.result = new ModRepairItemRecipe(toolIngredient,repairMaterialIngredient).constructResult();
+        this.recipe = new ModRepairItemRecipe(toolIngredient,repairMaterialIngredient);
+        this.result = this.recipe.constructResult();
     }
 
     @Override
@@ -51,12 +49,7 @@ public class ModRepairRecipeBuilder extends ShapelessRecipeBuilder {
                 .rewards(AdvancementRewards.Builder.recipe(id))
                 .requirements(AdvancementRequirements.Strategy.OR);
         this.criteria.forEach(advancementBuilder::addCriterion);
-        // Our factory parameters are the result, the block state, and the ingredient.
-        ModRepairItemRecipe recipe = new ModRepairItemRecipe(
-            this.toolIngredient,
-            this.repairMaterialIngredient
-        );
         // Pass the id, the recipe, and the recipe advancement into the RecipeOutput.
-        output.accept(id, recipe, advancementBuilder.build(id.withPrefix("/recipe")));
+        output.accept(id, this.recipe, advancementBuilder.build(id.withPrefix("/recipe")));
     }
 }

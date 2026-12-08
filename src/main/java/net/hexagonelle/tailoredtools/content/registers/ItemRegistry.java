@@ -33,9 +33,6 @@ public class ItemRegistry {
 	// A method that will register the DeferredRegister.Item to the mod event bus
 	public static void register(IEventBus eventBus){ITEMS.register(eventBus);}
 
-
-//	public static DeferredItem<Item> ORANGE = ITEMS.register("orange", ItemSuppliers::createFruitItem);
-
 	// Creates a hashmap so that we can refer to a RegistryObject by a string
 	public static final HashMap<String, DeferredItem<Item>> ITEM_MAP = new HashMap<>();
 
@@ -45,9 +42,7 @@ public class ItemRegistry {
 	}
 
 	// HELPER METHODS FOR GETTING ITEMS //
-	public static Item getVanilla(String itemId){
-		return BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
-	}
+	public static Item getVanilla(String itemId){ return BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId)); }
 	public static Item getModded(String itemId){
 		return ITEM_MAP.get(itemId).get();
 	}

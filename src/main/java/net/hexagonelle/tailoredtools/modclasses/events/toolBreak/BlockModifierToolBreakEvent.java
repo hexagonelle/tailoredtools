@@ -21,7 +21,7 @@ public class BlockModifierToolBreakEvent {
 
 		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 
-		if (unbreakableToolsList.contains(itemStack.getItem())) {
+		if (unbreakableToolsList.unbreakableCondition(itemStack.getItem())) {
 			int currentDamage = itemStack.getDamageValue();
 			int maxDamage = itemStack.getMaxDamage();
 			if (currentDamage + 1 >= maxDamage) {
