@@ -13,11 +13,19 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.BooleanValue BLACKLIST_UNBREAKABLE = BUILDER
-        .comment("If 'useAsBlacklist' is true, all vanilla & tailored tools EXCEPT those listed below")
-        .comment("will NOT disappear but instead become unusable at 0 durability.")
-        .comment("If 'useAsBlacklist' is false, then ONLY the tools listed below will be unbreakable")
-        .define("useAsBlacklist",true);
+    public enum LIST_TYPES {
+        ADD_TO_WHITELIST,
+        REPLACE_WHITELIST,
+        BLACKLIST
+    }
+
+    public static final ModConfigSpec.ConfigValue<LIST_TYPES> UNBREAKABLE_LIST_TYPE = BUILDER
+        .comment("Options: ADD_TO_WHITELIST, REPLACE_WHITELIST, or BLACKLIST")
+        .comment("By default, all vanilla & tailored tools become unusuable instead of breaking at 0 durability.")
+        .comment("ADD_TO_WHITELIST: adds additional tools to this list.")
+        .comment("REPLACE_WHITELIST: only the tools in the list below will be unbreakable.")
+        .comment("BLACKLIST: all vanilla & tailored tools EXCEPT those in the list below will be unbreakable.")
+        .define("useAsBlacklist", LIST_TYPES.ADD_TO_WHITELIST);
 
     // a list of strings that are treated as resource locations for items
     public static final ModConfigSpec.ConfigValue<List<? extends String>> UNBREAKABLE_TOOLS = BUILDER
@@ -29,18 +37,19 @@ public class Config {
             Config::validateItemName
         );
 
-    public static final ModConfigSpec.BooleanValue BLACKLIST_REPAIR = BUILDER
-        .comment("If 'useRepairListAsBlacklist' is true, all vanilla & tailored tools EXCEPT those listed below")
-        .comment("will be repairable in the crafting inventory.")
-        .comment("If 'useRepairListAsBlacklist' is false, then ONLY the tools listed below")
-        .comment(" will be repairable in the crafting inventory.")
-        .define("useRepairListAsBlacklist",true);
+    public static final ModConfigSpec.ConfigValue<LIST_TYPES> REPAIR_LIST_TYPE = BUILDER
+        .comment("Options: ADD_TO_WHITELIST, REPLACE_WHITELIST, or BLACKLIST")
+        .comment("By default, all vanilla & tailored tools are repairable via crafting.")
+        .comment("ADD_TO_WHITELIST: adds additional tools to this list.")
+        .comment("REPLACE_WHITELIST: only the tools in the list below will be repairable via crafting.")
+        .comment("BLACKLIST: all vanilla & tailored tools EXCEPT those in the list below will be repairable via crafting.")
+        .define("useRepairListAsBlacklist",LIST_TYPES.ADD_TO_WHITELIST);
 
     public static final ModConfigSpec.ConfigValue<List<? extends String>> TIERED_REPAIRABLE_TOOLS = BUILDER
         .comment("List of *Tiered* items to blacklist/whitelist as repairable by crafting.")
         .comment("Example: swords, pickaxes, axes, shovels, and hoes are tiered items.")
         .comment("Tiered items automatically have a repair material.")
-        .comment("For items that *DON'T* have a repair material, see the list below this one.")
+        .comment("For items that *DON'T* automatically have a repair material, see the list below this one.")
         .comment("Format: e.g. 'quark:diamond_pickarang', 'minecraft:shears' ")
         .defineListAllowEmpty(
             "repairable_tiered_tools",

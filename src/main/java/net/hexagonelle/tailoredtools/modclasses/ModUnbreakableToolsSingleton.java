@@ -21,13 +21,26 @@ public final class ModUnbreakableToolsSingleton {
 	}
 
 	private ModUnbreakableToolsSingleton(){
-		List<? extends String> toolsInList = Config.UNBREAKABLE_TOOLS.get();
+		List<? extends String> toolsInList;
+		toolsInList = Config.UNBREAKABLE_TOOLS.get();
 
-		toolsInList.forEach(
-			(toolString) -> unbreakableTools.remove(getItem(toolString))
-		);
-		toolsInList.forEach(
-			(toolString) -> unbreakableTools.add(getItem(toolString)));
+		if (unbreakablesListType()==Config.LIST_TYPES.REPLACE_WHITELIST) {
+			toolsInList.forEach(
+				(toolString) -> unbreakableTools.add(getItem(toolString))
+			);
+		} else {
+			ModDefaultModifiedToolstSingleton defaultList = ModDefaultModifiedToolstSingleton.getInstance();
+			unbreakableTools.addAll(defaultList.getDefaultModifiedTools());
+			if(unbreakablesListType()==Config.LIST_TYPES.ADD_TO_WHITELIST){
+				toolsInList.forEach(
+					(toolString) -> unbreakableTools.add(getItem(toolString))
+				);
+			} else if (unbreakablesListType()==Config.LIST_TYPES.BLACKLIST) {
+				toolsInList.forEach(
+					(toolString) -> unbreakableTools.remove(getItem(toolString))
+				);
+			}
+		}
 	}
 
 	public static ModUnbreakableToolsSingleton getInstance(){
@@ -40,15 +53,10 @@ public final class ModUnbreakableToolsSingleton {
 	public boolean contains(Item item){
 		return unbreakableTools.contains(item);
 	}
-	public boolean isBlacklist(){ return Config.BLACKLIST_UNBREAKABLE.get(); }
+	public Config.LIST_TYPES unbreakablesListType(){ return Config.UNBREAKABLE_LIST_TYPE.get(); }
 
 	public boolean unbreakableCondition(Item item){
-		ModDefaultModifiedToolstSingleton defaultModifiedTools = ModDefaultModifiedToolstSingleton.getInstance();
-
-		boolean blacklistDoesNotContain = isBlacklist() && !contains(item) && defaultModifiedTools.contains(item);
-		boolean whitelistContains = !isBlacklist() && contains(item);
-
-		return blacklistDoesNotContain || whitelistContains;
+		return contains(item);
 	}
 
 }

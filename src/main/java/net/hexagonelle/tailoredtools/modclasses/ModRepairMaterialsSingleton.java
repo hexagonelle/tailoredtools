@@ -14,7 +14,7 @@ public class ModRepairMaterialsSingleton {
 
 	private static ModRepairMaterialsSingleton INSTANCE;
 	public static HashMap<Item, Object> repairMaterials = new LinkedHashMap<>();
-	
+
 	private static void tryPut(Item item, Object object){
 		if(object instanceof Item || object instanceof ItemTags){
 			repairMaterials.put(item, object);
@@ -27,15 +27,31 @@ public class ModRepairMaterialsSingleton {
 	}
 
 	private ModRepairMaterialsSingleton(){
-		List<Pair<? extends String,? extends String>> repairPairs =
-			(List<Pair<? extends String, ? extends String>>) Config.TOOL_MATERIAL_PAIRS.get();
-        repairPairs.forEach(
-            (repairPair) -> {
-                Item toolItem = getItem(repairPair.first);
-                Item materialItem = getItem(repairPair.second);
-                tryPut(toolItem,materialItem);
-            }
-        );
+		List<? extends Pair<? extends String,? extends String>> userToolMaterialPairs = Config.TOOL_MATERIAL_PAIRS.get();
+
+		if (repairablesListType()==Config.LIST_TYPES.REPLACE_WHITELIST) {
+			userToolMaterialPairs.forEach(
+				(toolMaterialPair) ->
+					tryPut(getItem(toolMaterialPair.first),getItem(toolMaterialPair.second))
+			);
+		} else {
+			ModDefaultModifiedToolstSingleton defaultList = ModDefaultModifiedToolstSingleton.getInstance();
+			defaultList.getDefaultModifiedTools().forEach(
+				(defaultTool) ->
+					tryPut(defaultTool, ModDefaultModifiedToolstSingleton.getRepairMaterial(defaultTool))
+			);
+			if(repairablesListType()==Config.LIST_TYPES.ADD_TO_WHITELIST){
+				userToolMaterialPairs.forEach(
+					(toolMaterialPair) ->
+						tryPut(getItem(toolMaterialPair.first),getItem(toolMaterialPair.second))
+				);
+			} else if (repairablesListType()==Config.LIST_TYPES.BLACKLIST) {
+				userToolMaterialPairs.forEach(
+					(toolMaterialPair) ->
+					repairMaterials.remove(getItem(toolMaterialPair.first))
+				);
+			}
+		}
 	}
 
 	public static ModRepairMaterialsSingleton getInstance(){
@@ -45,13 +61,16 @@ public class ModRepairMaterialsSingleton {
 		return INSTANCE;
 	}
 
-	public static boolean contains(Item item){
-		return repairMaterials.get(item)!=null;
+	public boolean contains(Item item){
+		return repairMaterials.containsKey(item);
+	}
+	public Config.LIST_TYPES repairablesListType(){ return Config.REPAIR_LIST_TYPE.get(); }
+
+	public boolean repairableCondition(Item item){
+		return contains(item);
 	}
 
 	public static Item get(Item item){
 		return (Item) repairMaterials.get(item);
 	}
-
-	public static boolean isBlacklist(){ return Config.BLACKLIST_REPAIR.get(); }
 }
