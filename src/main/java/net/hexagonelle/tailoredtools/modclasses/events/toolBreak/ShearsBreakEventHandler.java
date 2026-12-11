@@ -1,6 +1,8 @@
 package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.modclasses.ModRepairMaterialsSingleton;
+import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -23,13 +25,17 @@ public class ShearsBreakEventHandler {
 		Player player = event.getPlayer();
 		ItemStack itemStack =  event.getItemStack();
 
-		if(itemStack.getItem() instanceof ShearsItem heldShearsItem){
-			int maxDamage = itemStack.getMaxDamage();
-			int currentDamage = itemStack.getDamageValue();
+		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 
-			if(currentDamage + 1 >= maxDamage){
-				BreakMessages.shearBlockFailure((ServerPlayer) player,itemStack);
-				event.cancelWithResult(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
+		if(itemStack.getItem() instanceof ShearsItem heldShearsItem){
+			if(unbreakablesList.unbreakableCondition(heldShearsItem)) {
+				int maxDamage = itemStack.getMaxDamage();
+				int currentDamage = itemStack.getDamageValue();
+
+				if (currentDamage + 1 >= maxDamage) {
+					BreakMessages.shearBlockFailure((ServerPlayer) player, itemStack);
+					event.cancelWithResult(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
+				}
 			}
 		}
 	}
@@ -40,14 +46,18 @@ public class ShearsBreakEventHandler {
 		Entity targetEntity = event.getTarget();
 		Player player = event.getEntity();
 
-		if(itemStack.getItem() instanceof ShearsItem && targetEntity instanceof Sheep){
-			int maxDamage = itemStack.getMaxDamage();
-			int currentDamage = itemStack.getDamageValue();
+		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 
-			if(currentDamage + 1 >= maxDamage){
-				BreakMessages.shearSheepFailure(player,itemStack);
-				event.setCanceled(true);
-				event.setCancellationResult(InteractionResult.FAIL);
+		if(itemStack.getItem() instanceof ShearsItem heldShearsItem && targetEntity instanceof Sheep){
+			if(unbreakablesList.unbreakableCondition(heldShearsItem)) {
+				int maxDamage = itemStack.getMaxDamage();
+				int currentDamage = itemStack.getDamageValue();
+
+				if (currentDamage + 1 >= maxDamage) {
+					BreakMessages.shearSheepFailure(player, itemStack);
+					event.setCanceled(true);
+					event.setCancellationResult(InteractionResult.FAIL);
+				}
 			}
 		}
 	}

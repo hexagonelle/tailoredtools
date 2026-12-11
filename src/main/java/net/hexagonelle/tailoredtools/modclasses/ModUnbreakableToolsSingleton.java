@@ -3,12 +3,10 @@ package net.hexagonelle.tailoredtools.modclasses;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.ibm.icu.impl.Pair;
 import net.hexagonelle.tailoredtools.Config;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 public final class ModUnbreakableToolsSingleton {
 
@@ -24,18 +22,18 @@ public final class ModUnbreakableToolsSingleton {
 		List<? extends String> toolsInList;
 		toolsInList = Config.UNBREAKABLE_TOOLS.get();
 
-		if (unbreakablesListType()==Config.LIST_TYPES.REPLACE_WHITELIST) {
+		if (unbreakablesListType().equals("replace_whitelist")) {
 			toolsInList.forEach(
 				(toolString) -> unbreakableTools.add(getItem(toolString))
 			);
 		} else {
-			ModDefaultModifiedToolstSingleton defaultList = ModDefaultModifiedToolstSingleton.getInstance();
+			ModDefaultModifiedToolsSingleton defaultList = ModDefaultModifiedToolsSingleton.getInstance();
 			unbreakableTools.addAll(defaultList.getDefaultModifiedTools());
-			if(unbreakablesListType()==Config.LIST_TYPES.ADD_TO_WHITELIST){
+			if(unbreakablesListType().equals("add_to_whitelist")){
 				toolsInList.forEach(
 					(toolString) -> unbreakableTools.add(getItem(toolString))
 				);
-			} else if (unbreakablesListType()==Config.LIST_TYPES.BLACKLIST) {
+			} else if (unbreakablesListType().equals("blacklist")) {
 				toolsInList.forEach(
 					(toolString) -> unbreakableTools.remove(getItem(toolString))
 				);
@@ -53,7 +51,7 @@ public final class ModUnbreakableToolsSingleton {
 	public boolean contains(Item item){
 		return unbreakableTools.contains(item);
 	}
-	public Config.LIST_TYPES unbreakablesListType(){ return Config.UNBREAKABLE_LIST_TYPE.get(); }
+	public String unbreakablesListType(){ return Config.UNBREAKABLE_LIST_TYPE.get(); }
 
 	public boolean unbreakableCondition(Item item){
 		return contains(item);

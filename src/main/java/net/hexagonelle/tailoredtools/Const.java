@@ -10,11 +10,22 @@ import java.util.Map;
 public class Const {
 
     public static final List<String> tieredVanillaTools = List.of(
-      "sword",
-      "pickaxe",
-      "axe",
-      "shovel",
-      "hoe"
+        "sword",
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe"
+    );
+
+    public static final List<String> tieredTailoredTools = List.of(
+        "paxel",
+        "mattock",
+        "hammer",
+        "unearther",
+        "felling_axe",
+        "sickle",
+        "drill",
+        "scythe"
     );
 
     public static final HashMap<Tier,String> toolTierPrefixMap = new HashMap<>(

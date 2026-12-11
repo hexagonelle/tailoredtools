@@ -4,9 +4,7 @@ import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
-import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairTieredRecipeBuilder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
@@ -15,19 +13,21 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.injection.struct.InjectorGroupInfo;
 
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 
 
 public class ModRecipeProvider extends RecipeProvider {
+
+//	private static final ModRepairMaterialsSingleton repairablesList = ModRepairMaterialsSingleton.getInstance();
+
 	public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries){
 		super(output,registries);
 	}
@@ -35,17 +35,17 @@ public class ModRecipeProvider extends RecipeProvider {
 	@Override
 	protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
 
-		repairTool(recipeOutput,Items.SHIELD);
-		repairTool(recipeOutput,Items.BOW,ItemTags.PLANKS);
-		repairTool(recipeOutput,Items.CROSSBOW,ItemTags.PLANKS);
-		repairTool(recipeOutput,Items.FISHING_ROD,Items.STICK);
-		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Items.CARROT);
-		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Items.WARPED_FUNGUS);
-		repairTool(recipeOutput,Items.FLINT_AND_STEEL,Items.FLINT);
-		repairTool(recipeOutput,Items.BRUSH,Items.COPPER_INGOT);
-		repairTool(recipeOutput,Items.MACE);
-		repairTool(recipeOutput,Items.TRIDENT,Items.OXIDIZED_COPPER);
-		repairTool(recipeOutput,Items.SHEARS,Items.IRON_INGOT);
+		repairTool(recipeOutput,Items.SHIELD,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.BOW,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.CROSSBOW,Ingredient.of(ItemTags.PLANKS));
+		repairTool(recipeOutput,Items.FISHING_ROD,Ingredient.of(Items.STICK));
+		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Ingredient.of(Items.CARROT));
+		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Ingredient.of(Items.WARPED_FUNGUS));
+		repairTool(recipeOutput,Items.FLINT_AND_STEEL,Ingredient.of(Items.FLINT));
+		repairTool(recipeOutput,Items.BRUSH,Ingredient.of(Items.COPPER_INGOT));
+		repairTool(recipeOutput,Items.MACE, Ingredient.of(Items.BREEZE_ROD));
+		repairTool(recipeOutput,Items.TRIDENT, Ingredient.of(Blocks.OXIDIZED_COPPER));
+		repairTool(recipeOutput,Items.SHEARS, Ingredient.of(Items.IRON_INGOT));
 
 		repairAllVanillaTools(recipeOutput);
 
@@ -62,43 +62,11 @@ public class ModRecipeProvider extends RecipeProvider {
 	protected static void repairTool(
 		RecipeOutput recipeOutput,
 		Item tool,
-		Item repairMaterial
-	) {
-		new ModRepairRecipeBuilder(
-			Ingredient.of(tool),
-			Ingredient.of(repairMaterial)
-		).save(
-			recipeOutput,
-			ResourceLocation.fromNamespaceAndPath(
-				TailoredTools.MODID,
-				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
-			)
-		);
-	}
-
-	protected static void repairTool(
-		RecipeOutput recipeOutput,
-		Item tool,
-		TagKey<Item> repairMaterialTag
-	) {
-		new ModRepairRecipeBuilder(
-			Ingredient.of(tool),
-			Ingredient.of(repairMaterialTag)
-		).save(
-			recipeOutput,
-			ResourceLocation.fromNamespaceAndPath(
-				TailoredTools.MODID,
-				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
-			)
-		);
-	}
-
-	protected static void repairTool(
-		RecipeOutput recipeOutput,
-		Item tool
+		Ingredient repairIngredient
 	){
-		new ModRepairTieredRecipeBuilder(
-			Ingredient.of(tool)
+		new ModRepairRecipeBuilder(
+			Ingredient.of(tool),
+			repairIngredient
 		).save(
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
@@ -106,7 +74,23 @@ public class ModRecipeProvider extends RecipeProvider {
 				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
+	}
 
+	protected static void repairTool(
+		RecipeOutput recipeOutput,
+		TieredItem tool
+	){
+		Ingredient repairIngredient = tool.getTier().getRepairIngredient();
+		new ModRepairRecipeBuilder(
+			Ingredient.of(tool),
+			repairIngredient
+		).save(
+			recipeOutput,
+			ResourceLocation.fromNamespaceAndPath(
+				TailoredTools.MODID,
+				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+			)
+		);
 	}
 
 	protected static void repairToolAllMaterialTypes(
@@ -116,7 +100,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		for(Map.Entry<Tier,String> toolTierEntry : Const.toolTierPrefixMap.entrySet()){
 			String toolString = toolTierEntry.getValue() + "_" + toolTypeString;
 			Item toolItem = ItemRegistry.getVanilla(toolString);
-			repairTool(recipeOutput,toolItem);
+			repairTool(recipeOutput,(TieredItem) toolItem);
 		}
 	}
 
@@ -124,6 +108,14 @@ public class ModRecipeProvider extends RecipeProvider {
 		RecipeOutput recipeOutput
 	){
 		for(String toolTypeString : Const.tieredVanillaTools){
+			repairToolAllMaterialTypes(recipeOutput,toolTypeString);
+		}
+	}
+
+	protected static void repairAllTailoredTools(
+		RecipeOutput recipeOutput
+	){
+		for(String toolTypeString : Const.tieredTailoredTools){
 			repairToolAllMaterialTypes(recipeOutput,toolTypeString);
 		}
 	}

@@ -1,23 +1,22 @@
 package net.hexagonelle.tailoredtools.modclasses;
 
-import net.hexagonelle.tailoredtools.Config;
+import net.hexagonelle.tailoredtools.Const;
+import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
-import java.util.List;
 
-public class ModDefaultModifiedToolstSingleton {
+public class ModDefaultModifiedToolsSingleton {
 
-    private static ModDefaultModifiedToolstSingleton INSTANCE;
+    private static ModDefaultModifiedToolsSingleton INSTANCE;
     public static ArrayList<Item> modifiedTools = new ArrayList<>();
 
-    private ModDefaultModifiedToolstSingleton(){
+    private ModDefaultModifiedToolsSingleton(){
         // Add wooden tools to unbreakable list
         modifiedTools.add(Items.WOODEN_AXE);
         modifiedTools.add(Items.WOODEN_SHOVEL);
@@ -78,12 +77,26 @@ public class ModDefaultModifiedToolstSingleton {
         modifiedTools.add(Items.BRUSH);
         modifiedTools.add(Items.TRIDENT);
         modifiedTools.add(Items.MACE);
+
+        //Add tailored tools to the default list
+        Const.toolTierPrefixMap.forEach(
+            (toolTier,toolPrefixString) -> {
+                Const.tieredTailoredTools.forEach(
+                    (toolTypeString)->{
+                        Item toolItem = ItemRegistry.getModded(
+                            toolPrefixString + "_" + toolTypeString
+                        );
+                        modifiedTools.add(toolItem);
+                     }
+                );
+            }
+        );
         
     }
 
-    public static ModDefaultModifiedToolstSingleton getInstance(){
+    public static ModDefaultModifiedToolsSingleton getInstance(){
         if(INSTANCE == null){
-            INSTANCE = new ModDefaultModifiedToolstSingleton();
+            INSTANCE = new ModDefaultModifiedToolsSingleton();
         }
         return INSTANCE;
     }
