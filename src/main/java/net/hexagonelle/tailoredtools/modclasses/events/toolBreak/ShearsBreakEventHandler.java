@@ -1,7 +1,6 @@
 package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.modclasses.ModRepairMaterialsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.minecraft.server.level.ServerPlayer;

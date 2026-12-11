@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "tag": "minecraft:stone_tool_materials"
+  },
+  "toolIngredient": {
+    "item": "tailoredtools:stone_unearther"
+  }
+}

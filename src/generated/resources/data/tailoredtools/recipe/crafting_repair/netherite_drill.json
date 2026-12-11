@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "toolIngredient": {
+    "item": "tailoredtools:netherite_drill"
+  }
+}

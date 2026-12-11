@@ -1,0 +1,9 @@
+{
+  "type": "tailoredtools:crafting_repair",
+  "repairIngredient": {
+    "item": "minecraft:diamond"
+  },
+  "toolIngredient": {
+    "item": "tailoredtools:diamond_mattock"
+  }
+}

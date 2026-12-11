@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
@@ -48,6 +49,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		repairTool(recipeOutput,Items.SHEARS, Ingredient.of(Items.IRON_INGOT));
 
 		repairAllVanillaTools(recipeOutput);
+		repairAllTailoredTools(recipeOutput);
 
 		craftHardenedWood(recipeOutput);
 
@@ -99,7 +101,12 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		for(Map.Entry<Tier,String> toolTierEntry : Const.toolTierPrefixMap.entrySet()){
 			String toolString = toolTierEntry.getValue() + "_" + toolTypeString;
-			Item toolItem = ItemRegistry.getVanilla(toolString);
+			Item toolItem;
+			if(!ItemRegistry.getVanilla(toolString).equals(Blocks.AIR.asItem())){
+				toolItem = ItemRegistry.getVanilla(toolString);
+			} else {
+				toolItem = ItemRegistry.getModded(toolString);
+			}
 			repairTool(recipeOutput,(TieredItem) toolItem);
 		}
 	}
@@ -118,6 +125,21 @@ public class ModRecipeProvider extends RecipeProvider {
 		for(String toolTypeString : Const.tieredTailoredTools){
 			repairToolAllMaterialTypes(recipeOutput,toolTypeString);
 		}
+	}
+
+	protected static void craftNetheriteTool(
+		RecipeOutput recipeOutput,
+		String toolTypeString
+	){
+		SmithingTransformRecipeBuilder.smithing(
+				Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+				Ingredient.of(ItemRegistry.getModded("diamond_" + toolTypeString)),
+				Ingredient.of(Items.NETHERITE_INGOT),
+				RecipeCategory.TOOLS,
+				ItemRegistry.getModded("netherite_" + toolTypeString)
+			)
+			.unlocks("has_netherite_ingot",has(Items.NETHERITE_INGOT))
+			.save(recipeOutput,"netherite_" + toolTypeString + "_smithing");
 	}
 
 	protected static void craftHammer(
@@ -146,6 +168,7 @@ public class ModRecipeProvider extends RecipeProvider {
 				Const.toolTierMaterialMap.get(craftedMaterialTier)
 			);
 		}
+		craftNetheriteTool(recipeOutput,"hammer");
 	}
 
 	protected static void craftFellingAxe(
@@ -174,6 +197,7 @@ public class ModRecipeProvider extends RecipeProvider {
 				Const.toolTierMaterialMap.get(craftedMaterialTier)
 			);
 		}
+		craftNetheriteTool(recipeOutput,"felling_axe");
 	}
 
 	protected static void craftUnearther(
@@ -202,6 +226,7 @@ public class ModRecipeProvider extends RecipeProvider {
 				Const.toolTierMaterialMap.get(craftedMaterialTier)
 			);
 		}
+		craftNetheriteTool(recipeOutput,"unearther");
 	}
 
 	protected static void craftSickle(
@@ -230,6 +255,7 @@ public class ModRecipeProvider extends RecipeProvider {
 				Const.toolTierMaterialMap.get(craftedMaterialTier)
 			);
 		}
+		craftNetheriteTool(recipeOutput,"sickle");
 	}
 
 	protected static void craftMattock(
@@ -257,6 +283,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		for(Tier toolTier : Const.craftedToolTiers){
 			craftMattock(recipeOutput, Const.toolTierPrefixMap.get(toolTier));
 		}
+		craftNetheriteTool(recipeOutput,"mattock");
 	}
 
 	protected static void craftPaxel(
@@ -285,6 +312,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		for(Tier toolTier : Const.craftedToolTiers){
 			craftPaxel(recipeOutput, Const.toolTierPrefixMap.get(toolTier));
 		}
+		craftNetheriteTool(recipeOutput,"paxel");
 	}
 
 	protected static void craftHardenedWood(
