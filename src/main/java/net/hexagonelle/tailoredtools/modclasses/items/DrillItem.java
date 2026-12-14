@@ -119,17 +119,17 @@ public class DrillItem extends DiggerItem {
 //		}
 //	}
 
-	@Override
-	public boolean isCorrectToolForDrops(
-		ItemStack itemStack,
-		@NotNull BlockState blockstate
-	){
-//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-//			return false;
-//		}
-		return blockstate.is(mineableBlocks);
-
-	}
+//	@Override
+//	public boolean isCorrectToolForDrops(
+//		ItemStack itemStack,
+//		@NotNull BlockState blockstate
+//	){
+////		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
+////			return false;
+////		}
+//		return blockstate.is(mineableBlocks);
+//
+//	}
 
 //	@Override
 //	public float getDestroySpeed(
