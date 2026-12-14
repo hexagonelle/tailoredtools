@@ -73,61 +73,61 @@ public class SickleItem extends DiggerItem {
 			return false;
 	}
 
-	@Override
-	public boolean hurtEnemy(
-		@NotNull ItemStack itemStack,
-		@NotNull LivingEntity targetEntity,
-		@NotNull LivingEntity attackerEntity
-	){
-		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-			return false;
-		} else if(itemStack.getDamageValue() == itemStack.getMaxDamage() - 2) {
-			itemStack.hurtAndBreak(1, attackerEntity, EquipmentSlot.MAINHAND);
-			return true;
-		}
+//	@Override
+//	public boolean hurtEnemy(
+//		@NotNull ItemStack itemStack,
+//		@NotNull LivingEntity targetEntity,
+//		@NotNull LivingEntity attackerEntity
+//	){
+//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
+//			return false;
+//		} else if(itemStack.getDamageValue() == itemStack.getMaxDamage() - 2) {
+//			itemStack.hurtAndBreak(1, attackerEntity, EquipmentSlot.MAINHAND);
+//			return true;
+//		}
+//
+//		itemStack.hurtAndBreak(2, attackerEntity, EquipmentSlot.MAINHAND);
+//		return true;
+//	}
 
-		itemStack.hurtAndBreak(2, attackerEntity, EquipmentSlot.MAINHAND);
-		return true;
-	}
-
-	@Override
-	public boolean mineBlock(
-		ItemStack itemStack,
-		@NotNull Level pLevel,
-		@NotNull BlockState blockstate,
-		@NotNull BlockPos blockPos,
-		@NotNull LivingEntity pEntityLiving
-	){
-		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-			return false;
-		} else {
-			if (!pLevel.isClientSide && blockstate.getDestroySpeed(pLevel, blockPos) != 0.0F) {
-				itemStack.hurtAndBreak(1, pEntityLiving, EquipmentSlot.MAINHAND);
-			}
-			return true;
-		}
-	}
+//	@Override
+//	public boolean mineBlock(
+//		ItemStack itemStack,
+//		@NotNull Level pLevel,
+//		@NotNull BlockState blockstate,
+//		@NotNull BlockPos blockPos,
+//		@NotNull LivingEntity pEntityLiving
+//	){
+//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
+//			return false;
+//		} else {
+//			if (!pLevel.isClientSide && blockstate.getDestroySpeed(pLevel, blockPos) != 0.0F) {
+//				itemStack.hurtAndBreak(1, pEntityLiving, EquipmentSlot.MAINHAND);
+//			}
+//			return true;
+//		}
+//	}
 
 	@Override
 	public boolean isCorrectToolForDrops(
 		ItemStack itemStack,
 		@NotNull BlockState blockstate
 	){
-		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-			return false;
-		}
+//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
+//			return false;
+//		}
 		return blockstate.is(mineableBlocks);
 	}
 
-	@Override
-	public float getDestroySpeed(
-		ItemStack itemStack,
-		@NotNull BlockState blockstate
-	){
-		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-			return 0.5F;
-		}
-		return blockstate.is(mineableBlocks) ? this.speed : 1.0F;
-	}
+//	@Override
+//	public float getDestroySpeed(
+//		ItemStack itemStack,
+//		@NotNull BlockState blockstate
+//	){
+//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
+//			return 0.5F;
+//		}
+//		return blockstate.is(mineableBlocks) ? this.speed : 1.0F;
+//	}
 
 }

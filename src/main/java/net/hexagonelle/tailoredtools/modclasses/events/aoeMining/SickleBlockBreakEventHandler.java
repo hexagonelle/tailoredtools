@@ -1,6 +1,7 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.items.SickleItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,15 +25,21 @@ public class SickleBlockBreakEventHandler {
 	public static void onSickleUsage(BlockEvent.BreakEvent event) {
 		Player player = event.getPlayer();
 		ItemStack mainHandItem = player.getMainHandItem();
+		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 
 		if(mainHandItem.getItem() instanceof SickleItem sickle && player instanceof ServerPlayer serverPlayer) {
+			int toolDamage = mainHandItem.getDamageValue();
+			int maxDamage = mainHandItem.getMaxDamage();
 			BlockPos initialBlockPos = event.getPos();
 			if(HARVESTED_BLOCKS.contains(initialBlockPos)) {
 				return;
 			}
 
 			for(BlockPos pos : SickleItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
-				if(pos == initialBlockPos || !sickle.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos))) {
+				if(
+					pos == initialBlockPos || !sickle.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos)) ||
+						(unbreakablesList.contains(sickle) && toolDamage + 1 >= maxDamage)
+				) {
 					continue;
 				}
 

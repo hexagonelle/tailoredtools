@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.SmithingTransformRecipe;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
@@ -26,8 +25,6 @@ import java.util.concurrent.CompletableFuture;
 
 
 public class ModRecipeProvider extends RecipeProvider {
-
-//	private static final ModRepairMaterialsSingleton repairablesList = ModRepairMaterialsSingleton.getInstance();
 
 	public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries){
 		super(output,registries);

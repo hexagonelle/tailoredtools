@@ -79,6 +79,6 @@ public class CreativeTabRegistry {
 	}
 
 	// Map for items and their corresponding mod creative tabs
-	public static final HashMap<DeferredItem<Item>,String> ITEM_MODTAB_MAP = new HashMap<>();
+	public static final LinkedHashMap<DeferredItem<Item>,String> ITEM_MODTAB_MAP = new LinkedHashMap<>();
 
 }

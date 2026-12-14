@@ -1,5 +1,6 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
+import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.items.DrillItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,15 +22,22 @@ public class DrillBlockBreakEventHandler {
 	public static void onDrillUsage(BlockEvent.BreakEvent event) {
 		Player player = event.getPlayer();
 		ItemStack mainHandItem = player.getMainHandItem();
+		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 
 		if(mainHandItem.getItem() instanceof DrillItem drill && player instanceof ServerPlayer serverPlayer) {
+			int toolDamage = mainHandItem.getDamageValue();
+			int maxDamage = mainHandItem.getMaxDamage();
 			BlockPos initialBlockPos = event.getPos();
 			if(HARVESTED_BLOCKS.contains(initialBlockPos)) {
 				return;
 			}
 
 			for(BlockPos pos : DrillItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
-				if(pos == initialBlockPos || !drill.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos))) {
+				if(
+					pos == initialBlockPos ||
+						!drill.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos)) ||
+						(unbreakablesList.contains(drill) && toolDamage + 1 >= maxDamage)
+				){
 					continue;
 				}
 
