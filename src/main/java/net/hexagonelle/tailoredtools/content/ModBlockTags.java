@@ -12,7 +12,7 @@ public class ModBlockTags {
 	public static final TagKey<Block> MINEABLE_WITH_PAXEL = createCommonBlockTag("mineable_with_paxel");
 	public static final TagKey<Block> MINEABLE_WITH_MATTOCK = createCommonBlockTag("mineable_with_mattock");
 	public static final TagKey<Block> MINEABLE_WITH_SICKLE = createCommonBlockTag("mineable_with_sickle");
-	public static final TagKey<Block> MINEABLE_WITH_SCYTHE = createCommonBlockTag("mineable_with_scythe");
+//	public static final TagKey<Block> MINEABLE_WITH_SCYTHE = createCommonBlockTag("mineable_with_scythe");
 
 	public static final TagKey<Block> WOOD = createCommonBlockTag("wood");
 

@@ -46,7 +46,9 @@ authors="hexagonelle"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-A mod that adds apple saplings.
+A mod that revamps vanilla tools, with a few new additions!
+More durable gold, tools repairable in the inventory,
+and when the run out of durability, they don't disappear!
 '''
 
 

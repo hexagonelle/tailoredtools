@@ -1,9 +1,0 @@
-{
-  "type": "tailoredtools:crafting_repair",
-  "repairIngredient": {
-    "tag": "minecraft:planks"
-  },
-  "toolIngredient": {
-    "item": "tailoredtools:wooden_scythe"
-  }
-}

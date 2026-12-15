@@ -71,7 +71,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 		tag(WOOD).addOptional(ResourceLocation.parse("quark:ancient_wood"));
 		tag(WOOD).addOptional(ResourceLocation.parse("quark:azalea_wood"));
-		tag(WOOD).addOptional(ResourceLocation.parse("quark:trumpet_wood"));
+		tag(WOOD).addOptional(ResourceLocation.parse("quark:blossom_wood"));
 
 	}
 
