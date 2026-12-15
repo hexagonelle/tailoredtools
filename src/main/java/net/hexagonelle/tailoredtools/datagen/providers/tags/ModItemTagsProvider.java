@@ -1,20 +1,27 @@
 package net.hexagonelle.tailoredtools.datagen.providers.tags;
 
+import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.content.ModBlockTags;
+import net.hexagonelle.tailoredtools.content.ModItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import static net.hexagonelle.tailoredtools.content.registers.ItemRegistry.ITEM_MAP;
 import static net.hexagonelle.tailoredtools.content.registers.ItemRegistry.getModded;
@@ -23,12 +30,46 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.@NotNull Provider provider){
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("wooden_mattock"));
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("stone_mattock"));
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("iron_mattock"));
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("golden_mattock"));
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("diamond_mattock"));
-		tag(Tags.Items.TOOLS_SHEAR).add(getModded("netherite_mattock"));
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) -> {
+				tag(Tags.Items.TOOLS_SHEAR).add(getModded(tierPrefix + "_mattock"));
+				tag(ItemTags.AXES).add(getModded(tierPrefix + "_mattock"));
+				tag(ItemTags.HOES).add(getModded(tierPrefix + "_mattock"));
+			}
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) -> {
+				tag(ItemTags.PICKAXES).add(getModded(tierPrefix + "_paxel"));
+				tag(ItemTags.AXES).add(getModded(tierPrefix + "_paxel"));
+				tag(ItemTags.SHOVELS).add(getModded(tierPrefix + "_paxel"));
+			}
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) -> {
+				tag(ItemTags.PICKAXES).add(getModded(tierPrefix + "_drill"));
+				tag(ItemTags.SHOVELS).add(getModded(tierPrefix + "_drill"));
+			}
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) ->
+				tag(ItemTags.PICKAXES).add(getModded(tierPrefix + "_hammer"))
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) ->
+				tag(ItemTags.SHOVELS).add(getModded(tierPrefix + "_unearther"))
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) ->
+				tag(ItemTags.AXES).add(getModded(tierPrefix + "_felling_axe"))
+		);
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) ->
+				tag(ItemTags.HOES).add(getModded(tierPrefix + "_sickle"))
+		);
+
+
+
+		copy(ModBlockTags.WOOD,ModItemTags.WOOD);
 	}
 
 	public ModItemTagsProvider(
@@ -40,6 +81,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 		super(packOutput, lookupProvider, blockTags, TailoredTools.MODID, existingFileHelper);
 	}
 
+
+
+	@SafeVarargs
+	private void assignTags(TagKey<Item> tagKey, DeferredItem<Item>... itemRegistryObjects){
+		Stream.of(itemRegistryObjects).forEach(item -> this.tag(tagKey).add(item.get()));
+	}
 
 	private static DeferredItem<Item> getDeferredItem(String itemId){
 		return ITEM_MAP.get(itemId);

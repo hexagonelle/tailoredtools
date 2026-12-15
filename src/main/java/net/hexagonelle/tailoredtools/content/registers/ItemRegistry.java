@@ -2,6 +2,7 @@ package net.hexagonelle.tailoredtools.content.registers;
 
 import com.ibm.icu.impl.Pair;
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.datagen.providers.tags.ModItemTagsProvider;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
 import net.hexagonelle.tailoredtools.content.suppliers.ItemSuppliers;

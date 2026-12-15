@@ -27,6 +27,7 @@ import java.util.Set;
 
 public class FellingAxeItem extends AxeItem{
     private static final int MAX_TREE_LOGS = 2048;
+    private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 
 
     public FellingAxeItem(Tier tier, Item.Properties properties) {
@@ -35,19 +36,45 @@ public class FellingAxeItem extends AxeItem{
 
     public void onBlockBreakEvent(ItemStack stack, Player player, Level level, BlockPos pos, BlockState state) {
         if (!level.isClientSide()) {
-            if (isLog(state) && detectTree(level, pos, state.getBlock())) {
-                // Don't allow in creative mode.
-                if (player.getAbilities().instabuild) {
-                    return;
+            if(detectTree(level,pos,state.getBlock())) {
+                if (isLog(state)) {
+                    // Don't allow in creative mode.
+                    if (player.getAbilities().instabuild || player.isShiftKeyDown()) {
+                        return;
+                    }
+                    TreeBreakResult result = new TreeBreakResult(stack, player);
+                    breakTree(result, level, pos);
+                    TailoredTools.LOGGER.debug("{} chopped down a tree with {} blocks using {}. Max distance: {}",
+                        player.getScoreboardName(),
+                        result.blocksBroken,
+                        stack.getHoverName().getString(),
+                        result.maxDepth
+                    );
                 }
-                TreeBreakResult result = new TreeBreakResult(stack, player);
-                breakTree(result, level, pos);
-                TailoredTools.LOGGER.debug("{} chopped down a tree with {} blocks using {}. Max distance: {}",
-                    player.getScoreboardName(),
-                    result.blocksBroken,
-                    stack.getHoverName().getString(),
-                    result.maxDepth
-                );
+            } else {
+                ItemStack mainHandItem = player.getMainHandItem();
+                ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
+                if(mainHandItem.getItem() instanceof DrillItem drill && player instanceof ServerPlayer serverPlayer) {
+                    int toolDamage = mainHandItem.getDamageValue();
+                    int maxDamage = mainHandItem.getMaxDamage();
+                    if(HARVESTED_BLOCKS.contains(pos) || player.isShiftKeyDown()) {
+                        return;
+                    }
+
+                    for(BlockPos currentPos : DrillItem.getBlocksToBeDestroyed(1, pos, serverPlayer)) {
+                        if(
+                            currentPos == pos ||
+                                !drill.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos)) ||
+                                (unbreakablesList.contains(drill) && toolDamage + 1 >= maxDamage)
+                        ){
+                            continue;
+                        }
+
+                        HARVESTED_BLOCKS.add(pos);
+                        serverPlayer.gameMode.destroyBlock(pos);
+                        HARVESTED_BLOCKS.remove(pos);
+                    }
+                }
             }
         }
     }

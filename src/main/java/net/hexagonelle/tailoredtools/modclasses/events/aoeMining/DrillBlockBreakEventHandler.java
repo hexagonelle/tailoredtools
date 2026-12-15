@@ -28,7 +28,7 @@ public class DrillBlockBreakEventHandler {
 			int toolDamage = mainHandItem.getDamageValue();
 			int maxDamage = mainHandItem.getMaxDamage();
 			BlockPos initialBlockPos = event.getPos();
-			if(HARVESTED_BLOCKS.contains(initialBlockPos)) {
+			if(HARVESTED_BLOCKS.contains(initialBlockPos) || player.isShiftKeyDown()) {
 				return;
 			}
 

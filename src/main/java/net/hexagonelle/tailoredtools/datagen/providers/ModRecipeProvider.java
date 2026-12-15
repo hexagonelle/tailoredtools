@@ -2,6 +2,8 @@ package net.hexagonelle.tailoredtools.datagen.providers;
 
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.content.ModBlockTags;
+import net.hexagonelle.tailoredtools.content.ModItemTags;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
 import net.minecraft.core.HolderLookup;
@@ -70,7 +72,7 @@ public class ModRecipeProvider extends RecipeProvider {
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
 				TailoredTools.MODID,
-				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+				"/crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
 	}
@@ -87,7 +89,7 @@ public class ModRecipeProvider extends RecipeProvider {
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
 				TailoredTools.MODID,
-				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+				"/crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
 	}
@@ -318,8 +320,8 @@ public class ModRecipeProvider extends RecipeProvider {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS,ItemRegistry.getModded("hardened_wood"))
 			.pattern("AA")
 			.pattern("AA")
-			.define('A', Items.OAK_WOOD)
-			.unlockedBy("has_logs",has(ItemTags.LOGS))
+			.define('A', Ingredient.of(ModItemTags.WOOD))
+			.unlockedBy("has_logs", has(ItemTags.LOGS))
 			.save(recipeOutput);
 	}
 

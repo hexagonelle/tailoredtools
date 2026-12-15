@@ -3,6 +3,7 @@ package net.hexagonelle.tailoredtools.datagen.providers.tags;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -51,6 +52,26 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 		tag(Tags.Blocks.NEEDS_GOLD_TOOL).addTag(NEEDS_IRON_TOOL);
 		tag(INCORRECT_FOR_GOLD_TOOL).addTag(INCORRECT_FOR_IRON_TOOL).replace();
 
+		tag(WOOD).add(
+			Blocks.OAK_WOOD,
+			Blocks.SPRUCE_WOOD,
+			Blocks.BIRCH_WOOD,
+			Blocks.JUNGLE_WOOD,
+			Blocks.CHERRY_WOOD,
+			Blocks.DARK_OAK_WOOD,
+			Blocks.MANGROVE_WOOD,
+			Blocks.CRIMSON_HYPHAE,
+			Blocks.WARPED_HYPHAE
+		);
+		tag(WOOD).addOptional(ResourceLocation.parse("applesaplings:apple_wood"));
+		tag(WOOD).addOptional(ResourceLocation.parse("applesaplings:orange_wood"));
+
+		tag(WOOD).addOptional(ResourceLocation.parse("minecraft:pale_oak_wood"));
+		tag(WOOD).addOptional(ResourceLocation.parse("minecraft:poplar_wood"));
+
+		tag(WOOD).addOptional(ResourceLocation.parse("quark:ancient_wood"));
+		tag(WOOD).addOptional(ResourceLocation.parse("quark:azalea_wood"));
+		tag(WOOD).addOptional(ResourceLocation.parse("quark:trumpet_wood"));
 
 	}
 
