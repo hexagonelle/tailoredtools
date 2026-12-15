@@ -23,7 +23,7 @@ public class ItemSuppliers {
 	public static Item createMattockItem(Tier tier){ return new MattockItem(tier, new Item.Properties()); }
 	public static Item createFellingAxeItem(Tier tier){ return new FellingAxeItem(tier, new Item.Properties()); }
 	public static Item createHammerItem(Tier tier){ return new HammerItem(tier, new Item.Properties()); }
-	public static Item createScytheItem(Tier tier){ return new ScytheItem(tier, new Item.Properties()); }
+//	public static Item createScytheItem(Tier tier){ return new ScytheItem(tier, new Item.Properties()); }
 	public static Item createSickleItem(Tier tier){ return new SickleItem(tier, new Item.Properties()); }
 	public static Item createUneartherItem(Tier tier){ return new UneartherItem(tier, new Item.Properties()); }
 }

@@ -68,15 +68,15 @@ public class AnvilCraftingEvent {
 		);
 	}
 
-	private static List<Object> makeScytheRecipe(
-		String drillMaterial
-	){
-		return anvilRecipeList(
-			drillMaterial + "_felling_axe",
-			drillMaterial + "_sickle",
-			drillMaterial + "_scythe"
-		);
-	}
+//	private static List<Object> makeScytheRecipe(
+//		String drillMaterial
+//	){
+//		return anvilRecipeList(
+//			drillMaterial + "_felling_axe",
+//			drillMaterial + "_sickle",
+//			drillMaterial + "_scythe"
+//		);
+//	}
 
 	private static final List<Object> hardenedStoneRecipe = anvilRecipeList(
 		Pair.of("cobblestone",true),
@@ -108,11 +108,11 @@ public class AnvilCraftingEvent {
 	private static final List<Object> goldenDrillRecipe = makeDrillRecipe("golden");
 	private static final List<Object> diamondDrillRecipe = makeDrillRecipe("diamond");
 
-	private static final List<Object> woodenScytheRecipe = makeScytheRecipe("wooden");
-	private static final List<Object> stoneScytheRecipe = makeScytheRecipe("stone");
-	private static final List<Object> ironScytheRecipe = makeScytheRecipe("iron");
-	private static final List<Object> goldenScytheRecipe = makeScytheRecipe("golden");
-	private static final List<Object> diamondScytheRecipe = makeScytheRecipe("diamond");
+//	private static final List<Object> woodenScytheRecipe = makeScytheRecipe("wooden");
+//	private static final List<Object> stoneScytheRecipe = makeScytheRecipe("stone");
+//	private static final List<Object> ironScytheRecipe = makeScytheRecipe("iron");
+//	private static final List<Object> goldenScytheRecipe = makeScytheRecipe("golden");
+//	private static final List<Object> diamondScytheRecipe = makeScytheRecipe("diamond");
 
 	private static final List<List<Object>> recipesList =
 		List.of(
@@ -124,12 +124,12 @@ public class AnvilCraftingEvent {
 			stoneDrillRecipe,
 			ironDrillRecipe,
 			goldenDrillRecipe,
-			diamondDrillRecipe,
-			woodenScytheRecipe,
-			stoneScytheRecipe,
-			ironScytheRecipe,
-			goldenScytheRecipe,
-			diamondScytheRecipe
+			diamondDrillRecipe
+//			,woodenScytheRecipe,
+//			stoneScytheRecipe,
+//			ironScytheRecipe,
+//			goldenScytheRecipe,
+//			diamondScytheRecipe
 		);
 
 	@SubscribeEvent

@@ -24,8 +24,8 @@ public class Const {
         "unearther",
         "felling_axe",
         "sickle",
-        "drill",
-        "scythe"
+        "drill"
+//        ,"scythe"
     );
 
     public static final HashMap<Tier,String> toolTierPrefixMap = new HashMap<>(

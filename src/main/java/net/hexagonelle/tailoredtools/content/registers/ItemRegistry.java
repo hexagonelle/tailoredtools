@@ -166,13 +166,13 @@ public class ItemRegistry {
 		);
 	}
 
-	public static void registerScytheItem(String toolMaterial, Tier toolTier){
-		registerToolItem(
-			toolMaterial,
-			"scythe",
-			() -> ItemSuppliers.createScytheItem(toolTier)
-		);
-	}
+//	public static void registerScytheItem(String toolMaterial, Tier toolTier){
+//		registerToolItem(
+//			toolMaterial,
+//			"scythe",
+//			() -> ItemSuppliers.createScytheItem(toolTier)
+//		);
+//	}
 
 	public static void registerSickleItem(String toolMaterial, Tier toolTier){
 		registerToolItem(
@@ -244,14 +244,14 @@ public class ItemRegistry {
 		registerHammerItem("netherite", Tiers.NETHERITE);
 	}
 
-	public static void registerScytheAllTiers(){
-		registerScytheItem("wooden", Tiers.WOOD);
-		registerScytheItem("stone", Tiers.STONE);
-		registerScytheItem("iron", Tiers.IRON);
-		registerScytheItem("golden", Tiers.GOLD);
-		registerScytheItem("diamond", Tiers.DIAMOND);
-		registerScytheItem("netherite", Tiers.NETHERITE);
-	}
+//	public static void registerScytheAllTiers(){
+//		registerScytheItem("wooden", Tiers.WOOD);
+//		registerScytheItem("stone", Tiers.STONE);
+//		registerScytheItem("iron", Tiers.IRON);
+//		registerScytheItem("golden", Tiers.GOLD);
+//		registerScytheItem("diamond", Tiers.DIAMOND);
+//		registerScytheItem("netherite", Tiers.NETHERITE);
+//	}
 
 	public static void registerSickleAllTiers(){
 		registerSickleItem("wooden", Tiers.WOOD);
