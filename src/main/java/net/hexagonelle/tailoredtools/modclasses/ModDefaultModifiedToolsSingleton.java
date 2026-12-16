@@ -83,7 +83,7 @@ public class ModDefaultModifiedToolsSingleton {
             (toolTier,toolPrefixString) -> {
                 Const.tieredTailoredTools.forEach(
                     (toolTypeString)->{
-                        Item toolItem = ItemRegistry.getModded(
+                        Item toolItem = ItemRegistry.getTailoredToolsItem(
                             toolPrefixString + "_" + toolTypeString
                         );
                         modifiedTools.add(toolItem);

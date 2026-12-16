@@ -32,18 +32,18 @@ public class DrillBlockBreakEventHandler {
 				return;
 			}
 
-			for(BlockPos pos : DrillItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
+			for(BlockPos currentPos : DrillItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
 				if(
-					pos == initialBlockPos ||
-						!drill.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos)) ||
+					currentPos == initialBlockPos ||
+						!drill.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(currentPos)) ||
 						(unbreakablesList.contains(drill) && toolDamage + 1 >= maxDamage)
 				){
 					continue;
 				}
 
-				HARVESTED_BLOCKS.add(pos);
-				serverPlayer.gameMode.destroyBlock(pos);
-				HARVESTED_BLOCKS.remove(pos);
+				HARVESTED_BLOCKS.add(currentPos);
+				serverPlayer.gameMode.destroyBlock(currentPos);
+				HARVESTED_BLOCKS.remove(currentPos);
 			}
 		}
 	}

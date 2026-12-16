@@ -52,7 +52,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 		tag(Tags.Blocks.NEEDS_GOLD_TOOL).addTag(NEEDS_IRON_TOOL);
 		tag(INCORRECT_FOR_GOLD_TOOL).addTag(INCORRECT_FOR_IRON_TOOL).replace();
 
-		tag(WOOD).add(
+		tag(WOODS).add(
 			Blocks.OAK_WOOD,
 			Blocks.SPRUCE_WOOD,
 			Blocks.BIRCH_WOOD,
@@ -63,15 +63,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 			Blocks.CRIMSON_HYPHAE,
 			Blocks.WARPED_HYPHAE
 		);
-		tag(WOOD).addOptional(ResourceLocation.parse("applesaplings:apple_wood"));
-		tag(WOOD).addOptional(ResourceLocation.parse("applesaplings:orange_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("applesaplings:apple_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("applesaplings:orange_wood"));
 
-		tag(WOOD).addOptional(ResourceLocation.parse("minecraft:pale_oak_wood"));
-		tag(WOOD).addOptional(ResourceLocation.parse("minecraft:poplar_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("minecraft:pale_oak_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("minecraft:poplar_wood"));
 
-		tag(WOOD).addOptional(ResourceLocation.parse("quark:ancient_wood"));
-		tag(WOOD).addOptional(ResourceLocation.parse("quark:azalea_wood"));
-		tag(WOOD).addOptional(ResourceLocation.parse("quark:blossom_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("quark:ancient_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("quark:azalea_wood"));
+		tag(WOODS).addOptional(ResourceLocation.parse("quark:blossom_wood"));
 
 	}
 

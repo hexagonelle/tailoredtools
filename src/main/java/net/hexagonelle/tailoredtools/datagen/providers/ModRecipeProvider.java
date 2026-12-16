@@ -101,10 +101,10 @@ public class ModRecipeProvider extends RecipeProvider {
 		for(Map.Entry<Tier,String> toolTierEntry : Const.toolTierPrefixMap.entrySet()){
 			String toolString = toolTierEntry.getValue() + "_" + toolTypeString;
 			Item toolItem;
-			if(!ItemRegistry.getVanilla(toolString).equals(Blocks.AIR.asItem())){
-				toolItem = ItemRegistry.getVanilla(toolString);
+			if(!ItemRegistry.getItem(toolString).equals(Blocks.AIR.asItem())){
+				toolItem = ItemRegistry.getItem(toolString);
 			} else {
-				toolItem = ItemRegistry.getModded(toolString);
+				toolItem = ItemRegistry.getTailoredToolsItem(toolString);
 			}
 			repairTool(recipeOutput,(TieredItem) toolItem);
 		}
@@ -132,10 +132,10 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
-				Ingredient.of(ItemRegistry.getModded("diamond_" + toolTypeString)),
+				Ingredient.of(ItemRegistry.getTailoredToolsItem("diamond_" + toolTypeString)),
 				Ingredient.of(Items.NETHERITE_INGOT),
 				RecipeCategory.TOOLS,
-				ItemRegistry.getModded("netherite_" + toolTypeString)
+				ItemRegistry.getTailoredToolsItem("netherite_" + toolTypeString)
 			)
 			.unlocks("has_netherite_ingot",has(Items.NETHERITE_INGOT))
 			.save(recipeOutput,"netherite_" + toolTypeString + "_smithing");
@@ -148,13 +148,13 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		String hammerString = toolPrefix + "_hammer";
 		String hardenedMaterial = "hardened_" + toolMaterial;
-		Item hammerResult = ItemRegistry.getModded(hammerString);
+		Item hammerResult = ItemRegistry.getTailoredToolsItem(hammerString);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, hammerResult)
 			.pattern("AAA")
 			.pattern(" B ")
 			.pattern(" B ")
-			.define('A',ItemRegistry.getModded(hardenedMaterial))
-			.define('B',ItemRegistry.getVanilla("stick"))
+			.define('A',ItemRegistry.getTailoredToolsItem(hardenedMaterial))
+			.define('B',Items.STICK)
 			.unlockedBy("has_pickaxe",has(ItemTags.PICKAXES))
 			.save(recipeOutput);
 	}
@@ -177,13 +177,13 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		String fellingAxeString = toolPrefix + "_felling_axe";
 		String hardenedMaterial = "hardened_" + toolMaterial;
-		Item fellingAxeResult = ItemRegistry.getModded(fellingAxeString);
+		Item fellingAxeResult = ItemRegistry.getTailoredToolsItem(fellingAxeString);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, fellingAxeResult)
 			.pattern(" AA")
 			.pattern(" BA")
 			.pattern(" B ")
-			.define('A',ItemRegistry.getModded(hardenedMaterial))
-			.define('B',ItemRegistry.getVanilla("stick"))
+			.define('A',ItemRegistry.getTailoredToolsItem(hardenedMaterial))
+			.define('B',Items.STICK)
 			.unlockedBy("has_axe",has(ItemTags.AXES))
 			.save(recipeOutput);
 	}
@@ -206,13 +206,13 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		String uneartherString = toolPrefix + "_unearther";
 		String hardenedMaterial = "hardened_" + toolMaterial;
-		Item uneartherResult = ItemRegistry.getModded(uneartherString);
+		Item uneartherResult = ItemRegistry.getTailoredToolsItem(uneartherString);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, uneartherResult)
 			.pattern(" A ")
 			.pattern(" B ")
 			.pattern(" B ")
-			.define('A',ItemRegistry.getModded(hardenedMaterial))
-			.define('B',ItemRegistry.getVanilla("stick"))
+			.define('A',ItemRegistry.getTailoredToolsItem(hardenedMaterial))
+			.define('B',Items.STICK)
 			.unlockedBy("has_shovel",has(ItemTags.SHOVELS))
 			.save(recipeOutput);
 	}
@@ -235,13 +235,13 @@ public class ModRecipeProvider extends RecipeProvider {
 	){
 		String sickleString = toolPrefix + "_sickle";
 		String hardenedMaterial = "hardened_" + toolMaterial;
-		Item sickleResult = ItemRegistry.getModded(sickleString);
+		Item sickleResult = ItemRegistry.getTailoredToolsItem(sickleString);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, sickleResult)
 			.pattern(" AA")
 			.pattern(" B ")
 			.pattern(" B ")
-			.define('A',ItemRegistry.getModded(hardenedMaterial))
-			.define('B',ItemRegistry.getVanilla("stick"))
+			.define('A',ItemRegistry.getTailoredToolsItem(hardenedMaterial))
+			.define('B',Items.STICK)
 			.unlockedBy("has_hoe",has(ItemTags.HOES))
 			.save(recipeOutput);
 	}
@@ -265,9 +265,9 @@ public class ModRecipeProvider extends RecipeProvider {
 		String axeString = toolPrefix + "_axe";
 		String hoeString = toolPrefix + "_hoe";
 
-		Item mattockResult = ItemRegistry.getModded(mattockString);
-		Item axeInput = ItemRegistry.getVanilla(axeString);
-		Item hoeInput = ItemRegistry.getVanilla(hoeString);
+		Item mattockResult = ItemRegistry.getTailoredToolsItem(mattockString);
+		Item axeInput = ItemRegistry.getItem(axeString);
+		Item hoeInput = ItemRegistry.getItem(hoeString);
 		TagKey<Item> shearsInput = Tags.Items.TOOLS_SHEAR;
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS,mattockResult)
@@ -294,10 +294,10 @@ public class ModRecipeProvider extends RecipeProvider {
 		String axeString = toolPrefix + "_axe";
 		String shovelString = toolPrefix + "_shovel";
 
-		Item paxelResult = ItemRegistry.getModded(paxelString);
-		Item pickaxeInput = ItemRegistry.getVanilla(pickaxeString);
-		Item axeInput = ItemRegistry.getVanilla(axeString);
-		Item shovelInput = ItemRegistry.getVanilla(shovelString);
+		Item paxelResult = ItemRegistry.getTailoredToolsItem(paxelString);
+		Item pickaxeInput = ItemRegistry.getItem(pickaxeString);
+		Item axeInput = ItemRegistry.getItem(axeString);
+		Item shovelInput = ItemRegistry.getItem(shovelString);
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS,paxelResult)
 			.requires(pickaxeInput)
@@ -317,10 +317,10 @@ public class ModRecipeProvider extends RecipeProvider {
 	protected static void craftHardenedWood(
 		RecipeOutput recipeOutput
 	){
-		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS,ItemRegistry.getModded("hardened_wood"))
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS,ItemRegistry.getTailoredToolsItem("hardened_wood"))
 			.pattern("AA")
 			.pattern("AA")
-			.define('A', Ingredient.of(ModItemTags.WOOD))
+			.define('A', Ingredient.of(ModItemTags.WOODS))
 			.unlockedBy("has_logs", has(ItemTags.LOGS))
 			.save(recipeOutput);
 	}

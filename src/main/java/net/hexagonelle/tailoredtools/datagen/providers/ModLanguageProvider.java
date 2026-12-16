@@ -58,8 +58,22 @@ public class ModLanguageProvider extends LanguageProvider {
 		add(fullTabId, name);
 	}
 
+	public void itemTagName(String itemTagId, String name){
+		String fullitemTagId = "tag.item.c." + itemTagId;
+		add(fullitemTagId,name);
+	}
+
+	public void emiRecipeCategoryName(String emiRecipeCategoryId, String name){
+		String fullEmiRecipeCategoryId = "emi.category." + TailoredTools.MODID + "." + emiRecipeCategoryId;
+		add(fullEmiRecipeCategoryId,name);
+	}
+
 	@Override
 	protected void addTranslations() {
+
+		itemTagName("woods","Woods");
+		emiRecipeCategoryName("anvil_crafting","Anvil Crafting");
+
 		for (Map.Entry<String, String> set :
 			blockLangMap.entrySet()){
 			String blockId = set.getKey();

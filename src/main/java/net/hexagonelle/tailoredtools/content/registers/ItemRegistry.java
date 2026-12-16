@@ -43,16 +43,12 @@ public class ItemRegistry {
 	}
 
 	// HELPER METHODS FOR GETTING ITEMS //
-	public static Item getVanilla(String itemId){ return BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId)); }
-	public static Item getModded(String itemId){
+	public static Item getItem(String itemId){ return BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId)); }
+	public static Item getItem(String namespace, String itemId){
+		return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace,itemId));
+	}
+	public static Item getTailoredToolsItem(String itemId){
 		return ITEM_MAP.get(itemId).get();
-	}
-	public static DeferredItem<Item> getModdedDeferred(String itemId){
-		return ITEM_MAP.get(itemId);
-	}
-	public static Item getItem(Pair<String,Boolean> itemIsVanillaPair){
-		if(itemIsVanillaPair.second){ return getVanilla(itemIsVanillaPair.first); }
-		return getModded(itemIsVanillaPair.first);
 	}
 
 	// METHODS TO REGISTER ITEMS //

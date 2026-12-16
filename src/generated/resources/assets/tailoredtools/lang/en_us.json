@@ -1,5 +1,6 @@
 {
   "creativetab.tailoredtools.tailoredtools_tab": "Tailored Tools",
+  "emi.category.tailoredtools.anvil_crafting": "Anvil Crafting",
   "item.tailoredtools.diamond_drill": "Diamond Drill",
   "item.tailoredtools.diamond_felling_axe": "Diamond Felling Axe",
   "item.tailoredtools.diamond_hammer": "Diamond Hammer",
@@ -46,5 +47,6 @@
   "item.tailoredtools.wooden_mattock": "Wooden Mattock",
   "item.tailoredtools.wooden_paxel": "Wooden Paxel",
   "item.tailoredtools.wooden_sickle": "Wooden Sickle",
-  "item.tailoredtools.wooden_unearther": "Wooden Unearther"
+  "item.tailoredtools.wooden_unearther": "Wooden Unearther",
+  "tag.item.c.woods": "Woods"
 }

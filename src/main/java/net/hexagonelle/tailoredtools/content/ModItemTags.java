@@ -8,9 +8,9 @@ import net.minecraft.world.item.Item;
 public class ModItemTags {
 
 	private static TagKey<Item> createCommonItemTag(String name) {
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("common", name));
+		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
 	}
 
-	public static final TagKey<Item> WOOD = createCommonItemTag("wood");
+	public static final TagKey<Item> WOODS = createCommonItemTag("woods");
 
 }

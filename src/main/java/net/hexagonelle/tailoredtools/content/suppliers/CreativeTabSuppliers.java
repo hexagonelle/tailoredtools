@@ -17,11 +17,11 @@ public class CreativeTabSuppliers {
 	){
 		String fullTabId = "creativetab." + TailoredTools.MODID + "." + tabId;
 		return CreativeModeTab.builder()
-			.icon(() -> new ItemStack(ItemRegistry.getVanilla(iconItemId)))
+			.icon(() -> new ItemStack(ItemRegistry.getItem(iconItemId)))
 			.title(Component.translatable(fullTabId))
 			.displayItems(
 				(parameters, output) -> {
-					output.accept(ItemRegistry.getVanilla("carrot"));
+					output.accept(ItemRegistry.getItem("carrot"));
 					CreativeTabRegistry.ITEM_MODTAB_MAP.forEach(
 						(itemRegistryObject, creativeTabKey) -> {
 							if (Objects.equals(creativeTabKey, tabId))
@@ -38,7 +38,7 @@ public class CreativeTabSuppliers {
 	){
 		String fullTabId = "creativetab." + TailoredTools.MODID + "." + tabId;
 		return CreativeModeTab.builder()
-			.icon(() -> new ItemStack(ItemRegistry.getModded(iconItemId)))
+			.icon(() -> new ItemStack(ItemRegistry.getTailoredToolsItem(iconItemId)))
 			.title(Component.translatable(fullTabId))
 			.displayItems(
 				(parameters, output) -> CreativeTabRegistry.ITEM_MODTAB_MAP.forEach(

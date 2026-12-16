@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "A": {
-      "tag": "common:wood"
+      "tag": "c:woods"
     }
   },
   "pattern": [

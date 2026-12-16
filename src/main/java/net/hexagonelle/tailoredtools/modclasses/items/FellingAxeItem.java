@@ -3,6 +3,7 @@ package net.hexagonelle.tailoredtools.modclasses.items;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -12,18 +13,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 public class FellingAxeItem extends AxeItem{
     private static final int MAX_TREE_LOGS = 2048;
@@ -34,16 +34,16 @@ public class FellingAxeItem extends AxeItem{
         super(tier, properties);
     }
 
-    public void onBlockBreakEvent(ItemStack stack, Player player, Level level, BlockPos pos, BlockState state) {
+    public void onBlockBreakEvent(ItemStack stack, Player player, Level level, BlockPos initialBlockPos, BlockState state) {
         if (!level.isClientSide()) {
-            if(detectTree(level,pos,state.getBlock())) {
+            if(detectTree(level, initialBlockPos,state.getBlock())) {
                 if (isLog(state)) {
                     // Don't allow in creative mode.
                     if (player.getAbilities().instabuild || player.isShiftKeyDown()) {
                         return;
                     }
                     TreeBreakResult result = new TreeBreakResult(stack, player);
-                    breakTree(result, level, pos);
+                    breakTree(result, level, initialBlockPos);
                     TailoredTools.LOGGER.debug("{} chopped down a tree with {} blocks using {}. Max distance: {}",
                         player.getScoreboardName(),
                         result.blocksBroken,
@@ -51,29 +51,31 @@ public class FellingAxeItem extends AxeItem{
                         result.maxDepth
                     );
                 }
-            } else {
-                ItemStack mainHandItem = player.getMainHandItem();
-                ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
-                if(mainHandItem.getItem() instanceof DrillItem drill && player instanceof ServerPlayer serverPlayer) {
-                    int toolDamage = mainHandItem.getDamageValue();
-                    int maxDamage = mainHandItem.getMaxDamage();
-                    if(HARVESTED_BLOCKS.contains(pos) || player.isShiftKeyDown()) {
-                        return;
+            }
+        }
+
+        if(!detectTree(level, initialBlockPos,state.getBlock())){
+            ItemStack mainHandItem = player.getMainHandItem();
+            ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
+            if(mainHandItem.getItem() instanceof FellingAxeItem fellingAxe && player instanceof ServerPlayer serverPlayer) {
+                int toolDamage = mainHandItem.getDamageValue();
+                int maxDamage = mainHandItem.getMaxDamage();
+                if(HARVESTED_BLOCKS.contains(initialBlockPos) || player.isShiftKeyDown()) {
+                    return;
+                }
+
+                for(BlockPos currentPos : FellingAxeItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
+                    if(
+                        currentPos == initialBlockPos ||
+                            !fellingAxe.isCorrectToolForDrops(mainHandItem, level.getBlockState(currentPos)) ||
+                            (unbreakablesList.contains(fellingAxe) && toolDamage + 1 >= maxDamage)
+                    ){
+                        continue;
                     }
 
-                    for(BlockPos currentPos : DrillItem.getBlocksToBeDestroyed(1, pos, serverPlayer)) {
-                        if(
-                            currentPos == pos ||
-                                !drill.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos)) ||
-                                (unbreakablesList.contains(drill) && toolDamage + 1 >= maxDamage)
-                        ){
-                            continue;
-                        }
-
-                        HARVESTED_BLOCKS.add(pos);
-                        serverPlayer.gameMode.destroyBlock(pos);
-                        HARVESTED_BLOCKS.remove(pos);
-                    }
+                    HARVESTED_BLOCKS.add(currentPos);
+                    serverPlayer.gameMode.destroyBlock(currentPos);
+                    HARVESTED_BLOCKS.remove(currentPos);
                 }
             }
         }
@@ -259,5 +261,43 @@ public class FellingAxeItem extends AxeItem{
             this.player = player;
         }
     }
+
+    public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {
+        List<BlockPos> positions = new ArrayList<>();
+
+        BlockHitResult traceResult = player.level().clip(new ClipContext(player.getEyePosition(1f),
+            (player.getEyePosition(1f).add(player.getViewVector(1f).scale(6f))),
+            ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        if(traceResult.getType() == HitResult.Type.MISS) {
+            return positions;
+        }
+
+        if (traceResult.getDirection() == Direction.DOWN || traceResult.getDirection() == Direction.UP) {
+            for (int x = -range; x <= range; x++) {
+                for (int y = -range; y <= range; y++) {
+                    positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY(), initalBlockPos.getZ() + y));
+                }
+            }
+        }
+
+        if(traceResult.getDirection() == Direction.NORTH || traceResult.getDirection() == Direction.SOUTH) {
+            for(int x = -range; x <= range; x++) {
+                for(int y = -range; y <= range; y++) {
+                    positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY() + y, initalBlockPos.getZ()));
+                }
+            }
+        }
+
+        if(traceResult.getDirection() == Direction.EAST || traceResult.getDirection() == Direction.WEST) {
+            for(int x = -range; x <= range; x++) {
+                for(int y = -range; y <= range; y++) {
+                    positions.add(new BlockPos(initalBlockPos.getX(), initalBlockPos.getY() + y, initalBlockPos.getZ() + x));
+                }
+            }
+        }
+
+        return positions;
+    }
+
 }
 
