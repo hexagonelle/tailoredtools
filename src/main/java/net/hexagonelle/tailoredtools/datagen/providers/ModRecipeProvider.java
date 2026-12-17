@@ -6,16 +6,15 @@ import net.hexagonelle.tailoredtools.content.ModBlockTags;
 import net.hexagonelle.tailoredtools.content.ModItemTags;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
+import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -50,7 +49,21 @@ public class ModRecipeProvider extends RecipeProvider {
 		repairAllVanillaTools(recipeOutput);
 		repairAllTailoredTools(recipeOutput);
 
-		craftHardenedWood(recipeOutput);
+		craftHardenedMaterial(
+			recipeOutput,
+			Tiers.WOOD,
+			Ingredient.of(ModItemTags.WOODS),
+			"has_logs",
+			has(ItemTags.LOGS)
+		);
+
+		craftHardenedMaterial(
+			recipeOutput,
+			Tiers.STONE,
+			Ingredient.of(ItemTags.STONE_CRAFTING_MATERIALS),
+			"has_stone_materials",
+			has(ItemTags.STONE_CRAFTING_MATERIALS)
+		);
 
 		craftAllHammers(recipeOutput);
 		craftAllMattocks(recipeOutput);
@@ -314,14 +327,20 @@ public class ModRecipeProvider extends RecipeProvider {
 		craftNetheriteTool(recipeOutput,"paxel");
 	}
 
-	protected static void craftHardenedWood(
-		RecipeOutput recipeOutput
+	protected static void craftHardenedMaterial(
+		RecipeOutput recipeOutput,
+		Tier materialTier,
+		Ingredient craftingIngredient,
+		String unlockedById,
+		Criterion<?> unlockedByCriterion
 	){
-		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS,ItemRegistry.getTailoredToolsItem("hardened_wood"))
+		String hardenedMaterialID = "hardened_" + Const.toolTierMaterialMap.get(materialTier);
+		Item hardenedMaterial = ItemRegistry.getTailoredToolsItem(hardenedMaterialID);
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS,hardenedMaterial)
 			.pattern("AA")
 			.pattern("AA")
-			.define('A', Ingredient.of(ModItemTags.WOODS))
-			.unlockedBy("has_logs", has(ItemTags.LOGS))
+			.define('A', craftingIngredient)
+			.unlockedBy(unlockedById, unlockedByCriterion)
 			.save(recipeOutput);
 	}
 

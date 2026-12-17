@@ -25,7 +25,6 @@ public class Const {
         "felling_axe",
         "sickle",
         "drill"
-//        ,"scythe"
     );
 
     public static final HashMap<Tier,String> toolTierPrefixMap = new HashMap<>(
@@ -53,6 +52,12 @@ public class Const {
     public static final List<Tier> craftedToolTiers = List.of(
         Tiers.WOOD,
         Tiers.STONE,
+        Tiers.IRON,
+        Tiers.GOLD,
+        Tiers.DIAMOND
+    );
+
+    public static final List<Tier> anviledHardenedTiers = List.of(
         Tiers.IRON,
         Tiers.GOLD,
         Tiers.DIAMOND

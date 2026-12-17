@@ -1,22 +1,22 @@
 {
   "values": [
-    "tailoredtools:wooden_paxel",
-    "tailoredtools:diamond_paxel",
-    "tailoredtools:iron_paxel",
-    "tailoredtools:stone_paxel",
-    "tailoredtools:golden_paxel",
     "tailoredtools:netherite_paxel",
-    "tailoredtools:wooden_drill",
-    "tailoredtools:diamond_drill",
-    "tailoredtools:iron_drill",
-    "tailoredtools:stone_drill",
-    "tailoredtools:golden_drill",
+    "tailoredtools:iron_paxel",
+    "tailoredtools:wooden_paxel",
+    "tailoredtools:stone_paxel",
+    "tailoredtools:diamond_paxel",
+    "tailoredtools:golden_paxel",
     "tailoredtools:netherite_drill",
-    "tailoredtools:wooden_unearther",
-    "tailoredtools:diamond_unearther",
+    "tailoredtools:iron_drill",
+    "tailoredtools:wooden_drill",
+    "tailoredtools:stone_drill",
+    "tailoredtools:diamond_drill",
+    "tailoredtools:golden_drill",
+    "tailoredtools:netherite_unearther",
     "tailoredtools:iron_unearther",
+    "tailoredtools:wooden_unearther",
     "tailoredtools:stone_unearther",
-    "tailoredtools:golden_unearther",
-    "tailoredtools:netherite_unearther"
+    "tailoredtools:diamond_unearther",
+    "tailoredtools:golden_unearther"
   ]
 }
