@@ -1,16 +1,16 @@
 {
   "values": [
     "tailoredtools:diamond_mattock",
-    "tailoredtools:iron_mattock",
-    "tailoredtools:stone_mattock",
-    "tailoredtools:netherite_mattock",
     "tailoredtools:wooden_mattock",
+    "tailoredtools:stone_mattock",
+    "tailoredtools:iron_mattock",
     "tailoredtools:golden_mattock",
+    "tailoredtools:netherite_mattock",
     "tailoredtools:diamond_sickle",
-    "tailoredtools:iron_sickle",
-    "tailoredtools:stone_sickle",
-    "tailoredtools:netherite_sickle",
     "tailoredtools:wooden_sickle",
-    "tailoredtools:golden_sickle"
+    "tailoredtools:stone_sickle",
+    "tailoredtools:iron_sickle",
+    "tailoredtools:golden_sickle",
+    "tailoredtools:netherite_sickle"
   ]
 }

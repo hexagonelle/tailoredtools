@@ -1,10 +1,10 @@
 {
   "values": [
     "tailoredtools:diamond_mattock",
-    "tailoredtools:iron_mattock",
-    "tailoredtools:stone_mattock",
-    "tailoredtools:netherite_mattock",
     "tailoredtools:wooden_mattock",
-    "tailoredtools:golden_mattock"
+    "tailoredtools:stone_mattock",
+    "tailoredtools:iron_mattock",
+    "tailoredtools:golden_mattock",
+    "tailoredtools:netherite_mattock"
   ]
 }

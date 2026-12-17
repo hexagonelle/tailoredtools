@@ -72,7 +72,7 @@ public class ModRecipeProvider extends RecipeProvider {
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
 				TailoredTools.MODID,
-				"/crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
 	}
@@ -89,7 +89,7 @@ public class ModRecipeProvider extends RecipeProvider {
 			recipeOutput,
 			ResourceLocation.fromNamespaceAndPath(
 				TailoredTools.MODID,
-				"/crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
+				"crafting_repair/" + ResourceLocation.parse(tool.toString()).getPath()
 			)
 		);
 	}
