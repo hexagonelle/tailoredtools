@@ -22,12 +22,12 @@ public class AnvilCraftingEvent {
 				float xpCost = multiplier*level1XP;
 
 				int cost;
-				if(xpCost<315.0F){
+				if(xpCost<352.0F){
 					cost = Mth.floor(Math.sqrt(9.0F+xpCost))-3;
 				} else if (outputAmount<1392){
-					cost = Mth.floor((1.0F/10.0F)*(81.0F+Math.sqrt(-7719.0F + 40.0F*xpCost)));
+					cost = Mth.floor((1.0F/10.0F)*(81.0F+Math.sqrt(-7839.0F + 40.0F*xpCost)));
 				} else {
-					cost = Mth.floor((1.0F/18.0F)*(325.0F+Math.sqrt(-53711.0F + 72.0F*xpCost)));
+					cost = Mth.floor((1.0F/18.0F)*(325.0F+Math.sqrt(-54215.0F + 72.0F*xpCost)));
 				}
 
 				ItemStack recipeOutputStack = new ItemStack(recipe.getOutputItem(),outputAmount);
