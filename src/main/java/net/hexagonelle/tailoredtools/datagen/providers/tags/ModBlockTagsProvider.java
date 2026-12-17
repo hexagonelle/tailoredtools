@@ -32,8 +32,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 		tag(MINEABLE_WITH_MATTOCK).addTags(MINEABLE_WITH_AXE,MINEABLE_WITH_HOE,WOOL);
 		tag(MINEABLE_WITH_MATTOCK).add(Blocks.COBWEB);
 
-//		tag(MINEABLE_WITH_SCYTHE).addTags(MINEABLE_WITH_AXE,MINEABLE_WITH_HOE);
-
 		tag(MINEABLE_WITH_SICKLE).addTags(CROPS,LEAVES,FLOWERS,SAPLINGS,WART_BLOCKS,CORAL_PLANTS,CAVE_VINES);
 		tag(MINEABLE_WITH_SICKLE).add(
 			Blocks.SHORT_GRASS,
@@ -72,6 +70,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 		tag(WOODS).addOptional(ResourceLocation.parse("quark:ancient_wood"));
 		tag(WOODS).addOptional(ResourceLocation.parse("quark:azalea_wood"));
 		tag(WOODS).addOptional(ResourceLocation.parse("quark:blossom_wood"));
+
+		tag(TILLABLES).add(
+			Blocks.DIRT,
+			Blocks.GRASS_BLOCK,
+			Blocks.DIRT_PATH
+		);
 
 	}
 

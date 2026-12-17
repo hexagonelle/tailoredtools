@@ -12,5 +12,6 @@ public class ModItemTags {
 	}
 
 	public static final TagKey<Item> WOODS = createCommonItemTag("woods");
+	public static final TagKey<Item> TILLABLES = createCommonItemTag("tillables");
 
 }

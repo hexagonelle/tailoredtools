@@ -1,12 +1,16 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
+import net.hexagonelle.tailoredtools.modclasses.AOEBlockBreakHandler;
+import net.hexagonelle.tailoredtools.modclasses.AOEBlockModifyHandler;
 import net.hexagonelle.tailoredtools.modclasses.items.SickleItem;
+import net.hexagonelle.tailoredtools.modclasses.items.UneartherItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -25,28 +29,24 @@ public class SickleBlockBreakEventHandler {
 	public static void onSickleUsage(BlockEvent.BreakEvent event) {
 		Player player = event.getPlayer();
 		ItemStack mainHandItem = player.getMainHandItem();
-		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
+		BlockPos initialBlockPos = event.getPos();
 
 		if(mainHandItem.getItem() instanceof SickleItem sickle && player instanceof ServerPlayer serverPlayer) {
-			int toolDamage = mainHandItem.getDamageValue();
-			int maxDamage = mainHandItem.getMaxDamage();
-			BlockPos initialBlockPos = event.getPos();
-			if(HARVESTED_BLOCKS.contains(initialBlockPos) || player.isShiftKeyDown()) {
-				return;
-			}
-
-			for(BlockPos pos : SickleItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
-				if(
-					pos == initialBlockPos || !sickle.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos)) ||
-						(unbreakablesList.contains(sickle) && toolDamage + 1 >= maxDamage)
-				) {
-					continue;
-				}
-
-				HARVESTED_BLOCKS.add(pos);
-				serverPlayer.gameMode.destroyBlock(pos);
-				HARVESTED_BLOCKS.remove(pos);
-			}
+			AOEBlockBreakHandler.onMiningPlanar(serverPlayer,initialBlockPos,mainHandItem,sickle,HARVESTED_BLOCKS);
 		}
+	}
+
+	@SubscribeEvent
+	public static void onSickleHoeing(BlockEvent.BlockToolModificationEvent event){
+		Player player = event.getPlayer();
+		UseOnContext context = event.getContext();
+		ItemStack activeItemStack = context.getItemInHand();
+		BlockPos initialBlockPos = event.getPos();
+		Direction clickedFace = event.getContext().getClickedFace();
+
+		if(activeItemStack.getItem() instanceof SickleItem && player instanceof ServerPlayer serverPlayer) {
+			AOEBlockModifyHandler.onHoeing(serverPlayer,initialBlockPos,clickedFace,activeItemStack,HARVESTED_BLOCKS);
+		}
+
 	}
 }

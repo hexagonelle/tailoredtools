@@ -1,7 +1,7 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
+import net.hexagonelle.tailoredtools.modclasses.AOEBlockBreakHandler;
 import net.hexagonelle.tailoredtools.modclasses.items.HammerItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,29 +25,10 @@ public class HammerBlockBreakEventHandler {
 	public static void onHammerUsage(BlockEvent.BreakEvent event) {
 		Player player = event.getPlayer();
 		ItemStack mainHandItem = player.getMainHandItem();
-		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
+		BlockPos initialBlockPos = event.getPos();
 
 		if(mainHandItem.getItem() instanceof HammerItem hammer && player instanceof ServerPlayer serverPlayer) {
-			int toolDamage = mainHandItem.getDamageValue();
-			int maxDamage = mainHandItem.getMaxDamage();
-			BlockPos initialBlockPos = event.getPos();
-			if(HARVESTED_BLOCKS.contains(initialBlockPos) || player.isShiftKeyDown()) {
-				return;
-			}
-
-			for(BlockPos pos : HammerItem.getBlocksToBeDestroyed(1, initialBlockPos, serverPlayer)) {
-				if(
-					pos == initialBlockPos ||
-						!hammer.isCorrectToolForDrops(mainHandItem, event.getLevel().getBlockState(pos)) ||
-						(unbreakablesList.contains(hammer) && toolDamage + 1 >= maxDamage)
-				) {
-					continue;
-				}
-
-				HARVESTED_BLOCKS.add(pos);
-				serverPlayer.gameMode.destroyBlock(pos);
-				HARVESTED_BLOCKS.remove(pos);
-			}
+			AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,mainHandItem,hammer,HARVESTED_BLOCKS);
 		}
 	}
 

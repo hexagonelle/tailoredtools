@@ -2,26 +2,24 @@ package net.hexagonelle.tailoredtools.modclasses.items;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class UneartherItem extends ShovelItem {
 
@@ -33,43 +31,6 @@ public class UneartherItem extends ShovelItem {
 		this.speed = uneartherTier.getSpeed()/8;
 	}
 
-	public static List<BlockPos> getBlocksToBeDestroyed(int range, BlockPos initalBlockPos, ServerPlayer player) {
-		List<BlockPos> positions = new ArrayList<>();
-
-		BlockHitResult traceResult = player.level().clip(new ClipContext(player.getEyePosition(1f),
-			(player.getEyePosition(1f).add(player.getViewVector(1f).scale(6f))),
-			ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-		if(traceResult.getType() == HitResult.Type.MISS) {
-			return positions;
-		}
-
-		if (traceResult.getDirection() == Direction.DOWN || traceResult.getDirection() == Direction.UP) {
-			for (int x = -range; x <= range; x++) {
-				for (int y = -range; y <= range; y++) {
-					positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY(), initalBlockPos.getZ() + y));
-				}
-			}
-		}
-
-		if(traceResult.getDirection() == Direction.NORTH || traceResult.getDirection() == Direction.SOUTH) {
-			for(int x = -range; x <= range; x++) {
-				for(int y = -range; y <= range; y++) {
-					positions.add(new BlockPos(initalBlockPos.getX() + x, initalBlockPos.getY() + y, initalBlockPos.getZ()));
-				}
-			}
-		}
-
-		if(traceResult.getDirection() == Direction.EAST || traceResult.getDirection() == Direction.WEST) {
-			for(int x = -range; x <= range; x++) {
-				for(int y = -range; y <= range; y++) {
-					positions.add(new BlockPos(initalBlockPos.getX(), initalBlockPos.getY() + y, initalBlockPos.getZ() + x));
-				}
-			}
-		}
-
-		return positions;
-	}
-
 	public boolean canPerformAction(ItemStack stack, @NotNull ItemAbility itemAbility) {
 		boolean canDoShovelThings = ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility);
 
@@ -78,62 +39,4 @@ public class UneartherItem extends ShovelItem {
 		}
 		return canDoShovelThings;
 	}
-
-//	@Override
-//	public boolean hurtEnemy(
-//		@NotNull ItemStack itemStack,
-//		@NotNull LivingEntity targetEntity,
-//		@NotNull LivingEntity attackerEntity
-//	){
-//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-//			return false;
-//		} else if(itemStack.getDamageValue() == itemStack.getMaxDamage() - 2) {
-//			itemStack.hurtAndBreak(1, attackerEntity, EquipmentSlot.MAINHAND);
-//			return true;
-//		}
-//
-//		itemStack.hurtAndBreak(2, attackerEntity, EquipmentSlot.MAINHAND);
-//		return true;
-//	}
-
-//	@Override
-//	public boolean mineBlock(
-//		ItemStack itemStack,
-//		@NotNull Level pLevel,
-//		@NotNull BlockState blockstate,
-//		@NotNull BlockPos blockPos,
-//		@NotNull LivingEntity pEntityLiving
-//	){
-//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-//			return false;
-//		} else {
-//			if (!pLevel.isClientSide && blockstate.getDestroySpeed(pLevel, blockPos) != 0.0F) {
-//				itemStack.hurtAndBreak(1, pEntityLiving, EquipmentSlot.MAINHAND);
-//			}
-//			return true;
-//		}
-//	}
-
-//	@Override
-//	public boolean isCorrectToolForDrops(
-//		ItemStack itemStack,
-//		@NotNull BlockState blockstate
-//	){
-////		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-////			return false;
-////		}
-//		return blockstate.is(mineableBlocks);
-//	}
-
-//	@Override
-//	public float getDestroySpeed(
-//		ItemStack itemStack,
-//		@NotNull BlockState blockstate
-//	){
-//		if (itemStack.getDamageValue() == itemStack.getMaxDamage() - 1){
-//			return 0.5F;
-//		}
-//		return blockstate.is(mineableBlocks) ? this.speed : 1.0F;
-//	}
-
 }

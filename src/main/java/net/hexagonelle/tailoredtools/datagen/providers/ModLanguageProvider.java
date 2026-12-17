@@ -72,6 +72,7 @@ public class ModLanguageProvider extends LanguageProvider {
 	protected void addTranslations() {
 
 		itemTagName("woods","Woods");
+		itemTagName("tillabes","Tillables");
 		emiRecipeCategoryName("anvil_crafting","Anvil Crafting");
 
 		for (Map.Entry<String, String> set :

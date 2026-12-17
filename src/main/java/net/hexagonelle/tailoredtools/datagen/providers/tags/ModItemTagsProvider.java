@@ -66,9 +66,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 				tag(ItemTags.HOES).add(getTailoredToolsItem(tierPrefix + "_sickle"))
 		);
 
-
-
 		copy(ModBlockTags.WOODS,ModItemTags.WOODS);
+		copy(ModBlockTags.TILLABLES,ModItemTags.TILLABLES);
 	}
 
 	public ModItemTagsProvider(
