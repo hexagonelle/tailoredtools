@@ -25,23 +25,23 @@ public class DurabilityEventHandler {
     private static final Map<String,Float> attackDamageMap = new HashMap<>();
     private static final Map<String,Float> attackSpeedMap = new HashMap<>();
     private static final List<String> toolTypes = List.of(
-        "pickaxe",
-        "axe",
         "sword",
         "shovel",
+        "pickaxe",
+        "axe",
         "hoe"
     );
     private static final List<Float> toolAttackDamage = List.of(
-        4.0F,
+        5.0F,
+        3.5F,
+        3.0F,
         8.0F,
-        6.0F,
-        4.5F,
         0.0F
     );
     private static final List<Float> toolAttackSpeed = List.of(
-        -2.8F,
-        -3.0F,
         -2.4F,
+        -3.0F,
+        -2.8F,
         -3.0F,
         -1.0F
     );

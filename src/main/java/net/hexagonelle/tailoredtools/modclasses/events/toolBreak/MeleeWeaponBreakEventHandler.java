@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -27,13 +28,16 @@ public class MeleeWeaponBreakEventHandler {
 		if (damageSource.getEntity() instanceof Player player){
 			Level level = player.level();
 			ItemStack itemStack = player.getMainHandItem();
-			Tool tool = (Tool) itemStack.get(DataComponents.TOOL);
 			int currentDamage = itemStack.getDamageValue();
 			int maxDamage = itemStack.getMaxDamage();
 
 			int newDamage = 0;
-			if (level instanceof ServerLevel serverlevel) {
-				newDamage = EnchantmentHelper.processDurabilityChange(serverlevel,itemStack,1);
+			if(level instanceof ServerLevel serverlevel) {
+				if(itemStack.getItem() instanceof SwordItem) {
+					newDamage = EnchantmentHelper.processDurabilityChange(serverlevel, itemStack, 1);
+				} else {
+					newDamage = 2;
+				}
 			}
 
 			ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
@@ -43,7 +47,7 @@ public class MeleeWeaponBreakEventHandler {
 			boolean cancelDamageCondition = isUnbreakable && wouldDamageBreakTool;
 
 			if (cancelDamageCondition){
-				BreakMessages.weaponAttackFailure((ServerPlayer) player,itemStack);
+				BreakMessages.weaponAttackFailure(player,itemStack);
 				event.setCanceled(true);
 			}
 

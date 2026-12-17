@@ -1,5 +1,7 @@
 package net.hexagonelle.tailoredtools.content.suppliers;
 
+import com.ibm.icu.impl.Pair;
+import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.modclasses.items.*;
 import net.minecraft.world.item.*;
 
@@ -12,18 +14,44 @@ public class ItemSuppliers {
 		return new BlockItem(BLOCK_MAP.get(blockId).get(), new Item.Properties());
 	}
 
+	private static Item.Properties toolProperties(
+		Tier toolTier,
+		String toolType
+	){
+		float attackDamage = Const.attackDamagesList.get(Pair.of(toolTier,toolType));
+		float attackSpeed = Const.attackSpeedsList.get(Pair.of(toolTier,toolType));
+		return new Item.Properties().attributes(
+			AxeItem.createAttributes(
+				toolTier,
+				attackDamage,
+				attackSpeed
+			)
+		);
+	}
+
 	public static Item simpleItem(){
 		return new Item(new Item.Properties());
 	}
 
 	public static Item createDrillItem(Tier tier){
-		return new DrillItem(tier, new Item.Properties());
+		return new DrillItem(tier, toolProperties(tier,"drill"));
 	}
-	public static Item createPaxelItem(Tier tier){ return new PaxelItem(tier, new Item.Properties()); }
-	public static Item createMattockItem(Tier tier){ return new MattockItem(tier, new Item.Properties()); }
-	public static Item createFellingAxeItem(Tier tier){ return new FellingAxeItem(tier, new Item.Properties()); }
-	public static Item createHammerItem(Tier tier){ return new HammerItem(tier, new Item.Properties()); }
-//	public static Item createScytheItem(Tier tier){ return new ScytheItem(tier, new Item.Properties()); }
-	public static Item createSickleItem(Tier tier){ return new SickleItem(tier, new Item.Properties()); }
-	public static Item createUneartherItem(Tier tier){ return new UneartherItem(tier, new Item.Properties()); }
+	public static Item createPaxelItem(Tier tier){
+		return new PaxelItem(tier, toolProperties(tier,"paxel"));
+	}
+	public static Item createMattockItem(Tier tier){
+		return new MattockItem(tier, toolProperties(tier,"mattock"));
+	}
+	public static Item createFellingAxeItem(Tier tier){
+		return new FellingAxeItem(tier, toolProperties(tier,"felling_axe"));
+	}
+	public static Item createHammerItem(Tier tier){
+		return new HammerItem(tier, toolProperties(tier,"hammer"));
+	}
+	public static Item createSickleItem(Tier tier){
+		return new SickleItem(tier, toolProperties(tier,"sickle"));
+	}
+	public static Item createUneartherItem(Tier tier){
+		return new UneartherItem(tier, toolProperties(tier,"unearther"));
+	}
 }
