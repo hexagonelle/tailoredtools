@@ -63,7 +63,8 @@ public class DiggerToolBreakEvent {
 				BreakMessages.toolDigFailure((ServerPlayer) player, mainHandStack);
 				event.setCanceled(true);
 			}
-		} else if(isBasicAOETool && player instanceof ServerPlayer serverPlayer) {
+		}
+		if(isBasicAOETool && player instanceof ServerPlayer serverPlayer) {
 			DiggerItem diggerItemUsed = (DiggerItem) mainHandStack.getItem();
 			AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,mainHandStack,diggerItemUsed,HARVESTED_BLOCKS);
 		} else if(mainHandStack.getItem() instanceof SickleItem sickle && player instanceof ServerPlayer serverPlayer) {
