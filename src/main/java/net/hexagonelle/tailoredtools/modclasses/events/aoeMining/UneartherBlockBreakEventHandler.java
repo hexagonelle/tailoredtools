@@ -23,16 +23,16 @@ public class UneartherBlockBreakEventHandler {
 
 	// Done with the help of https://github.com/CoFH/CoFHCore/blob/1.19.x/src/main/java/cofh/core/event/AreaEffectEvents.java
 	// Don't be a jerk License
-	@SubscribeEvent
-	public static void onUneartherMining(BlockEvent.BreakEvent event) {
-		Player player = event.getPlayer();
-		ItemStack activeItemStack = player.getMainHandItem();
-		BlockPos initialBlockPos = event.getPos();
-
-		if(activeItemStack.getItem() instanceof UneartherItem unearther && player instanceof ServerPlayer serverPlayer) {
-			AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,activeItemStack,unearther,HARVESTED_BLOCKS);
-		}
-	}
+//	@SubscribeEvent
+//	public static void onUneartherMining(BlockEvent.BreakEvent event) {
+//		Player player = event.getPlayer();
+//		ItemStack activeItemStack = player.getMainHandItem();
+//		BlockPos initialBlockPos = event.getPos();
+//
+//		if(activeItemStack.getItem() instanceof UneartherItem unearther && player instanceof ServerPlayer serverPlayer) {
+//			AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,activeItemStack,unearther,HARVESTED_BLOCKS);
+//		}
+//	}
 
 	@SubscribeEvent
 	public static void onUneartherPathing(BlockEvent.BlockToolModificationEvent event){

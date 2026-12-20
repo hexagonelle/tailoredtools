@@ -56,25 +56,23 @@ public class AOEBlockBreakHandler {
 
 		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 		Level level = serverPlayer.level();
-		int toolDamage = mainHandItem.getDamageValue();
-		int maxDamage = mainHandItem.getMaxDamage();
 
 		if(harvestedBlocks.contains(initialBlockPos) || serverPlayer.isShiftKeyDown()) { return; }
 
 		for(BlockPos pos : getAOEMiningBlocks(1, initialBlockPos, serverPlayer)) {
+			int toolDamage = mainHandItem.getDamageValue();
+			int maxDamage = mainHandItem.getMaxDamage();
 			boolean isInitialPosition = pos.equals(initialBlockPos);
 			boolean cannotMineBlocks = !diggingTool.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos));
-			boolean toolUnusable = (unbreakablesList.contains(diggingTool) && toolDamage + 1 >= maxDamage);
+			boolean toolUnusable = (unbreakablesList.contains(diggingTool) && toolDamage + 2 >= maxDamage);
 
-			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks
-//				|| toolUnusable
-				;
+			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks || toolUnusable;
 
-			if(shouldSkipBlock) { continue; }
-
-			harvestedBlocks.add(pos);
-			serverPlayer.gameMode.destroyBlock(pos);
-			harvestedBlocks.remove(pos);
+			if(!shouldSkipBlock) {
+				harvestedBlocks.add(pos);
+				serverPlayer.gameMode.destroyBlock(pos);
+				harvestedBlocks.remove(pos);
+			}
 		}
 	}
 

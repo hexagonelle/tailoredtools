@@ -25,25 +25,25 @@ public class FellingAxeBlockBreakEventHandler {
 
 	private static final Set<BlockPos> HARVESTED_BLOCKS = new HashSet<>();
 
-	@SubscribeEvent
-	public static void onFellingAxeUsage(BlockEvent.BreakEvent event) {
-		Player player = event.getPlayer();
-		Level level = player.level();
-		ItemStack mainHandItem = player.getMainHandItem();
-		BlockPos initialBlockPos = event.getPos();
-
-		if(mainHandItem.getItem() instanceof FellingAxeItem fellingAxe && player instanceof ServerPlayer serverPlayer) {
-			BlockState state = level.getBlockState(initialBlockPos);
-
-			if(AOEFellingHandler.detectTree(level, initialBlockPos, state.getBlock())) {
-				AOEFellingHandler.fellTree(state,serverPlayer,initialBlockPos,mainHandItem,level);
-			}
-
-			if(!AOEFellingHandler.detectTree(level, initialBlockPos,state.getBlock())){
-				AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,mainHandItem,fellingAxe,HARVESTED_BLOCKS);
-			}
-		}
-	}
+//	@SubscribeEvent
+//	public static void onFellingAxeUsage(BlockEvent.BreakEvent event) {
+//		Player player = event.getPlayer();
+//		Level level = player.level();
+//		ItemStack mainHandItem = player.getMainHandItem();
+//		BlockPos initialBlockPos = event.getPos();
+//
+//		if(mainHandItem.getItem() instanceof FellingAxeItem fellingAxe && player instanceof ServerPlayer serverPlayer) {
+//			BlockState state = level.getBlockState(initialBlockPos);
+//
+//			if(AOEFellingHandler.detectTree(level, initialBlockPos, state.getBlock())) {
+//				AOEFellingHandler.fellTree(state,serverPlayer,initialBlockPos,mainHandItem,level);
+//			}
+//
+//			if(!AOEFellingHandler.detectTree(level, initialBlockPos,state.getBlock())){
+//				AOEBlockBreakHandler.onMining(serverPlayer,initialBlockPos,mainHandItem,fellingAxe,HARVESTED_BLOCKS);
+//			}
+//		}
+//	}
 
 	@SubscribeEvent
 	public static void onFellingAxeStripping(BlockEvent.BlockToolModificationEvent event){

@@ -25,16 +25,16 @@ public class SickleBlockBreakEventHandler {
 
 	// Done with the help of https://github.com/CoFH/CoFHCore/blob/1.19.x/src/main/java/cofh/core/event/AreaEffectEvents.java
 	// Don't be a jerk License
-	@SubscribeEvent
-	public static void onSickleUsage(BlockEvent.BreakEvent event) {
-		Player player = event.getPlayer();
-		ItemStack mainHandItem = player.getMainHandItem();
-		BlockPos initialBlockPos = event.getPos();
-
-		if(mainHandItem.getItem() instanceof SickleItem sickle && player instanceof ServerPlayer serverPlayer) {
-			AOEBlockBreakHandler.onMiningPlanar(serverPlayer,initialBlockPos,mainHandItem,sickle,HARVESTED_BLOCKS);
-		}
-	}
+//	@SubscribeEvent
+//	public static void onSickleUsage(BlockEvent.BreakEvent event) {
+//		Player player = event.getPlayer();
+//		ItemStack mainHandItem = player.getMainHandItem();
+//		BlockPos initialBlockPos = event.getPos();
+//
+//		if(mainHandItem.getItem() instanceof SickleItem sickle && player instanceof ServerPlayer serverPlayer) {
+//			AOEBlockBreakHandler.onMiningPlanar(serverPlayer,initialBlockPos,mainHandItem,sickle,HARVESTED_BLOCKS);
+//		}
+//	}
 
 	@SubscribeEvent
 	public static void onSickleHoeing(BlockEvent.BlockToolModificationEvent event){
