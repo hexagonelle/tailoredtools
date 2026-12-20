@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_diamond"
+  },
+  "base": {
+    "item": "tailoredtools:stone_mattock"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:diamond_mattock"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_diamond"
+  }
+}

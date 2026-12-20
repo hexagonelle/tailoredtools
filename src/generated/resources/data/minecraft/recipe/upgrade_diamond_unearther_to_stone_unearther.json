@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_stone"
+  },
+  "base": {
+    "item": "tailoredtools:diamond_unearther"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:stone_unearther"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_stone"
+  }
+}

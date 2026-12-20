@@ -2,6 +2,8 @@ package net.hexagonelle.tailoredtools.modclasses.recipes;
 
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 
@@ -13,12 +15,10 @@ public class ModAnvilCraftingRecipeProvider {
 
 
     public static List<ModAnvilCraftingRecipe> buildAnvilCraftingRecipes(){
-        Const.craftedToolTiers.forEach(
+        Const.anviledHardenedTiers.forEach(
             (craftedToolTier) -> {
-                if (!craftedToolTier.equals(Tiers.WOOD)) {
                     anvilCraftingRecipesList.add(drillRecipe(craftedToolTier));
                     anvilCraftingRecipesList.add(hardenedRecipe(craftedToolTier));
-                }
             }
         );
         return anvilCraftingRecipesList;
@@ -43,9 +43,11 @@ public class ModAnvilCraftingRecipeProvider {
         return new ModAnvilCraftingRecipe(
             hardenedMaterialTier.getRepairIngredient(),
             hardenedMaterialTier.getRepairIngredient(),
-            ItemRegistry.getTailoredToolsItem(hardenedName),
+            new ItemStack(ItemRegistry.getTailoredToolsItem(hardenedName)),
             "/tailoredtools/anvil_crafting/" + hardenedName
         );
     }
+
+
 
 }

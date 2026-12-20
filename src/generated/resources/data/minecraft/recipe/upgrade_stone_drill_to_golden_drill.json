@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_gold"
+  },
+  "base": {
+    "item": "tailoredtools:stone_drill"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:golden_drill"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_gold"
+  }
+}

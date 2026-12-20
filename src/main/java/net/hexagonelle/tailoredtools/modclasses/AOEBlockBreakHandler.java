@@ -62,11 +62,13 @@ public class AOEBlockBreakHandler {
 		if(harvestedBlocks.contains(initialBlockPos) || serverPlayer.isShiftKeyDown()) { return; }
 
 		for(BlockPos pos : getAOEMiningBlocks(1, initialBlockPos, serverPlayer)) {
-			boolean isInitialPosition = pos == initialBlockPos;
+			boolean isInitialPosition = pos.equals(initialBlockPos);
 			boolean cannotMineBlocks = !diggingTool.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos));
 			boolean toolUnusable = (unbreakablesList.contains(diggingTool) && toolDamage + 1 >= maxDamage);
 
-			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks || toolUnusable;
+			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks
+//				|| toolUnusable
+				;
 
 			if(shouldSkipBlock) { continue; }
 

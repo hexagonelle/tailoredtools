@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_gold"
+  },
+  "base": {
+    "item": "tailoredtools:iron_sickle"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:golden_sickle"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_gold"
+  }
+}

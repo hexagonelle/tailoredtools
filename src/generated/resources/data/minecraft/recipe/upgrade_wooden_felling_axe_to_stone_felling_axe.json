@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_stone"
+  },
+  "base": {
+    "item": "tailoredtools:wooden_felling_axe"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:stone_felling_axe"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_stone"
+  }
+}

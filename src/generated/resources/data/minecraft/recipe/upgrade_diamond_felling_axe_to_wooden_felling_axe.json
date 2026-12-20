@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_wood"
+  },
+  "base": {
+    "item": "tailoredtools:diamond_felling_axe"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:wooden_felling_axe"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_wood"
+  }
+}

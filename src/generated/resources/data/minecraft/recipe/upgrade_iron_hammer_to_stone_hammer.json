@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_stone"
+  },
+  "base": {
+    "item": "tailoredtools:iron_hammer"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:stone_hammer"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_stone"
+  }
+}

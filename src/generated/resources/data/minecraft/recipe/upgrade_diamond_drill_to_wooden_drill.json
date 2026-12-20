@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_wood"
+  },
+  "base": {
+    "item": "tailoredtools:diamond_drill"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:wooden_drill"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_wood"
+  }
+}

@@ -9,30 +9,30 @@ public class ModAnvilCraftingRecipe {
 
     private final Ingredient leftInputIngredient;
     private final Ingredient rightInputIngredient;
-    private final Item outputItem;
+    private final ItemStack outputStack;
     private final String recipeId;
 
     ModAnvilCraftingRecipe(
         Ingredient leftInputIngredient,
         Ingredient rightInputIngredient,
-        Item outputItem,
+        ItemStack outputStack,
         String recipeId
     ){
         this.leftInputIngredient = leftInputIngredient;
         this.rightInputIngredient = rightInputIngredient;
-        this.outputItem = outputItem;
+        this.outputStack = outputStack;
         this.recipeId = recipeId;
     }
 
     ModAnvilCraftingRecipe(
         Item leftInputItem,
         Item rightInputItem,
-        Item outputItem,
+        ItemStack outputStack,
         String recipeId
     ){
         this.leftInputIngredient = Ingredient.of(leftInputItem);
         this.rightInputIngredient = Ingredient.of(rightInputItem);
-        this.outputItem = outputItem;
+        this.outputStack = outputStack;
         this.recipeId = recipeId;
     }
 
@@ -44,7 +44,7 @@ public class ModAnvilCraftingRecipe {
     ){
         this.leftInputIngredient = Ingredient.of(ItemRegistry.getItem(leftInputItemId));
         this.rightInputIngredient = Ingredient.of(ItemRegistry.getItem(rightInputItemId));
-        this.outputItem = ItemRegistry.getItem(outputItemId);
+        this.outputStack = new ItemStack(ItemRegistry.getItem(outputItemId));
         this.recipeId = recipeId;
     }
 
@@ -55,7 +55,7 @@ public class ModAnvilCraftingRecipe {
     ){
         this.leftInputIngredient = Ingredient.of(ItemRegistry.getItem(leftInputItemNamespace, leftInputItemId));
         this.rightInputIngredient = Ingredient.of(ItemRegistry.getItem(rightInputItemNamespace, rightInputItemId));
-        this.outputItem = ItemRegistry.getItem(outputItemNamespace, outputItemId);
+        this.outputStack = new ItemStack(ItemRegistry.getItem(outputItemNamespace, outputItemId));
         this.recipeId = "/" + outputItemNamespace + "/anvil_crafting/" + outputItemId;
     }
 
@@ -63,7 +63,7 @@ public class ModAnvilCraftingRecipe {
 
     public Ingredient getRightInputIngredient(){ return this.rightInputIngredient; }
 
-    public Item getOutputItem(){ return this.outputItem; }
+    public ItemStack getOutputStack(){ return this.outputStack; }
 
     public String getRecipeId(){ return this.recipeId; }
 

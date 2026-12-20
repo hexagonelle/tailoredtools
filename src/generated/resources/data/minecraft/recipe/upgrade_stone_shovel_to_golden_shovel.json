@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_gold"
+  },
+  "base": {
+    "item": "minecraft:stone_shovel"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:golden_shovel"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_gold"
+  }
+}

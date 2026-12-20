@@ -15,7 +15,7 @@ public class AnvilCraftingEvent {
 	@SubscribeEvent
 	public static void onItemsInAnvil(AnvilUpdateEvent event) {
 		for(ModAnvilCraftingRecipe recipe : ModAnvilCraftingRecipeProvider.buildAnvilCraftingRecipes()){
-			if(recipe.recipeChecker(event.getLeft(),event.getRight()) && recipe.getOutputItem() !=null){
+			if(recipe.recipeChecker(event.getLeft(),event.getRight()) && recipe.getOutputStack() !=null){
 				int outputAmount = Math.min(event.getLeft().getCount(),event.getRight().getCount());
 				float multiplier = (float) outputAmount;
 				float level1XP = 7.0F;
@@ -30,7 +30,7 @@ public class AnvilCraftingEvent {
 					cost = Mth.floor((1.0F/18.0F)*(325.0F+Math.sqrt(-54215.0F + 72.0F*xpCost)));
 				}
 
-				ItemStack recipeOutputStack = new ItemStack(recipe.getOutputItem(),outputAmount);
+				ItemStack recipeOutputStack = new ItemStack(recipe.getOutputStack().getItem(),outputAmount);
 				event.setOutput(recipeOutputStack);
 				event.setCost(cost);
 			}

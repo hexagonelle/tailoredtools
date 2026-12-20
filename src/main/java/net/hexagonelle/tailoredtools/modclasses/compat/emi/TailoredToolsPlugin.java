@@ -42,7 +42,7 @@ public class TailoredToolsPlugin implements EmiPlugin {
 
                 Ingredient leftInput = anvilCraftingRecipe.getLeftInputIngredient();
                 Ingredient rightInput = anvilCraftingRecipe.getRightInputIngredient();
-                ItemStack outputStack = new ItemStack(anvilCraftingRecipe.getOutputItem());
+                ItemStack outputStack = anvilCraftingRecipe.getOutputStack();
 
                 addRecipeSafe(registry, () -> new EmiAnvilCraftingRecipe(
                     EmiIngredient.of(leftInput),

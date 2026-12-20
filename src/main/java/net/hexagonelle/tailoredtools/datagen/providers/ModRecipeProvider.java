@@ -2,7 +2,6 @@ package net.hexagonelle.tailoredtools.datagen.providers;
 
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.content.ModBlockTags;
 import net.hexagonelle.tailoredtools.content.ModItemTags;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.hexagonelle.tailoredtools.modclasses.recipes.ModRepairRecipeBuilder;
@@ -11,7 +10,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
@@ -49,10 +47,14 @@ public class ModRecipeProvider extends RecipeProvider {
 		repairAllVanillaTools(recipeOutput);
 		repairAllTailoredTools(recipeOutput);
 
+		upgradeVanillaTools(recipeOutput);
+		upgradeTailoredTools(recipeOutput);
+
 		craftHardenedMaterial(
 			recipeOutput,
 			Tiers.WOOD,
 			Ingredient.of(ModItemTags.WOODS),
+			"woods",
 			"has_logs",
 			has(ItemTags.LOGS)
 		);
@@ -60,7 +62,26 @@ public class ModRecipeProvider extends RecipeProvider {
 		craftHardenedMaterial(
 			recipeOutput,
 			Tiers.STONE,
-			Ingredient.of(ItemTags.STONE_CRAFTING_MATERIALS),
+			Ingredient.of(Items.SMOOTH_STONE),
+			"smooth_stone",
+			"has_stone_materials",
+			has(ItemTags.STONE_CRAFTING_MATERIALS)
+		);
+
+		craftHardenedMaterial(
+			recipeOutput,
+			Tiers.STONE,
+			Ingredient.of(Items.POLISHED_BLACKSTONE),
+			"polished_blackstone",
+			"has_stone_materials",
+			has(ItemTags.STONE_CRAFTING_MATERIALS)
+		);
+
+		craftHardenedMaterial(
+			recipeOutput,
+			Tiers.STONE,
+			Ingredient.of(Items.POLISHED_DEEPSLATE),
+			"polished_deepslate",
 			"has_stone_materials",
 			has(ItemTags.STONE_CRAFTING_MATERIALS)
 		);
@@ -331,6 +352,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		RecipeOutput recipeOutput,
 		Tier materialTier,
 		Ingredient craftingIngredient,
+		String craftingIngredientString,
 		String unlockedById,
 		Criterion<?> unlockedByCriterion
 	){
@@ -341,7 +363,90 @@ public class ModRecipeProvider extends RecipeProvider {
 			.pattern("AA")
 			.define('A', craftingIngredient)
 			.unlockedBy(unlockedById, unlockedByCriterion)
-			.save(recipeOutput);
+			.save(recipeOutput,hardenedMaterialID + "_from_" + craftingIngredientString);
 	}
+
+	protected static void upgradeTool(
+		RecipeOutput recipeOutput,
+		String toolNamespace,
+		String toolType,
+		Tier startingTier,
+		Tier endingTier
+	){
+
+		String inputToolId = Const.toolTierPrefixMap.get(startingTier) + "_" + toolType;
+		String hardenedMaterialId = "hardened_" + Const.toolTierMaterialMap.get(endingTier);
+		String outputToolId = Const.toolTierPrefixMap.get(endingTier) + "_" + toolType;
+		String recipeId = "upgrade_" + inputToolId + "_to_" + outputToolId;
+
+		Ingredient inputToolIngredient = Ingredient.of(ItemRegistry.getItem(toolNamespace,inputToolId));
+		Ingredient hardenedMaterial = Ingredient.of(ItemRegistry.getTailoredToolsItem(hardenedMaterialId));
+		Item outputToolItem = ItemRegistry.getItem(toolNamespace,outputToolId);
+
+		SmithingTransformRecipeBuilder.smithing(
+			hardenedMaterial,
+			inputToolIngredient,
+			hardenedMaterial,
+			RecipeCategory.COMBAT,
+			outputToolItem
+		).unlocks(
+			"has_" + Const.toolTierMaterialMap.get(endingTier),
+			has(endingTier.getRepairIngredient().getItems()[0].getItem())
+		).save(recipeOutput,recipeId);
+	}
+
+	protected static void upgradeVanillaTools(
+		RecipeOutput recipeOutput
+	){
+		Const.tieredVanillaTools.forEach(
+			(String vanillaToolString) ->{
+				Const.craftedToolTiers.forEach(
+					(Tier inputToolTier) -> {
+						Const.craftedToolTiers.forEach(
+							(Tier outputToolTier) -> {
+								if(!inputToolTier.equals(outputToolTier)){
+									upgradeTool(
+										recipeOutput,
+										"minecraft",
+										vanillaToolString,
+										inputToolTier,
+										outputToolTier
+									);
+								}
+							}
+						);
+					}
+				);
+			}
+		);
+	}
+
+	protected static void upgradeTailoredTools(
+		RecipeOutput recipeOutput
+	){
+		Const.tieredTailoredTools.forEach(
+			(String tailoredToolString) ->{
+				Const.craftedToolTiers.forEach(
+					(Tier inputToolTier) -> {
+						Const.craftedToolTiers.forEach(
+							(Tier outputToolTier) -> {
+								if(!inputToolTier.equals(outputToolTier)){
+									upgradeTool(
+										recipeOutput,
+										"tailoredtools",
+										tailoredToolString,
+										inputToolTier,
+										outputToolTier
+									);
+								}
+							}
+						);
+					}
+				);
+			}
+		);
+	}
+
+
 
 }
