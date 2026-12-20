@@ -45,7 +45,11 @@ public class DiggerToolBreakEvent {
 			|| mainHandStack.getItem() instanceof DrillItem drill
 			|| mainHandStack.getItem() instanceof UneartherItem unearther;
 
-		if (namespace.equals("minecraft") && unbreakableToolsList.unbreakableCondition(mainHandStack.getItem())) {
+		if (
+//			namespace.equals("minecraft")
+//				&&
+				unbreakableToolsList.unbreakableCondition(mainHandStack.getItem()))
+		{
 			Tool tool = mainHandStack.get(DataComponents.TOOL);
 
 			int maxDamage= mainHandStack.getMaxDamage();
