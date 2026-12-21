@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "tailoredtools_root_criterion": {
+      "conditions": {
+        "durability": {
+          "min": 1
+        },
+        "item": {
+          "items": "#minecraft:pickaxes"
+        }
+      },
+      "trigger": "minecraft:item_durability_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/stone.png",
+    "description": {
+      "translate": "advancements.tailoredtools.tailoredtools_root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "tailoredtools:stone_paxel"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.tailoredtools.tailoredtools_root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tailoredtools_root_criterion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

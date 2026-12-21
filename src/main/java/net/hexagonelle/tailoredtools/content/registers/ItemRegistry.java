@@ -1,8 +1,6 @@
 package net.hexagonelle.tailoredtools.content.registers;
 
-import com.ibm.icu.impl.Pair;
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.datagen.providers.tags.ModItemTagsProvider;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
 import net.hexagonelle.tailoredtools.content.suppliers.ItemSuppliers;
@@ -20,8 +18,8 @@ import java.util.HashMap;
 import java.util.function.Supplier;
 
 import static net.hexagonelle.tailoredtools.content.registers.CreativeTabRegistry.ITEM_MODTAB_MAP;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModLanguageProvider.assignItemNames;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModItemModelProvider.assignItemModel;
+import static net.hexagonelle.tailoredtools.datagen.providers.lang.ModLanguageProvider.assignItemNames;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModItemModelProvider.assignItemModel;
 
 public class ItemRegistry {
 

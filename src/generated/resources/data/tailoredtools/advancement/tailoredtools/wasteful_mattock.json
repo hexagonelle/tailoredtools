@@ -1,0 +1,31 @@
+{
+  "parent": "tailoredtools:tailoredtools/tailoredtools_root",
+  "criteria": {
+    "wasteful_mattock_criterion": {
+      "conditions": {
+        "recipe_id": "tailoredtools:wasteful_mattock_craft"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/block/stone.png",
+    "description": {
+      "translate": "advancements.tailoredtools.wasteful_mattock.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "tailoredtools:wooden_mattock"
+    },
+    "title": {
+      "translate": "advancements.tailoredtools.wasteful_mattock.title"
+    }
+  },
+  "requirements": [
+    [
+      "wasteful_mattock_criterion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

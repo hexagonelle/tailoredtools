@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.datagen.providers;
+package net.hexagonelle.tailoredtools.datagen.providers.models;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.registers.BlockRegistry;

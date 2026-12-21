@@ -10,7 +10,6 @@ public class ModItems {
 		registerPaxelAllTiers();
 		registerFellingAxeAllTiers();
 		registerHammerAllTiers();
-//		registerScytheAllTiers();
 		registerSickleAllTiers();
 		registerUneartherAllTiers();
 		registerAllHardenedItems();

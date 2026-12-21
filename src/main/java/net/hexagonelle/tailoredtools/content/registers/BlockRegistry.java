@@ -19,9 +19,9 @@ import java.util.function.Supplier;
 
 import static net.hexagonelle.tailoredtools.content.suppliers.BlockSuppliers.*;
 import static net.hexagonelle.tailoredtools.content.registers.CreativeTabRegistry.*;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModLanguageProvider.assignBlockNames;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModBlockStateProvider.*;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModItemModelProvider.assignItemModel;
+import static net.hexagonelle.tailoredtools.datagen.providers.lang.ModLanguageProvider.assignBlockNames;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModBlockStateProvider.*;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModItemModelProvider.assignItemModel;
 import static net.hexagonelle.tailoredtools.content.registers.ItemRegistry.*;
 
 public class BlockRegistry {

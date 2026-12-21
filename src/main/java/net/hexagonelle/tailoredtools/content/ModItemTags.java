@@ -13,5 +13,8 @@ public class ModItemTags {
 
 	public static final TagKey<Item> WOODS = createCommonItemTag("woods");
 	public static final TagKey<Item> TILLABLES = createCommonItemTag("tillables");
+	public static final TagKey<Item> SHEARS_WITHOUT_ADVANCEMENT = createCommonItemTag("shears_without_advancement");
+	public static final TagKey<Item> TAILORED_HAMMERS = createCommonItemTag("tailored_hammers");
+	public static final TagKey<Item> TAILORED_SICKLES = createCommonItemTag("tailored_sickles");
 
 }

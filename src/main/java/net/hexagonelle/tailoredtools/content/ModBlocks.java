@@ -7,9 +7,6 @@ public class ModBlocks {
 	// REGISTER THE NEW BLOCKS //
 
 	public static void init() {
-
-
-
 	}
 
 }

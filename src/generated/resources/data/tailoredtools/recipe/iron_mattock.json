@@ -9,7 +9,7 @@
       "item": "minecraft:iron_hoe"
     },
     {
-      "tag": "c:tools/shear"
+      "tag": "c:shears_without_advancement"
     }
   ],
   "result": {

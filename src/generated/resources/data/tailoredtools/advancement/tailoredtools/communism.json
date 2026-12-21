@@ -1,0 +1,49 @@
+{
+  "parent": "tailoredtools:tailoredtools/tailoredtools_root",
+  "criteria": {
+    "hammer_criterion": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:tailored_hammers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sickle_criterion": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:tailored_sickles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/block/stone.png",
+    "description": {
+      "translate": "advancements.tailoredtools.communism.description"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "tailoredtools:diamond_hammer"
+    },
+    "title": {
+      "translate": "advancements.tailoredtools.communism.title"
+    }
+  },
+  "requirements": [
+    [
+      "hammer_criterion"
+    ],
+    [
+      "sickle_criterion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

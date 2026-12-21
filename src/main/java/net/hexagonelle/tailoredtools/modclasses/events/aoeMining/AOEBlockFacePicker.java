@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.modclasses;
+package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ClipContext;

@@ -1,6 +1,7 @@
-package net.hexagonelle.tailoredtools.modclasses;
+package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
 import net.hexagonelle.tailoredtools.content.ModBlockTags;
+import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;

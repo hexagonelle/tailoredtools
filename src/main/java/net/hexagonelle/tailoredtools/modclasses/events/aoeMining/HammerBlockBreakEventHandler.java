@@ -1,19 +1,5 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
-import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.modclasses.AOEBlockBreakHandler;
-import net.hexagonelle.tailoredtools.modclasses.items.HammerItem;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.BlockEvent;
-
-import java.util.HashSet;
-import java.util.Set;
-
 //@EventBusSubscriber(modid = TailoredTools.MODID)
 //public class HammerBlockBreakEventHandler {
 //

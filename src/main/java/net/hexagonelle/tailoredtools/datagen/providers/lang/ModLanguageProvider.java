@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.datagen.providers;
+package net.hexagonelle.tailoredtools.datagen.providers.lang;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.minecraft.data.PackOutput;
@@ -9,8 +9,8 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import java.util.HashMap;
 import java.util.Map;
 
-import static net.hexagonelle.tailoredtools.datagen.providers.ModBlockStateProvider.blockFromId;
-import static net.hexagonelle.tailoredtools.datagen.providers.ModItemModelProvider.itemFromId;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModBlockStateProvider.blockFromId;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModItemModelProvider.itemFromId;
 
 public class ModLanguageProvider extends LanguageProvider {
 	public ModLanguageProvider(PackOutput output, String locale) {
@@ -68,12 +68,52 @@ public class ModLanguageProvider extends LanguageProvider {
 		add(fullEmiRecipeCategoryId,name);
 	}
 
+	public void advancementTitle(String advancementId, String name){
+		String fullAdvancementTitleId = "advancements." + TailoredTools.MODID + "." + advancementId + ".title";
+		add(fullAdvancementTitleId,name);
+	}
+
+	public void advancementDescription(String advancementId, String name){
+		String fullAdvancementDescriptionId = "advancements." + TailoredTools.MODID + "." + advancementId + ".description";
+		add(fullAdvancementDescriptionId,name);
+	}
+
 	@Override
 	protected void addTranslations() {
 
 		itemTagName("woods","Woods");
 		itemTagName("tillables","Tillables");
+		itemTagName("tailored_hammers", "Tailored Hammers");
+		itemTagName("tailored_sickles", "Tailored Sickles");
+
 		emiRecipeCategoryName("anvil_crafting","Anvil Crafting");
+
+		advancementTitle(
+			"wasteful_mattock",
+			"How the Mighty Have Fallen"
+		);
+		advancementDescription(
+			"wasteful_mattock",
+			"Craft a wooden mattock using a netherite mattock"
+		);
+
+		advancementTitle(
+			"communism",
+			"Communism"
+		);
+		advancementDescription(
+			"communism",
+			"Craft a hammer and sickle"
+		);
+
+		advancementTitle(
+			"tailoredtools_root",
+			"Tailored Tools"
+		);
+		advancementDescription(
+			"tailoredtools_root",
+			"Simple tools for the modern Minecrafter"
+		);
 
 		for (Map.Entry<String, String> set :
 			blockLangMap.entrySet()){

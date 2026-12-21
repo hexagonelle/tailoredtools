@@ -4,6 +4,7 @@ import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.content.ModBlockTags;
 import net.hexagonelle.tailoredtools.content.ModItemTags;
+import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -29,41 +30,36 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.@NotNull Provider provider){
+		tag(ModItemTags.SHEARS_WITHOUT_ADVANCEMENT).addTag(Tags.Items.TOOLS_SHEAR);
+		tag(ModItemTags.SHEARS_WITHOUT_ADVANCEMENT).remove(ItemRegistry.getItem("tailoredtools:wooden_mattock"));
+
+		Const.toolTierPrefixMap.forEach(
+			(Tier tier, String tierPrefix) -> {
+				tag(ModItemTags.TAILORED_HAMMERS).add(getTailoredToolsItem(tierPrefix + "_hammer"));
+			}
+		);
+
 		Const.toolTierPrefixMap.forEach(
 			(Tier tier, String tierPrefix) -> {
 				tag(Tags.Items.TOOLS_SHEAR).add(getTailoredToolsItem(tierPrefix + "_mattock"));
 				tag(ItemTags.AXES).add(getTailoredToolsItem(tierPrefix + "_mattock"));
 				tag(ItemTags.HOES).add(getTailoredToolsItem(tierPrefix + "_mattock"));
-			}
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) -> {
+
 				tag(ItemTags.PICKAXES).add(getTailoredToolsItem(tierPrefix + "_paxel"));
 				tag(ItemTags.AXES).add(getTailoredToolsItem(tierPrefix + "_paxel"));
 				tag(ItemTags.SHOVELS).add(getTailoredToolsItem(tierPrefix + "_paxel"));
-			}
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) -> {
+
 				tag(ItemTags.PICKAXES).add(getTailoredToolsItem(tierPrefix + "_drill"));
 				tag(ItemTags.SHOVELS).add(getTailoredToolsItem(tierPrefix + "_drill"));
+
+				tag(ItemTags.PICKAXES).add(getTailoredToolsItem(tierPrefix + "_hammer"));
+				tag(ItemTags.SHOVELS).add(getTailoredToolsItem(tierPrefix + "_unearther"));
+				tag(ItemTags.AXES).add(getTailoredToolsItem(tierPrefix + "_felling_axe"));
+				tag(ItemTags.HOES).add(getTailoredToolsItem(tierPrefix + "_sickle"));
+
+				tag(ModItemTags.TAILORED_HAMMERS).add(getTailoredToolsItem(tierPrefix + "_hammer"));
+				tag(ModItemTags.TAILORED_SICKLES).add(getTailoredToolsItem(tierPrefix + "_sickle"));
 			}
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) ->
-				tag(ItemTags.PICKAXES).add(getTailoredToolsItem(tierPrefix + "_hammer"))
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) ->
-				tag(ItemTags.SHOVELS).add(getTailoredToolsItem(tierPrefix + "_unearther"))
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) ->
-				tag(ItemTags.AXES).add(getTailoredToolsItem(tierPrefix + "_felling_axe"))
-		);
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) ->
-				tag(ItemTags.HOES).add(getTailoredToolsItem(tierPrefix + "_sickle"))
 		);
 
 		copy(ModBlockTags.WOODS,ModItemTags.WOODS);

@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "tailoredtools:wooden_mattock"
+  ],
+  "values": [
+    "#c:tools/shear"
+  ]
+}

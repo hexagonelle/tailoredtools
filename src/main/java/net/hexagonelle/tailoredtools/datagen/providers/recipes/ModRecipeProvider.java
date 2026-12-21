@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.datagen.providers;
+package net.hexagonelle.tailoredtools.datagen.providers.recipes;
 
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
@@ -92,6 +92,9 @@ public class ModRecipeProvider extends RecipeProvider {
 		craftAllPaxels(recipeOutput);
 		craftAllSickles(recipeOutput);
 		craftAllUnearthers(recipeOutput);
+
+		craftWastefulMattock(recipeOutput,"wooden");
+
 	}
 
 	protected static void repairTool(
@@ -302,7 +305,7 @@ public class ModRecipeProvider extends RecipeProvider {
 		Item mattockResult = ItemRegistry.getTailoredToolsItem(mattockString);
 		Item axeInput = ItemRegistry.getItem(axeString);
 		Item hoeInput = ItemRegistry.getItem(hoeString);
-		TagKey<Item> shearsInput = Tags.Items.TOOLS_SHEAR;
+		TagKey<Item> shearsInput = ModItemTags.SHEARS_WITHOUT_ADVANCEMENT;
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS,mattockResult)
 			.requires(axeInput)
@@ -317,6 +320,27 @@ public class ModRecipeProvider extends RecipeProvider {
 			craftMattock(recipeOutput, Const.toolTierPrefixMap.get(toolTier));
 		}
 		craftNetheriteTool(recipeOutput,"mattock");
+	}
+
+	protected static void craftWastefulMattock(
+		RecipeOutput recipeOutput,
+		String toolPrefix
+	){
+		String mattockString = toolPrefix + "_mattock";
+		String axeString = toolPrefix + "_axe";
+		String hoeString = toolPrefix + "_hoe";
+
+		Item mattockResult = ItemRegistry.getTailoredToolsItem(mattockString);
+		Item axeInput = ItemRegistry.getItem(axeString);
+		Item hoeInput = ItemRegistry.getItem(hoeString);
+		Item wastefulInput = ItemRegistry.getItem("tailoredtools:netherite_mattock");
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS,mattockResult)
+			.requires(axeInput)
+			.requires(hoeInput)
+			.requires(wastefulInput)
+			.unlockedBy("has_shears",has(ModItemTags.SHEARS_WITHOUT_ADVANCEMENT))
+			.save(recipeOutput,ResourceLocation.fromNamespaceAndPath(TailoredTools.MODID,"wasteful_mattock_craft"));
 	}
 
 	protected static void craftPaxel(

@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.datagen.providers;
+package net.hexagonelle.tailoredtools.datagen.providers.loot;
 
 import net.hexagonelle.tailoredtools.content.ModBlockLootTables;
 import net.minecraft.core.HolderLookup;

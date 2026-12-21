@@ -1,4 +1,4 @@
-package net.hexagonelle.tailoredtools.datagen.providers;
+package net.hexagonelle.tailoredtools.datagen.providers.models;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static net.hexagonelle.tailoredtools.datagen.providers.ModBlockStateProvider.blockFromId;
+import static net.hexagonelle.tailoredtools.datagen.providers.models.ModBlockStateProvider.blockFromId;
 import static net.hexagonelle.tailoredtools.content.registers.ItemRegistry.ITEM_MAP;
 import static net.minecraft.resources.ResourceLocation.withDefaultNamespace;
 

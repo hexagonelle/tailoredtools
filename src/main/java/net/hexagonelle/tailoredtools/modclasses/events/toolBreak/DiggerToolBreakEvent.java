@@ -1,8 +1,8 @@
 package net.hexagonelle.tailoredtools.modclasses.events.toolBreak;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
-import net.hexagonelle.tailoredtools.modclasses.AOEBlockBreakHandler;
-import net.hexagonelle.tailoredtools.modclasses.AOEFellingHandler;
+import net.hexagonelle.tailoredtools.modclasses.events.aoeMining.AOEBlockBreakHandler;
+import net.hexagonelle.tailoredtools.modclasses.events.aoeMining.AOEFellingHandler;
 import net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages.BreakMessages;
 import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.hexagonelle.tailoredtools.modclasses.items.*;

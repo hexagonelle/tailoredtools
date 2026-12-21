@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.function.Supplier;
 
-import static net.hexagonelle.tailoredtools.datagen.providers.ModLanguageProvider.assignCreativeTabNames;
+import static net.hexagonelle.tailoredtools.datagen.providers.lang.ModLanguageProvider.assignCreativeTabNames;
 
 public class CreativeTabRegistry {
 

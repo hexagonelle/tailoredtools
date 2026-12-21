@@ -1,10 +1,14 @@
 package net.hexagonelle.tailoredtools.datagen;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.datagen.providers.advancements.ModAdvancementProvider;
+import net.hexagonelle.tailoredtools.datagen.providers.lang.ModLanguageProvider;
+import net.hexagonelle.tailoredtools.datagen.providers.loot.ModLootTableProvider;
 import net.hexagonelle.tailoredtools.datagen.providers.tags.ModBlockTagsProvider;
 import net.hexagonelle.tailoredtools.datagen.providers.tags.ModItemTagsProvider;
-import net.hexagonelle.tailoredtools.datagen.providers.ModRecipeProvider;
-import net.hexagonelle.tailoredtools.datagen.providers.*;
+import net.hexagonelle.tailoredtools.datagen.providers.recipes.ModRecipeProvider;
+import net.hexagonelle.tailoredtools.datagen.providers.models.ModBlockStateProvider;
+import net.hexagonelle.tailoredtools.datagen.providers.models.ModItemModelProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -56,12 +60,8 @@ public class DataGenerators {
 			ModLootTableProvider.create(packOutput,lookupProvider)
 		);
 		generator.addProvider(
-			event.includeClient(),
-			new ModDataMapProvider(packOutput,lookupProvider)
-		);
-		generator.addProvider(
 			event.includeServer(),
-			new ModGlobalLootModifierProvider(packOutput, lookupProvider)
+			new ModAdvancementProvider(packOutput, lookupProvider,existingFileHelper)
 		);
 
 	}

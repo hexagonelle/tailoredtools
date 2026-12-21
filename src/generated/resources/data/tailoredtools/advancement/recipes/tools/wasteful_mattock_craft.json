@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shears": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:shears_without_advancement"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tailoredtools:wasteful_mattock_craft"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shears"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tailoredtools:wasteful_mattock_craft"
+    ]
+  }
+}

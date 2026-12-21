@@ -1,4 +1,10 @@
 {
+  "advancements.tailoredtools.communism.description": "Craft a hammer and sickle",
+  "advancements.tailoredtools.communism.title": "Communism",
+  "advancements.tailoredtools.tailoredtools_root.description": "Simple tools for the modern Minecrafter",
+  "advancements.tailoredtools.tailoredtools_root.title": "Tailored Tools",
+  "advancements.tailoredtools.wasteful_mattock.description": "Craft a wooden mattock using a netherite mattock",
+  "advancements.tailoredtools.wasteful_mattock.title": "How the Mighty Have Fallen",
   "creativetab.tailoredtools.tailoredtools_tab": "Tailored Tools",
   "emi.category.tailoredtools.anvil_crafting": "Anvil Crafting",
   "item.tailoredtools.diamond_drill": "Diamond Drill",
@@ -48,6 +54,8 @@
   "item.tailoredtools.wooden_paxel": "Wooden Paxel",
   "item.tailoredtools.wooden_sickle": "Wooden Sickle",
   "item.tailoredtools.wooden_unearther": "Wooden Unearther",
+  "tag.item.c.tailored_hammers": "Tailored Hammers",
+  "tag.item.c.tailored_sickles": "Tailored Sickles",
   "tag.item.c.tillables": "Tillables",
   "tag.item.c.woods": "Woods"
 }
