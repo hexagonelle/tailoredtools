@@ -1,6 +1,7 @@
 package net.hexagonelle.tailoredtools.content.registers;
 
 import net.hexagonelle.tailoredtools.TailoredTools;
+import net.hexagonelle.tailoredtools.datagen.providers.models.ModItemModelProvider;
 import net.hexagonelle.tailoredtools.datagen.util.ItemModelMethodArgPair;
 import net.hexagonelle.tailoredtools.content.ModItems;
 import net.hexagonelle.tailoredtools.content.suppliers.ItemSuppliers;
@@ -70,6 +71,16 @@ public class ItemRegistry {
 		ITEM_MAP.put(itemId, deferredItem);
 		assignItemModel(itemId, itemModelMethodArgPair);
 		ITEM_MODTAB_MAP.put(ITEM_MAP.get(itemId),creativeTabId);
+	}
+
+	public static void registerSimpleItemNoTab(
+		String itemId,
+		String name
+	){
+		DeferredItem<Item> deferredItem = ITEMS.register(itemId, ItemSuppliers::simpleItem);
+		ITEM_MAP.put(itemId, deferredItem);
+		assignItemNames(itemId,name);
+		assignItemModel(itemId,ItemModelMethodArgPair.storeSimpleItemArgs(itemId));
 	}
 
 	public static void registerItem(

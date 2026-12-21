@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,13 +23,13 @@ public class ModItemModelProvider extends ItemModelProvider {
 		super(output, TailoredTools.MODID, existingFileHelper);
 	}
 
-	public static final Map<String, ItemModelMethodArgPair> itemItemModelMap = new HashMap<>();
+	public static final Map<String, ItemModelMethodArgPair> itemItemModelMap = new LinkedHashMap<>();
 
 	public static Item itemFromId(String blockId){
 		return ITEM_MAP.get(blockId).get();
 	}
 
-	// registers a block and places the corresponding DeferredBlock in the HashMap by blockId
+
 	public static void assignItemModel(
 		String itemId,
 		ItemModelMethodArgPair methodArgPair

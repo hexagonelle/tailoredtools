@@ -13,6 +13,7 @@ public class ModItems {
 		registerSickleAllTiers();
 		registerUneartherAllTiers();
 		registerAllHardenedItems();
+		registerSimpleItemNoTab("communism_item","Communism Item");
 
 	}
 }

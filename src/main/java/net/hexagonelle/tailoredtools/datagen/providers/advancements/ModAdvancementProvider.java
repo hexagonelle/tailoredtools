@@ -73,7 +73,7 @@ public class ModAdvancementProvider extends AdvancementProvider {
 
 			Advancement.Builder communismAdvancementBuilder = buildAdvancement(
 				"communism",
-				"tailoredtools:diamond_hammer",
+				"tailoredtools:communism_item",
 				AdvancementType.GOAL,
 				true,
 				true,

@@ -1,10 +1,10 @@
 {
   "values": [
-    "tailoredtools:golden_sickle",
-    "tailoredtools:wooden_sickle",
-    "tailoredtools:netherite_sickle",
     "tailoredtools:stone_sickle",
+    "tailoredtools:netherite_sickle",
     "tailoredtools:diamond_sickle",
-    "tailoredtools:iron_sickle"
+    "tailoredtools:iron_sickle",
+    "tailoredtools:wooden_sickle",
+    "tailoredtools:golden_sickle"
   ]
 }

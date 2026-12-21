@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:shears_without_advancement"
+            "items": "#tailoredtools:shears_without_advancement"
           }
         ]
       },
