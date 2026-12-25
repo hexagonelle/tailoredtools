@@ -16,14 +16,14 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = TailoredTools.MODID)
-public class ItemWithProjectileBreakEventHandler {
+public class ItemUseInAirBreakEventHandler {
 
 	private static ItemStack toolStackUsed;
 	private static int currentToolDamage;
 	private static int maxToolDamage;
 
 	@SubscribeEvent
-	public static void onRightClickItemWithProjectile(PlayerInteractEvent.RightClickItem event){
+	public static void onUseItemInAir(PlayerInteractEvent.RightClickItem event){
 
 		ModUnbreakableToolsSingleton unbreakableToolsList = ModUnbreakableToolsSingleton.getInstance();
 		toolStackUsed = event.getItemStack();

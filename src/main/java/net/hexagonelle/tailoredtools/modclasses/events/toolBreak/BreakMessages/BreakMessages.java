@@ -5,6 +5,7 @@ import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.ItemStack;
 
 public class BreakMessages {
@@ -104,6 +105,14 @@ public class BreakMessages {
 			player,
 			itemStack,
 			"This fishing rod is too broken to reel in anything!"
+		);
+	}
+
+	public static void brushBrushFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
+			player,
+			itemStack,
+			"This brush is too worn to reveal anything!"
 		);
 	}
 
