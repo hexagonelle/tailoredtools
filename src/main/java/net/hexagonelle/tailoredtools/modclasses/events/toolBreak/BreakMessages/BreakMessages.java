@@ -102,4 +102,12 @@ public class BreakMessages {
 		);
 	}
 
+	public static void fishingCastFailure(Player player, ItemStack itemStack){
+		sendBreakMessage(
+			player,
+			itemStack,
+			"This fishing rod is too broken cast a line!"
+		);
+	}
+
 }

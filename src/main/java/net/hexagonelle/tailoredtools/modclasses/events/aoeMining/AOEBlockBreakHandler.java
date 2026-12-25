@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -87,24 +88,24 @@ public class AOEBlockBreakHandler {
 
 		ModUnbreakableToolsSingleton unbreakablesList = ModUnbreakableToolsSingleton.getInstance();
 		Level level = serverPlayer.level();
-		int toolDamage = mainHandItem.getDamageValue();
-		int maxDamage = mainHandItem.getMaxDamage();
 
 		if(harvestedBlocks.contains(initialBlockPos) || serverPlayer.isShiftKeyDown()) { return; }
 
 		for(BlockPos pos : AOEBlockModifyHandler.getAOEHoeingPathingBlocks(1, initialBlockPos, serverPlayer)) {
+			int toolDamage = mainHandItem.getDamageValue();
+			int maxDamage = mainHandItem.getMaxDamage();
 			boolean isInitialPosition = pos == initialBlockPos;
 			boolean cannotMineBlocks = !diggingTool.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos));
 			boolean toolUnusable = (unbreakablesList.contains(diggingTool) && toolDamage + 1 >= maxDamage);
 
 			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks || toolUnusable;
 
-			if(shouldSkipBlock) { continue; }
-
-			harvestedBlocks.add(pos);
-			serverPlayer.gameMode.destroyBlock(pos);
-			mainHandItem.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
-			harvestedBlocks.remove(pos);
+			if(!shouldSkipBlock) {
+				harvestedBlocks.add(pos);
+				serverPlayer.gameMode.destroyBlock(pos);
+				mainHandItem.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
+				harvestedBlocks.remove(pos);
+			}
 		}
 	}
 
