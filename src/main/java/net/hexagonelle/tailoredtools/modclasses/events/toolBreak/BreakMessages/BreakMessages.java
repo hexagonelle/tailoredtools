@@ -1,10 +1,7 @@
 package net.hexagonelle.tailoredtools.modclasses.events.toolBreak.BreakMessages;
 
-import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.OutgoingChatMessage;
 import net.minecraft.network.chat.PlayerChatMessage;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -106,7 +103,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This fishing rod is too broken cast a line!"
+			"This fishing rod is too broken to reel in anything!"
 		);
 	}
 

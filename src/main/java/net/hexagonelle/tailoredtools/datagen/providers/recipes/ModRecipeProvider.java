@@ -36,8 +36,8 @@ public class ModRecipeProvider extends RecipeProvider {
 		repairTool(recipeOutput,Items.BOW,Ingredient.of(ItemTags.PLANKS));
 		repairTool(recipeOutput,Items.CROSSBOW,Ingredient.of(ItemTags.PLANKS));
 		repairTool(recipeOutput,Items.FISHING_ROD,Ingredient.of(Items.STICK));
-		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Ingredient.of(Items.CARROT));
-		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Ingredient.of(Items.WARPED_FUNGUS));
+//		repairTool(recipeOutput,Items.CARROT_ON_A_STICK,Ingredient.of(Items.CARROT));
+//		repairTool(recipeOutput,Items.WARPED_FUNGUS_ON_A_STICK,Ingredient.of(Items.WARPED_FUNGUS));
 		repairTool(recipeOutput,Items.FLINT_AND_STEEL,Ingredient.of(Items.FLINT));
 		repairTool(recipeOutput,Items.BRUSH,Ingredient.of(Items.COPPER_INGOT));
 		repairTool(recipeOutput,Items.MACE, Ingredient.of(Items.BREEZE_ROD));
