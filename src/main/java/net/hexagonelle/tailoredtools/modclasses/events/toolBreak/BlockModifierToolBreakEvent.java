@@ -10,6 +10,9 @@ import net.hexagonelle.tailoredtools.modclasses.items.UneartherItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -50,7 +53,9 @@ public class BlockModifierToolBreakEvent {
 			AOEBlockModifyHandler.onStripping(serverPlayer,initialBlockPos,mainHandStack,HARVESTED_BLOCKS);
 		}
 		if(mainHandStack.getItem() instanceof SickleItem && player instanceof ServerPlayer serverPlayer) {
+			InteractionHand handUsed = serverPlayer.getUsedItemHand();
 			AOEBlockModifyHandler.onHoeing(serverPlayer,initialBlockPos,clickedFace,mainHandStack,HARVESTED_BLOCKS);
+			mainHandStack.hurtAndBreak(1,player, LivingEntity.getSlotForHand(handUsed));
 		}
 		if(mainHandStack.getItem() instanceof UneartherItem && player instanceof ServerPlayer serverPlayer) {
 			AOEBlockModifyHandler.onPathing(serverPlayer,initialBlockPos,mainHandStack,HARVESTED_BLOCKS);

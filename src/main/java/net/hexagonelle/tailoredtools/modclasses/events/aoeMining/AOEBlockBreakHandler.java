@@ -94,16 +94,19 @@ public class AOEBlockBreakHandler {
 		for(BlockPos pos : AOEBlockModifyHandler.getAOEHoeingPathingBlocks(1, initialBlockPos, serverPlayer)) {
 			int toolDamage = mainHandItem.getDamageValue();
 			int maxDamage = mainHandItem.getMaxDamage();
-			boolean isInitialPosition = pos == initialBlockPos;
+			boolean isInitialPosition = pos.equals(initialBlockPos);
 			boolean cannotMineBlocks = !diggingTool.isCorrectToolForDrops(mainHandItem, level.getBlockState(pos));
 			boolean toolUnusable = (unbreakablesList.contains(diggingTool) && toolDamage + 1 >= maxDamage);
 
 			boolean shouldSkipBlock = isInitialPosition || cannotMineBlocks || toolUnusable;
 
 			if(!shouldSkipBlock) {
+				float destroySpeedAtPos = level.getBlockState(pos).getDestroySpeed(level,pos);
 				harvestedBlocks.add(pos);
 				serverPlayer.gameMode.destroyBlock(pos);
-				mainHandItem.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
+				if (destroySpeedAtPos==0.0F) {
+					mainHandItem.hurtAndBreak(1, serverPlayer, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
+				}
 				harvestedBlocks.remove(pos);
 			}
 		}
