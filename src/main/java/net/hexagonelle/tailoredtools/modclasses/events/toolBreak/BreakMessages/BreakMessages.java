@@ -10,6 +10,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class BreakMessages {
 
+	private static final String repairInstructions = " Craft it with its material to restore durability.";
+
 	private static void sendBreakMessage(Player player, ItemStack itemStack, String message){
 		SoundEvent breakSound = itemStack.getBreakingSound();
 		player.playNotifySound(breakSound, SoundSource.PLAYERS,1.0F,1.0F);
@@ -24,7 +26,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This tool is too broken to affect blocks!"
+			"This tool is too broken to affect blocks!" + repairInstructions
 		);
 	}
 
@@ -32,7 +34,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This tool is too broken to mine!"
+			"This tool is too broken to mine!" + repairInstructions
 		);
 	}
 
@@ -40,7 +42,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This flint and steel has no spark left!"
+			"This flint and steel has no spark left!" + repairInstructions
 		);
 	}
 
@@ -48,7 +50,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"Your weapon cannot strike without breaking!"
+			"Your weapon cannot strike without breaking!" + repairInstructions
 		);
 	}
 
@@ -56,7 +58,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This bow cannot fire without snapping!"
+			"This bow cannot fire without snapping!" + repairInstructions
 		);
 	}
 
@@ -64,7 +66,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This bow cannot fire without snapping!"
+			"This bow cannot fire without snapping!" + repairInstructions
 		);
 	}
 
@@ -72,7 +74,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"These shears cannot break any more blocks!"
+			"These shears cannot break any more blocks!" + repairInstructions
 		);
 	}
 
@@ -80,7 +82,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"These shears cannot shear sheep!"
+			"These shears cannot shear sheep!" + repairInstructions
 		);
 	}
 
@@ -88,7 +90,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This shield is too broken to block!"
+			"This shield is too broken to block!" + repairInstructions
 		);
 	}
 
@@ -96,7 +98,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This trident is too broken to be thrown!"
+			"This trident is too broken to be thrown!" + repairInstructions
 		);
 	}
 
@@ -104,7 +106,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This fishing rod is too broken to reel in anything!"
+			"This fishing rod is too broken to reel in anything!" + repairInstructions
 		);
 	}
 
@@ -112,7 +114,7 @@ public class BreakMessages {
 		sendBreakMessage(
 			player,
 			itemStack,
-			"This brush is too worn to reveal anything!"
+			"This brush is too worn to reveal anything!" + repairInstructions
 		);
 	}
 

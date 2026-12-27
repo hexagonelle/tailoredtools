@@ -94,8 +94,29 @@ public class ModLanguageProvider extends LanguageProvider {
 		emiRecipeCategoryName("anvil_crafting","Anvil Crafting");
 		emiRecipeCategoryName("grindstone_crafting","Grindstone Crafting");
 
+		emiInfoRecipe("tailored_gold","All gold tools have been buffed. " +
+			"They have slightly more durability than iron, but retain their superior speed!");
 		emiInfoRecipe("tailored_backsword","Unlike the doubled-edged vanilla sword, " +
 			"backswords have no sweep attack. Perfect if you want to avoid attacking allies or pets!");
+		emiInfoRecipe("tailored_paxel","The classic paxel. " +
+			"It performs the functions of a pickaxe, an axe, and a shovel all in one!");
+		emiInfoRecipe("tailored_mattock","The farmer's friend! " +
+			"The tailored paxel is a combination hoe and axe, but can also work as shears - " +
+			"collecting cobwebs, shearing sheep, gathering leaves, and more!");
+
+		emiInfoRecipe("tailored_hammer","An AOE pickaxe. " +
+			"The hammer breaks stone-type blocks in a 3x3 plane.");
+		emiInfoRecipe("tailored_unearther","An AOE shovel. " +
+			"The unearther breaks dirt-type blocks in a 3x3 plane. It can also path in a 3x3 area!");
+		emiInfoRecipe("tailored_felling_axe","An AOE axe. " +
+			"The felling axe will chop down entire trees, including leaves. " +
+			"If not used on a tree, it will break wood-type blocks in a 3x3 plane. " +
+			"It can also scrape wax, oxidation, and bark in a 3x3 area!");
+		emiInfoRecipe("tailored_sickle","An AOE hoe. " +
+			"The sickle will clear grass, flowers, leaves, and other foliage in a 3x3 area. " +
+			"It can also hoe in a 3x3 area!");
+		emiInfoRecipe("tailored_drill","An AOE pickaxe and shovel. " +
+			"The drill is the ultimate miner's tool, breaking both stone and dirt-type blocks in a 3x3 area.");
 
 		advancementTitle(
 			"wasteful_mattock",

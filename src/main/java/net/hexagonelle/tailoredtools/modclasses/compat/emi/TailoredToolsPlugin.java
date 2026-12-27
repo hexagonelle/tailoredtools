@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.ArrayList;
@@ -42,8 +43,30 @@ public class TailoredToolsPlugin implements EmiPlugin {
 
         addRecipeSafe(registry, () -> new EmiInfoRecipe(
             toolList,
-            List.of( Component.translatable("emi.info.tailored_backsword")),
-            ResourceLocation.tryParse("/tailored_backsword")
+            List.of( Component.translatable("emi.info.tailored_" + toolType)),
+            ResourceLocation.tryParse("/tailored_" + toolType)
+        ));
+    }
+
+    public static void addTierInfoRecipe(
+        EmiRegistry registry, Tier toolTier){
+
+        String materialName = Const.toolTierMaterialMap.get(toolTier);
+
+        List<EmiIngredient> toolList = new ArrayList<>(List.of());
+        Const.tieredVanillaTools.forEach(
+            (String toolType) -> {
+                String toolPrefix = Const.toolTierPrefixMap.get(toolTier);
+                toolList.add(EmiIngredient.of(Ingredient.of(
+                    ItemRegistry.getItem("minecraft",toolPrefix + "_" + toolType)
+                )));
+            }
+        );
+
+        addRecipeSafe(registry, () -> new EmiInfoRecipe(
+            toolList,
+            List.of( Component.translatable("emi.info.tailored_" + materialName)),
+            ResourceLocation.tryParse("/tailored_" + materialName)
         ));
     }
 
@@ -106,6 +129,14 @@ public class TailoredToolsPlugin implements EmiPlugin {
         );
 
         addToolInfoRecipe(registry,"backsword");
+        addToolInfoRecipe(registry,"paxel");
+        addToolInfoRecipe(registry,"mattock");
+        addToolInfoRecipe(registry,"hammer");
+        addToolInfoRecipe(registry,"unearther");
+        addToolInfoRecipe(registry,"felling_axe");
+        addToolInfoRecipe(registry,"sickle");
+        addToolInfoRecipe(registry,"drill");
+        addTierInfoRecipe(registry, Tiers.GOLD);
     }
 
     private static void addRecipeSafe(EmiRegistry registry, Supplier<EmiRecipe> supplier) {
