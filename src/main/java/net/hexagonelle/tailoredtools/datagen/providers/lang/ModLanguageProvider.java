@@ -68,6 +68,11 @@ public class ModLanguageProvider extends LanguageProvider {
 		add(fullEmiRecipeCategoryId,name);
 	}
 
+	public void emiInfoRecipe(String emiInfoRecipeId, String infoText){
+		String fullEmiInfoRecipeId = "emi.info." + emiInfoRecipeId;
+		add(fullEmiInfoRecipeId,infoText);
+	}
+
 	public void advancementTitle(String advancementId, String name){
 		String fullAdvancementTitleId = "advancements." + TailoredTools.MODID + "." + advancementId + ".title";
 		add(fullAdvancementTitleId,name);
@@ -87,6 +92,10 @@ public class ModLanguageProvider extends LanguageProvider {
 		itemTagName("tailored_sickles", "Tailored Sickles");
 
 		emiRecipeCategoryName("anvil_crafting","Anvil Crafting");
+		emiRecipeCategoryName("grindstone_crafting","Grindstone Crafting");
+
+		emiInfoRecipe("tailored_backsword","Unlike the doubled-edged vanilla sword, " +
+			"backswords have no sweep attack. Perfect if you want to avoid attacking allies or pets!");
 
 		advancementTitle(
 			"wasteful_mattock",

@@ -59,6 +59,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 				tag(ModItemTags.TAILORED_HAMMERS).add(getTailoredToolsItem(tierPrefix + "_hammer"));
 				tag(ModItemTags.TAILORED_SICKLES).add(getTailoredToolsItem(tierPrefix + "_sickle"));
+
+				tag(ItemTags.SWORDS).add(getTailoredToolsItem(tierPrefix + "_backsword"));
+				tag(ItemTags.SWORD_ENCHANTABLE).add(getTailoredToolsItem(tierPrefix + "_backsword"));
 			}
 		);
 

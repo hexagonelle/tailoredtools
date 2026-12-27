@@ -2,10 +2,8 @@ package net.hexagonelle.tailoredtools.modclasses.recipes;
 
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.content.registers.ItemRegistry;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Tiers;
 
 import java.util.ArrayList;
 import java.util.List;

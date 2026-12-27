@@ -1,9 +1,9 @@
 {
   "type": "tailoredtools:crafting_repair",
   "repairIngredient": {
-    "item": "minecraft:carrot"
+    "tag": "minecraft:planks"
   },
   "toolIngredient": {
-    "item": "minecraft:carrot_on_a_stick"
+    "item": "tailoredtools:wooden_backsword"
   }
 }

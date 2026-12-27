@@ -6,10 +6,10 @@
     "tailoredtools:netherite_sickle",
     "tailoredtools:diamond_mattock",
     "tailoredtools:diamond_sickle",
-    "tailoredtools:iron_mattock",
-    "tailoredtools:iron_sickle",
     "tailoredtools:wooden_mattock",
     "tailoredtools:wooden_sickle",
+    "tailoredtools:iron_mattock",
+    "tailoredtools:iron_sickle",
     "tailoredtools:golden_mattock",
     "tailoredtools:golden_sickle"
   ]

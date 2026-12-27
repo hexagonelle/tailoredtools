@@ -1,9 +1,9 @@
 {
   "type": "tailoredtools:crafting_repair",
   "repairIngredient": {
-    "item": "minecraft:warped_fungus"
+    "item": "minecraft:diamond"
   },
   "toolIngredient": {
-    "item": "minecraft:warped_fungus_on_a_stick"
+    "item": "tailoredtools:diamond_backsword"
   }
 }

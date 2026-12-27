@@ -33,8 +33,15 @@ public class ItemSuppliers {
 		return new Item(new Item.Properties());
 	}
 
+	public static Item createBluntingFlintItem(){
+		return new BluntingFlintItem(new Item.Properties());
+	}
+
 	public static Item createDrillItem(Tier tier){
 		return new DrillItem(tier, toolProperties(tier,"drill"));
+	}
+	public static Item createBackswordItem(Tier tier){
+		return new BackswordItem(tier, toolProperties(tier,"backsword"));
 	}
 	public static Item createPaxelItem(Tier tier){
 		return new PaxelItem(tier, toolProperties(tier,"paxel"));

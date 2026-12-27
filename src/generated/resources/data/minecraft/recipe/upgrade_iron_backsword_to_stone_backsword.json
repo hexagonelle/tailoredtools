@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "tailoredtools:hardened_stone"
+  },
+  "base": {
+    "item": "tailoredtools:iron_backsword"
+  },
+  "result": {
+    "count": 1,
+    "id": "tailoredtools:stone_backsword"
+  },
+  "template": {
+    "item": "tailoredtools:hardened_stone"
+  }
+}

@@ -19,7 +19,6 @@ public class EmiAnvilCraftingRecipe implements EmiRecipe {
     private final EmiIngredient rightInput;
     private final EmiStack output;
     private final ResourceLocation id;
-    private final int uniq = new Random().nextInt();
 
     public EmiAnvilCraftingRecipe(
         EmiIngredient leftInput,

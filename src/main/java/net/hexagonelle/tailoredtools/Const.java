@@ -20,6 +20,7 @@ public class Const {
     );
 
     public static final List<String> tieredTailoredTools = List.of(
+        "backsword",
         "paxel",
         "mattock",
         "hammer",
@@ -29,7 +30,7 @@ public class Const {
         "drill"
     );
 
-    public static final HashMap<Tier,String> toolTierPrefixMap = new HashMap<>(
+    public static final HashMap<Tier,String> toolTierPrefixMap = new LinkedHashMap<>(
         Map.ofEntries(
             Map.entry(Tiers.WOOD,"wooden"),
             Map.entry(Tiers.STONE,"stone"),
@@ -40,7 +41,7 @@ public class Const {
         )
     );
 
-    public static final HashMap<Tier,String> toolTierMaterialMap = new HashMap<>(
+    public static final HashMap<Tier,String> toolTierMaterialMap = new LinkedHashMap<>(
         Map.ofEntries(
             Map.entry(Tiers.WOOD,"wood"),
             Map.entry(Tiers.STONE,"stone"),
@@ -69,6 +70,7 @@ public class Const {
 
     public static final LinkedHashMap<Pair<Tier,String>,Float> attackDamagesList =
         new LinkedHashMap(Map.ofEntries(
+            Map.entry(Pair.of(Tiers.WOOD,"backsword"),3.0F),
             Map.entry(Pair.of(Tiers.WOOD,"drill"),2.5F),
             Map.entry(Pair.of(Tiers.WOOD,"unearther"),2.0F),
             Map.entry(Pair.of(Tiers.WOOD,"hammer"),2.0F),
@@ -78,6 +80,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.WOOD,"paxel"),1.0F),
 
 
+            Map.entry(Pair.of(Tiers.STONE,"backsword"),3.0F),
             Map.entry(Pair.of(Tiers.STONE,"drill"),2.5F),
             Map.entry(Pair.of(Tiers.STONE,"unearther"),2.0F),
             Map.entry(Pair.of(Tiers.STONE,"hammer"),2.0F),
@@ -87,6 +90,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.STONE,"paxel"),1.0F),
 
 
+            Map.entry(Pair.of(Tiers.IRON,"backsword"),3.0F),
             Map.entry(Pair.of(Tiers.IRON,"drill"),2.5F),
             Map.entry(Pair.of(Tiers.IRON,"unearther"),2.0F),
             Map.entry(Pair.of(Tiers.IRON,"hammer"),2.0F),
@@ -96,6 +100,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.IRON,"paxel"),1.0F),
 
 
+            Map.entry(Pair.of(Tiers.GOLD,"backsword"),5.0F),
             Map.entry(Pair.of(Tiers.GOLD,"drill"),4.5F),
             Map.entry(Pair.of(Tiers.GOLD,"unearther"),4.0F),
             Map.entry(Pair.of(Tiers.GOLD,"hammer"),4.0F),
@@ -105,6 +110,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.GOLD,"paxel"),1.0F),
 
 
+            Map.entry(Pair.of(Tiers.DIAMOND,"backsword"),3.0F),
             Map.entry(Pair.of(Tiers.DIAMOND,"drill"),2.5F),
             Map.entry(Pair.of(Tiers.DIAMOND,"unearther"),2.0F),
             Map.entry(Pair.of(Tiers.DIAMOND,"hammer"),2.0F),
@@ -114,6 +120,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.DIAMOND,"paxel"),1.0F),
 
 
+            Map.entry(Pair.of(Tiers.NETHERITE,"backsword"),3.0F),
             Map.entry(Pair.of(Tiers.NETHERITE,"drill"),2.5F),
             Map.entry(Pair.of(Tiers.NETHERITE,"unearther"),2.0F),
             Map.entry(Pair.of(Tiers.NETHERITE,"hammer"),2.0F),
@@ -125,6 +132,7 @@ public class Const {
 
     public static final LinkedHashMap<Pair<Tier,String>,Float> attackSpeedsList =
         new LinkedHashMap(Map.ofEntries(
+            Map.entry(Pair.of(Tiers.WOOD,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.WOOD,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.WOOD,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.WOOD,"hammer"),-3.3F),
@@ -134,6 +142,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.WOOD,"paxel"),-2.8F),
 
 
+            Map.entry(Pair.of(Tiers.STONE,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.STONE,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.STONE,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.STONE,"hammer"),-3.3F),
@@ -143,6 +152,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.STONE,"paxel"),-2.8F),
 
 
+            Map.entry(Pair.of(Tiers.IRON,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.IRON,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.IRON,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.IRON,"hammer"),-3.3F),
@@ -152,6 +162,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.IRON,"paxel"),-2.8F),
 
 
+            Map.entry(Pair.of(Tiers.GOLD,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.GOLD,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.GOLD,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.GOLD,"hammer"),-3.3F),
@@ -161,6 +172,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.GOLD,"paxel"),-2.8F),
 
 
+            Map.entry(Pair.of(Tiers.DIAMOND,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.DIAMOND,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.DIAMOND,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.DIAMOND,"hammer"),-3.3F),
@@ -170,6 +182,7 @@ public class Const {
             Map.entry(Pair.of(Tiers.DIAMOND,"paxel"),-2.8F),
 
 
+            Map.entry(Pair.of(Tiers.NETHERITE,"backsword"),-2.4F),
             Map.entry(Pair.of(Tiers.NETHERITE,"drill"),-2.9F),
             Map.entry(Pair.of(Tiers.NETHERITE,"unearther"),-3.3F),
             Map.entry(Pair.of(Tiers.NETHERITE,"hammer"),-3.3F),

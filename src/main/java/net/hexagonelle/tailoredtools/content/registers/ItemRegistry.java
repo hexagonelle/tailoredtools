@@ -116,6 +116,16 @@ public class ItemRegistry {
 		registerItem(blockId,()-> ItemSuppliers.createBlockItem(blockId));
 	}
 
+	public static void registerBluntingFlintItem(
+	){
+		String itemId = "blunting_flint";
+		DeferredItem<Item> deferredItem = ITEMS.register(itemId,ItemSuppliers::createBluntingFlintItem);
+		ITEM_MAP.put(itemId, deferredItem);
+		assignItemModel(itemId, ItemModelMethodArgPair.storeSimpleItemArgs(itemId));
+		assignItemNames(itemId,"Blunting Flint");
+		ITEM_MODTAB_MAP.put(ITEM_MAP.get(itemId),"tailoredtools_tab");
+	}
+
 	public static void registerToolItem(
 		String toolMaterial,
 		String toolTypeName,
@@ -126,6 +136,14 @@ public class ItemRegistry {
 			StringUtils.capitalise(toolMaterial) + " " + StringUtils.capitalise(toolTypeName),
 			itemSupplier,
 			"tailoredtools_tab"
+		);
+	}
+
+	public static void registerBackswordItem(String toolMaterial, Tier toolTier){
+		registerToolItem(
+			toolMaterial,
+			"backsword",
+			() -> ItemSuppliers.createBackswordItem(toolTier)
 		);
 	}
 
@@ -171,14 +189,6 @@ public class ItemRegistry {
 		);
 	}
 
-//	public static void registerScytheItem(String toolMaterial, Tier toolTier){
-//		registerToolItem(
-//			toolMaterial,
-//			"scythe",
-//			() -> ItemSuppliers.createScytheItem(toolTier)
-//		);
-//	}
-
 	public static void registerSickleItem(String toolMaterial, Tier toolTier){
 		registerToolItem(
 			toolMaterial,
@@ -202,6 +212,15 @@ public class ItemRegistry {
 			ItemSuppliers::simpleItem,
 			"tailoredtools_tab"
 		);
+	}
+
+	public static void registerBackswordAllTiers(){
+		registerBackswordItem("wooden", Tiers.WOOD);
+		registerBackswordItem("stone", Tiers.STONE);
+		registerBackswordItem("iron", Tiers.IRON);
+		registerBackswordItem("golden", Tiers.GOLD);
+		registerBackswordItem("diamond", Tiers.DIAMOND);
+		registerBackswordItem("netherite", Tiers.NETHERITE);
 	}
 
 	public static void registerMattockAllTiers(){

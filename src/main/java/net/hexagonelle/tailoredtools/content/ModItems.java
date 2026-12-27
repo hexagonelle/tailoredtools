@@ -5,6 +5,8 @@ import static net.hexagonelle.tailoredtools.content.registers.ItemRegistry.*;
 public class ModItems {
 	public static void init() {
 
+		registerBluntingFlintItem();
+		registerBackswordAllTiers();
 		registerDrillAllTiers();
 		registerMattockAllTiers();
 		registerPaxelAllTiers();
