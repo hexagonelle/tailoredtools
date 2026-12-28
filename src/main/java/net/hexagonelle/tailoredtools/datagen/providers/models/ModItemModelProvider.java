@@ -9,7 +9,6 @@ import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,8 +24,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
 	public static final Map<String, ItemModelMethodArgPair> itemItemModelMap = new LinkedHashMap<>();
 
-	public static Item itemFromId(String blockId){
-		return ITEM_MAP.get(blockId).get();
+	public static Item itemFromId(String itemId){
+		return ITEM_MAP.get(itemId).get();
 	}
 
 
@@ -58,6 +57,19 @@ public class ModItemModelProvider extends ItemModelProvider {
 		ResourceLocation texture
 	){
 		return singleTexture(name, withDefaultNamespace("item/generated"), "layer0", texture);
+	}
+
+	// ITEM MODELS FOR TOOLS //
+	private ItemModelBuilder handheldItem(
+		String itemId
+	){
+		String itemPath = ITEM_MAP.get(itemId).getId().getPath();
+		return withExistingParent(itemPath,
+			ResourceLocation.parse("item/handheld")
+		).texture(
+			"layer0",
+			itemResource(itemPath)
+		);
 	}
 
 	// generates a generic item model with the name of the item,
@@ -209,6 +221,9 @@ public class ModItemModelProvider extends ItemModelProvider {
 					break;
 				case CHEST_BOAT_ITEM:
 					chestBoatItem(argsList.getFirst());
+					break;
+				case HANDHELD_ITEM:
+					handheldItem(argsList.getFirst());
 					break;
 				default:
 					simpleItem(argsList.getFirst());

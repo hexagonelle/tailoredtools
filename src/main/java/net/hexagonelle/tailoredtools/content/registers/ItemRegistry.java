@@ -131,10 +131,12 @@ public class ItemRegistry {
 		String toolTypeName,
 		Supplier<Item> itemSupplier
 	){
-		registerSimpleItem(
-			toolMaterial + "_" + toolTypeName,
+		String itemId = toolMaterial + "_" + toolTypeName;
+		registerItem(
+			itemId,
 			StringUtils.capitalise(toolMaterial) + " " + StringUtils.capitalise(toolTypeName),
 			itemSupplier,
+			ItemModelMethodArgPair.storeHandHeldItemArgs(itemId),
 			"tailoredtools_tab"
 		);
 	}
@@ -172,11 +174,12 @@ public class ItemRegistry {
 	}
 
 	public static void registerFellingAxeItem(String toolMaterial, Tier toolTier){
-
-		registerSimpleItem(
-			toolMaterial + "_" + "felling_axe",
+		String itemId = toolMaterial + "_" + "felling_axe";
+		registerItem(
+			itemId,
 			StringUtils.capitalise(toolMaterial) + " Felling Axe",
 			() -> ItemSuppliers.createFellingAxeItem(toolTier),
+			ItemModelMethodArgPair.storeHandHeldItemArgs(itemId),
 			"tailoredtools_tab"
 		);
 	}

@@ -34,7 +34,8 @@ public class ItemModelMethodArgPair {
 		SIGN_ITEM,
 		HANGING_SIGN_ITEM,
 		BOAT_ITEM,
-		CHEST_BOAT_ITEM
+		CHEST_BOAT_ITEM,
+		HANDHELD_ITEM
 	}
 
 	public static ItemModelMethodArgPair storeSimpleItemArgs(
@@ -81,5 +82,8 @@ public class ItemModelMethodArgPair {
 	}
 	public static ItemModelMethodArgPair storeChestBoatItemArgs(String woodType){
 		return new ItemModelMethodArgPair(itemModelMethods.CHEST_BOAT_ITEM,List.of(woodType));
+	}
+	public static ItemModelMethodArgPair storeHandHeldItemArgs(String itemId){
+		return new ItemModelMethodArgPair(itemModelMethods.HANDHELD_ITEM,List.of(itemId));
 	}
 }
