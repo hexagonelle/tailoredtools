@@ -1,6 +1,6 @@
 package net.hexagonelle.tailoredtools;
 
-import com.ibm.icu.impl.Pair;
+import org.apache.commons.lang3.tuple.Pair;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 

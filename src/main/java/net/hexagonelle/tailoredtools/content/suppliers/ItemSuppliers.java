@@ -1,6 +1,6 @@
 package net.hexagonelle.tailoredtools.content.suppliers;
 
-import com.ibm.icu.impl.Pair;
+import org.apache.commons.lang3.tuple.Pair;
 import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.modclasses.items.*;
 import net.minecraft.world.item.*;
