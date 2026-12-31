@@ -31,13 +31,24 @@ public class Config {
             Config::validateItemName
         );
 
-    public static final ModConfigSpec.ConfigValue<String> REPAIR_LIST_TYPE = BUILDER
-        .comment("Options: ADD_TO_WHITELIST, REPLACE_WHITELIST, or BLACKLIST")
-        .comment("By default, all vanilla & tailored tools are repairable via crafting.")
-        .comment("ADD_TO_WHITELIST: adds additional tools to this list.")
-        .comment("REPLACE_WHITELIST: only the tools in the list below will be repairable via crafting.")
-        .comment("BLACKLIST: all vanilla & tailored tools EXCEPT those in the list below will be repairable via crafting.")
-        .define("useRepairListAsBlacklist","add_to_whitelist");
+//    public static final ModConfigSpec.ConfigValue<String> REPAIR_LIST_TYPE = BUILDER
+//        .comment("Options: ADD_TO_WHITELIST, REPLACE_WHITELIST, or BLACKLIST")
+//        .comment("By default, all vanilla & tailored tools are repairable via crafting.")
+//        .comment("ADD_TO_WHITELIST: adds additional tools to this list.")
+//        .comment("REPLACE_WHITELIST: only the tools in the list below will be repairable via crafting.")
+//        .comment("BLACKLIST: all vanilla & tailored tools EXCEPT those in the list below will be repairable via crafting.")
+//        .define("useRepairListAsBlacklist","add_to_whitelist");
+
+    public static final ModConfigSpec.ConfigValue<Boolean> FELLING_AXES_CHOP_LEAVES = BUILDER
+        .comment("Whether the felling axe should also remove leaves when felling a tree.")
+        .comment("This costs durability, but may be necessary")
+        .comment ("without other mods that remove leaves when a tree is chopped down.")
+        .comment("default: false")
+        .define("doFellingAxesChopLeaves",false);
+
+    public static final ModConfigSpec.ConfigValue<Boolean> FELLING_AXES_CHOP_WART = BUILDER
+        .comment("Whether the felling axe should also remove wart blocks when felling a tree.")
+        .define("doFellingAxesChopWart",true);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 

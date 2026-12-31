@@ -35,12 +35,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 		Const.toolTierPrefixMap.forEach(
 			(Tier tier, String tierPrefix) -> {
-				tag(ModItemTags.TAILORED_HAMMERS).add(getTailoredToolsItem(tierPrefix + "_hammer"));
-			}
-		);
-
-		Const.toolTierPrefixMap.forEach(
-			(Tier tier, String tierPrefix) -> {
 				tag(Tags.Items.TOOLS_SHEAR).add(getTailoredToolsItem(tierPrefix + "_mattock"));
 				tag(ItemTags.AXES).add(getTailoredToolsItem(tierPrefix + "_mattock"));
 				tag(ItemTags.HOES).add(getTailoredToolsItem(tierPrefix + "_mattock"));

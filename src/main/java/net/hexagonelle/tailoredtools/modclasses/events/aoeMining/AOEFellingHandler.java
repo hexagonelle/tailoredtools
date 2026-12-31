@@ -1,5 +1,6 @@
 package net.hexagonelle.tailoredtools.modclasses.events.aoeMining;
 
+import net.hexagonelle.tailoredtools.Config;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.hexagonelle.tailoredtools.modclasses.ModUnbreakableToolsSingleton;
 import net.minecraft.core.BlockPos;
@@ -61,7 +62,7 @@ public class AOEFellingHandler {
 						queue.add(immutable);
 					}
 				} else if (
-					(isFoliage(neighborState) || isShroomLight(neighborState))
+					(isFoliage(neighborState) || isShroomLight(neighborState) || isWartFoliage(neighborState))
 						&& foliage.add(neighbor.immutable()) && foliage.size() > 3
 				){
 					return true;
@@ -121,8 +122,20 @@ public class AOEFellingHandler {
 		if (result != null && result.firstFoliage != null) {
 			return state.getBlock() == result.firstFoliage;
 		}
-		return state.is(BlockTags.LEAVES) || state.is(BlockTags.WART_BLOCKS)
+		return state.is(BlockTags.LEAVES)
 			|| state.is(Blocks.RED_MUSHROOM_BLOCK) || state.is(Blocks.BROWN_MUSHROOM_BLOCK);
+	}
+
+	private static boolean isWartFoliage(BlockState state) {
+		return isWartFoliage(state, null);
+	}
+
+	private static boolean isWartFoliage(BlockState state, @Nullable TreeBreakResult result) {
+
+		if (result != null && result.firstFoliage != null) {
+			return state.getBlock() == result.firstFoliage;
+		}
+		return state.is(BlockTags.WART_BLOCKS);
 	}
 
 	private static final class TreeBreakResult {
@@ -173,11 +186,14 @@ public class AOEFellingHandler {
 					Block localBlock = localState.getBlock();
 
 					boolean isLog = isLog(localState, result);
-					boolean isFoliage = !isLog && isFoliage(localState, result);
+					boolean isFoliage = Config.FELLING_AXES_CHOP_LEAVES.get()
+							&& isFoliage(localState, result);
+					boolean isWartFoliage = Config.FELLING_AXES_CHOP_WART.get()
+						&& isWartFoliage(localState,result);
 					boolean isShroomLight = isShroomLight(localState);
-					boolean test = !(isLog || isFoliage || isShroomLight);
+					boolean blockShouldNotRemove = !(isLog || isFoliage || isWartFoliage || isShroomLight);
 
-					if (test){ continue; }
+					if (blockShouldNotRemove){ continue; }
 
 					// Remember what logs/leaves this tree has, so we don't chop down multiple trees
 					if (isLog && result.firstLog == null) {
