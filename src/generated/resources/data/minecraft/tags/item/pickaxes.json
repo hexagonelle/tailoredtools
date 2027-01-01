@@ -3,6 +3,9 @@
     "tailoredtools:iron_paxel",
     "tailoredtools:iron_drill",
     "tailoredtools:iron_hammer",
+    "tailoredtools:golden_paxel",
+    "tailoredtools:golden_drill",
+    "tailoredtools:golden_hammer",
     "tailoredtools:diamond_paxel",
     "tailoredtools:diamond_drill",
     "tailoredtools:diamond_hammer",
@@ -14,9 +17,6 @@
     "tailoredtools:wooden_hammer",
     "tailoredtools:stone_paxel",
     "tailoredtools:stone_drill",
-    "tailoredtools:stone_hammer",
-    "tailoredtools:golden_paxel",
-    "tailoredtools:golden_drill",
-    "tailoredtools:golden_hammer"
+    "tailoredtools:stone_hammer"
   ]
 }

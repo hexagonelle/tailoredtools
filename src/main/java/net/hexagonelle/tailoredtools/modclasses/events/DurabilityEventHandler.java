@@ -1,5 +1,6 @@
 package net.hexagonelle.tailoredtools.modclasses.events;
 
+import net.hexagonelle.tailoredtools.Const;
 import net.hexagonelle.tailoredtools.TailoredTools;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -11,9 +12,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 
@@ -24,13 +27,12 @@ public class DurabilityEventHandler {
     private static final Map<String,Integer> durabilityMap = new HashMap<>();
     private static final Map<String,Float> attackDamageMap = new HashMap<>();
     private static final Map<String,Float> attackSpeedMap = new HashMap<>();
-    private static final List<String> toolTypes = List.of(
-        "sword",
-        "shovel",
-        "pickaxe",
-        "axe",
-        "hoe"
-    );
+    private static final List<String> toolTypes =
+	    Stream.concat(
+            Const.tieredVanillaTools.stream(),
+            Const.tieredTailoredTools.stream()
+        ).toList();
+
     private static final List<Float> toolAttackDamage = List.of(
         5.0F,
         3.5F,

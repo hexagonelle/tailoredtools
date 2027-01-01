@@ -1,10 +1,10 @@
 {
   "values": [
     "tailoredtools:iron_backsword",
+    "tailoredtools:golden_backsword",
     "tailoredtools:diamond_backsword",
     "tailoredtools:netherite_backsword",
     "tailoredtools:wooden_backsword",
-    "tailoredtools:stone_backsword",
-    "tailoredtools:golden_backsword"
+    "tailoredtools:stone_backsword"
   ]
 }

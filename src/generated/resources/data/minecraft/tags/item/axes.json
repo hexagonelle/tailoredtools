@@ -3,6 +3,9 @@
     "tailoredtools:iron_mattock",
     "tailoredtools:iron_paxel",
     "tailoredtools:iron_felling_axe",
+    "tailoredtools:golden_mattock",
+    "tailoredtools:golden_paxel",
+    "tailoredtools:golden_felling_axe",
     "tailoredtools:diamond_mattock",
     "tailoredtools:diamond_paxel",
     "tailoredtools:diamond_felling_axe",
@@ -14,9 +17,6 @@
     "tailoredtools:wooden_felling_axe",
     "tailoredtools:stone_mattock",
     "tailoredtools:stone_paxel",
-    "tailoredtools:stone_felling_axe",
-    "tailoredtools:golden_mattock",
-    "tailoredtools:golden_paxel",
-    "tailoredtools:golden_felling_axe"
+    "tailoredtools:stone_felling_axe"
   ]
 }

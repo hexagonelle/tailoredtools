@@ -1,10 +1,10 @@
 {
   "values": [
     "tailoredtools:iron_hammer",
+    "tailoredtools:golden_hammer",
     "tailoredtools:diamond_hammer",
     "tailoredtools:netherite_hammer",
     "tailoredtools:wooden_hammer",
-    "tailoredtools:stone_hammer",
-    "tailoredtools:golden_hammer"
+    "tailoredtools:stone_hammer"
   ]
 }
