@@ -4,7 +4,6 @@ import org.apache.commons.lang3.tuple.Pair;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +29,7 @@ public class Const {
         "drill"
     );
 
-    public static final HashMap<Tier,String> toolTierPrefixMap = new LinkedHashMap<>(
+    public static final LinkedHashMap<Tier,String> toolTierPrefixMap = new LinkedHashMap<>(
         Map.ofEntries(
             Map.entry(Tiers.WOOD,"wooden"),
             Map.entry(Tiers.STONE,"stone"),
@@ -41,7 +40,7 @@ public class Const {
         )
     );
 
-    public static final HashMap<Tier,String> toolTierMaterialMap = new LinkedHashMap<>(
+    public static final LinkedHashMap<Tier,String> toolTierMaterialMap = new LinkedHashMap<>(
         Map.ofEntries(
             Map.entry(Tiers.WOOD,"wood"),
             Map.entry(Tiers.STONE,"stone"),
