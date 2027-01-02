@@ -103,7 +103,7 @@ public class DurabilityEventHandler {
             try {
                 DataComponentMap original = (DataComponentMap) componentField.get(item);
                 switch (item) {
-                    case PickaxeItem pickaxeItem -> {
+                    case PickaxeItem ignored -> {
                         DataComponentMap patched = DataComponentMap.builder()
                             .addAll(original)
                             .set(DataComponents.MAX_DAMAGE, durability)
@@ -114,7 +114,7 @@ public class DurabilityEventHandler {
                             .build();
                         componentField.set(item, patched);
                     }
-                    case AxeItem axeItem -> {
+                    case AxeItem ignored -> {
                         DataComponentMap patched = DataComponentMap.builder()
                             .addAll(original)
                             .set(DataComponents.MAX_DAMAGE, durability)
@@ -125,7 +125,7 @@ public class DurabilityEventHandler {
                             .build();
                         componentField.set(item, patched);
                     }
-                    case SwordItem swordItem -> {
+                    case SwordItem ignored -> {
                         DataComponentMap patched = DataComponentMap.builder()
                             .addAll(original)
                             .set(DataComponents.MAX_DAMAGE, durability)
@@ -136,7 +136,7 @@ public class DurabilityEventHandler {
                             .build();
                         componentField.set(item, patched);
                     }
-                    case ShovelItem shovelItem -> {
+                    case ShovelItem ignored -> {
                         DataComponentMap patched = DataComponentMap.builder()
                             .addAll(original)
                             .set(DataComponents.MAX_DAMAGE, durability)
@@ -147,7 +147,7 @@ public class DurabilityEventHandler {
                             .build();
                         componentField.set(item, patched);
                     }
-                    case HoeItem hoeItem -> {
+                    case HoeItem ignored -> {
                         DataComponentMap patched = DataComponentMap.builder()
                             .addAll(original)
                             .set(DataComponents.MAX_DAMAGE, durability)
@@ -173,7 +173,7 @@ public class DurabilityEventHandler {
                 float attackDamage = Const.attackDamagesList.get(
                     Pair.of(Tiers.GOLD,tailoredToolString)
                 );
-                float attackSpeed = Const.attackDamagesList.get(
+                float attackSpeed = Const.attackSpeedsList.get(
                     Pair.of(Tiers.GOLD,tailoredToolString)
                 );
                 int durability = 300;
